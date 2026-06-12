@@ -1,0 +1,35 @@
+// =====================================================================
+// Global design tokens — modüllerden `@use '@/assets/styles/variables' as *`
+// ile erişilir. Renk paletini PrimeVue Aura teması ile uyumlu tutuyoruz.
+// =====================================================================
+
+// Renkler
+$color-primary: #00a755;
+$color-primary-dark: #00934b;
+$color-text: #1f2937;
+$color-text-muted: #6b7280;
+$color-bg: #f3f4f6;
+$color-surface: #ffffff;
+$color-border: #e5e7eb;
+$color-danger: #ef4444;
+
+// Spacing ölçeği
+$space-xs: 4px;
+$space-sm: 8px;
+$space-md: 16px;
+$space-lg: 24px;
+$space-xl: 32px;
+
+// Radius & shadow
+$radius-sm: 6px;
+$radius-md: 10px;
+$shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08);
+
+// Layout ölçüleri
+$sidebar-width: 240px;
+$header-height: 56px;
+
+// Breakpoint'ler (mixinlerde kullanılır)
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;

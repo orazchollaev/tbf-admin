@@ -1,0 +1,51 @@
+// =====================================================================
+// Tekrar kullanılabilir SCSS mixinleri.
+// `@use '@/assets/styles/mixins' as *` ile import edilir.
+// =====================================================================
+
+@use "variables" as v;
+
+// Flex kısayolları
+@mixin flex($justify: flex-start, $align: stretch, $gap: 0) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+  @if $gap != 0 {
+    gap: $gap;
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Mobile-first media query: @include respond(md) { ... }
+@mixin respond($breakpoint) {
+  @if $breakpoint == sm {
+    @media (min-width: v.$bp-sm) {
+      @content;
+    }
+  } @else if $breakpoint == md {
+    @media (min-width: v.$bp-md) {
+      @content;
+    }
+  } @else if $breakpoint == lg {
+    @media (min-width: v.$bp-lg) {
+      @content;
+    }
+  } @else {
+    @media (min-width: $breakpoint) {
+      @content;
+    }
+  }
+}
+
+// Kart yüzeyi
+@mixin card {
+  background: v.$color-surface;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-md;
+  box-shadow: v.$shadow-card;
+}

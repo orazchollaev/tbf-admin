@@ -1,0 +1,57 @@
+// Login sayfasına özgü stiller — ortalanmış kart.
+@use "@/assets/styles/variables" as *;
+@use "@/assets/styles/mixins" as *;
+
+.login {
+  min-height: 100vh;
+  @include flex-center;
+  padding: $space-lg;
+
+  &__card {
+    @include card;
+    width: 100%;
+    max-width: 380px;
+    padding: $space-xl;
+    display: flex;
+    flex-direction: column;
+    gap: $space-lg;
+  }
+
+  &__brand {
+    @include flex(center, center, $space-sm);
+    color: $color-primary;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  &__title {
+    text-align: center;
+    font-size: 16px;
+    color: $color-text-muted;
+    font-weight: 400;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+
+    label {
+      font-size: 13px;
+      font-weight: 500;
+    }
+  }
+
+  // PrimeVue input'ların tam genişlik olması için
+  :deep(.p-inputtext),
+  :deep(.p-password),
+  :deep(.p-password-input) {
+    width: 100%;
+  }
+}

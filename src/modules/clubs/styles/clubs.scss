@@ -1,0 +1,211 @@
+// Clubs modülü stilleri (liste + form).
+@use "@/assets/styles/variables" as *;
+@use "@/assets/styles/mixins" as *;
+
+.clubs {
+  &__header {
+    @include flex(space-between, center);
+    margin-bottom: $space-lg;
+  }
+
+  &__title {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  &__toolbar {
+    @include flex(flex-end, center, $space-sm);
+    flex-wrap: wrap;
+  }
+
+  &__logo-cell {
+    width: 40px;
+    height: 40px;
+    border-radius: $radius-sm;
+    object-fit: contain;
+    background: $color-bg;
+  }
+
+  &__logo-placeholder {
+    @include flex-center;
+    width: 40px;
+    height: 40px;
+    border-radius: $radius-sm;
+    background: $color-bg;
+    color: $color-text-muted;
+  }
+
+  &__actions {
+    @include flex(flex-start, center, $space-xs);
+  }
+
+  &__empty {
+    @include flex(center, center, $space-md);
+    flex-direction: column;
+    padding: $space-xl;
+    color: $color-text-muted;
+
+    i {
+      font-size: 36px;
+      opacity: 0.6;
+    }
+
+    p {
+      font-size: 14px;
+    }
+  }
+}
+
+// Kulüp ekleme formu — dialog içinde, tek sütun sade
+.club-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+
+  // Üst dil seçici
+  &__lang {
+    @include flex(space-between, center, $space-md);
+    flex-wrap: wrap;
+    padding-bottom: $space-md;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__lang-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: $color-text-muted;
+  }
+
+  // Bölümler
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+  }
+
+  &__section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: $color-text;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+
+    label {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .required {
+      color: $color-danger;
+    }
+  }
+
+  &__hint {
+    color: $color-text-muted;
+    font-size: 12px;
+  }
+
+  &__empty {
+    color: $color-text-muted;
+    font-size: 13px;
+  }
+
+  // Ad alanı altındaki dil doluluk göstergesi
+  &__lang-status {
+    @include flex(flex-start, center, $space-sm);
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+
+  &__lang-chip {
+    @include flex(center, center, 4px);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: $color-bg;
+    color: $color-text-muted;
+    border: 1px solid $color-border;
+
+    &--filled {
+      background: rgba($color-primary, 0.12);
+      color: $color-primary-dark;
+      border-color: rgba($color-primary, 0.4);
+    }
+  }
+
+  // Socials dinamik satırlar — grid ile hizalı, çakışmasız
+  &__social-row {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: $space-sm;
+
+    @media (max-width: $bp-sm) {
+      grid-template-columns: 1fr auto;
+
+      .club-form__social-type {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  &__social-type,
+  &__social-value {
+    min-width: 0; // grid hücresinin taşmasını/çakışmasını önler
+  }
+
+  &__social-opt {
+    @include flex(flex-start, center, $space-sm);
+
+    i {
+      color: $color-text-muted;
+    }
+  }
+
+  // Logo: önizleme kutusu + yükleme
+  &__logo {
+    @include flex(flex-start, center, $space-lg);
+  }
+
+  &__logo-box {
+    @include flex-center;
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    border-radius: $radius-md;
+    border: 1px dashed $color-border;
+    background: $color-bg;
+    overflow: hidden;
+  }
+
+  &__logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  &__logo-icon {
+    font-size: 28px;
+    color: $color-text-muted;
+  }
+
+  &__logo-actions {
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+  }
+
+  // Tam genişlik input'lar
+  :deep(.p-inputtext),
+  :deep(.p-select),
+  :deep(.p-datepicker) {
+    width: 100%;
+  }
+}
