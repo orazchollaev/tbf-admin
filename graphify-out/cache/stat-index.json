@@ -1,0 +1,52 @@
+{
+  "C:\\Users\\OChollaev\\Desktop\\tbf-admin\\.claude\\settings.json": {
+    "size": 82,
+    "mtime_ns": 1781583304973920500,
+    "hash": "5e26922b988bef84b9d73d84de2783dbf9ec829bc4042b75c7cc54bf33915512"
+  },
+  "C:\\Users\\OChollaev\\Desktop\\tbf-admin\\.husky\\_\\husky.sh": {
+    "size": 160,
+    "mtime_ns": 1781260197904696400,
+    "hash": "6db0aa99aece6ebd17bbc27c5e5287a462fb39cc4a2ca3a82a6277c166bdb3a0"
+  },
+  "C:\\Users\\OChollaev\\Desktop\\tbf-admin\\.prettierrc.json": {
+    "size": 127,
+    "mtime_ns": 1781260227163987700,
+    "hash": "e6c65cab7d94917c4d563a95763c4d7abf77d947722a44f14fcb1b21f9b081a2"
+  },
+  "C:\\Users\\OChollaev\\Desktop\\tbf-admin\\.vscode\\extensions.json": {
+    "size": 39,
+    "mtime_ns": 1769869744657147200,
+    "hash": "e816d9f484821bc6cf2d5af681691cb43d3d2d55128ec77701880a54ffcbaa07"
+  },
+  "C:\\Users\\OChollaev\\Desktop\\tbf-admin\\package.json": {
+    "size": 1328,
+    "mtime_ns": 1781591598580428500,
+    "hash": "3cdd18101c68ccbfe38ab3e36a78ef111742a497eb3b373a1e8bf0af35e5c00f"
+  },
+  "C:\\Users\\OChollaev\\Desktop\\tbf-admin\\tsconfig.app.json": {
+    "size": 461,
+    "mtime_ns": 1781252393361462600,
+    "hash": "568919fb91af96ed141354b170a08f9bc70376c4b165ecf63269e9d194886661"
+  },
+  "C:\\Users\\OChollaev\\Desktop\\tbf-admin\\tsconfig.json": {
+    "size": 119,
+    "mtime_ns": 1769869744758805300,
+    "hash": "29ee32adbb18b6b2e96539f626b7cf4f5e925f482dcfdac8ceca1570d5cb3bc6"
+  },
+  "C:\\Users\\OChollaev\\Desktop\\tbf-admin\\tsconfig.node.json": {
+    "size": 591,
+    "mtime_ns": 1778669998406949200,
+    "hash": "363d2b77ee0b411cb1a762561e96f62e8259d30d320603aebd11b06088ad48a2"
+  },
+  "C:\\Users\\OChollaev\\Desktop\\tbf-admin\\README.md": {
+    "size": 2747,
+    "mtime_ns": 1781255583515733200,
+    "hash": "cc42179471a1e0316d262744177d96d69c577a55becc427a1f7c20fdb9f2cb8c"
+  },
+  "C:\\Users\\OChollaev\\Desktop\\tbf-admin\\src\\modules\\README.md": {
+    "size": 2965,
+    "mtime_ns": 1781260284772441700,
+    "hash": "f26a500933e3932a7d51659ed022622e3102b885180dff00468879e2c9e0a451"
+  }
+}

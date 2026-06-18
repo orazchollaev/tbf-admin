@@ -1,4 +1,5 @@
 import { http } from "./http";
+import { ENDPOINTS } from "@/shared/constants/endpoints";
 
 /**
  * Genel dosya (resim vb.) yükleme/silme servisi. Modüller arası ortak olduğu
@@ -23,7 +24,7 @@ export const fileApi = {
   uploadFile(file: File, params: UploadFileParams) {
     const formData = new FormData();
     formData.append("file", file);
-    return http.post<UploadFileResponse>("/admin/file/upload-file", formData, {
+    return http.post<UploadFileResponse>(ENDPOINTS.file.upload, formData, {
       params,
       headers: { "Content-Type": "multipart/form-data" },
     });
@@ -31,7 +32,7 @@ export const fileApi = {
 
   /** Yüklenmiş bir dosyayı yoluna göre siler. */
   deleteFile(filePath: string) {
-    return http.post("/admin/file/delete-file", { file_path: filePath });
+    return http.post(ENDPOINTS.file.delete, { file_path: filePath });
   },
 };
 

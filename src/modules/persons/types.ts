@@ -1,9 +1,10 @@
 /** Persons (oyuncu / antrenör / hakem) modülüne özgü tipler. */
 
-export type Lang = "tk" | "ru" | "en";
+import type { Localized } from "@/shared/types/lang";
 
-/** Çok dilli metin alanı: her dil için bir değer. */
-export type Localized = Record<Lang, string>;
+export type { Lang, Localized } from "@/shared/types/lang";
+export { LANGS } from "@/shared/types/lang";
+export { emptyLocalized } from "@/shared/utils/localized";
 
 /** Cinsiyet. */
 export type Gender = "male" | "female";
@@ -20,30 +21,38 @@ export interface PersonFormModel {
   gender: Gender | null; // zorunlu
   clubId: number | null; // opsiyonel
   photoPath: string | null; // opsiyonel
+  fibaLink: string; // opsiyonel (FIBA profil bağlantısı)
   roles: PersonRole[]; // en az 1 zorunlu
 }
 
-/** Listede (DataTable) gösterilen kişi kaydı. */
-export interface Person {
-  id: number;
-  name: Localized;
-  surname: Localized;
-  patronymic: Localized;
-  birthDate?: string;
-  gender?: Gender;
-  clubId?: number;
-  clubName?: string;
-  photoPath?: string;
-  roles: PersonRole[];
-  competitions?: string[]; // katıldığı yarışmalar (gatnaşýan ýaryşlary)
+export interface PersonPayload {
+  name_tm: string;
+  name_ru: string;
+  name_en: string;
+  surname_tm: string;
+  surname_ru: string;
+  surname_en: string;
+  patronymic_tm: string;
+  patronymic_ru: string;
+  patronymic_en: string;
+  birthday: string;
+  gender: string;
+  club_id: number;
+  image_path: string;
+  fiba_link: string;
+  player: boolean;
+  coach: boolean;
+  referee: boolean;
 }
 
-/** Desteklenen diller (sekme etiketleriyle). */
-export const LANGS: { code: Lang; label: string }[] = [
-  { code: "tk", label: "Türkmençe" },
-  { code: "ru", label: "Русский" },
-  { code: "en", label: "English" },
-];
+/** Sunucudan dönen kişi (id'li + kulüp adı). */
+export interface Person extends PersonPayload {
+  id: number;
+  club_name_tm?: string;
+  club_name_ru?: string;
+  club_name_en?: string;
+  club_logo?: string;
+}
 
 /** Rol seçenekleri (checkbox). */
 export const ROLE_OPTIONS: { value: PersonRole; label: string }[] = [
@@ -57,6 +66,3 @@ export const GENDER_OPTIONS: { value: Gender; label: string }[] = [
   { value: "male", label: "Мужской" },
   { value: "female", label: "Женский" },
 ];
-
-/** Boş çok dilli alan üretir. */
-export const emptyLocalized = (): Localized => ({ tk: "", ru: "", en: "" });

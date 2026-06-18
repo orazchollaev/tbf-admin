@@ -1,154 +1,156 @@
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from "vue";
+import { computed, reactive, ref } from "vue";
 import SelectButton from "primevue/selectbutton";
 import InputText from "primevue/inputtext";
 import Select from "primevue/select";
 import DatePicker from "primevue/datepicker";
 import Checkbox from "primevue/checkbox";
-import FileUpload, { type FileUploadSelectEvent } from "primevue/fileupload";
-import Button from "primevue/button";
-import { fileApi, resolveFileUrl } from "@/shared/api";
+import LangSelector from "@/shared/components/LangSelector.vue";
+import LangField from "@/shared/components/LangField.vue";
+import ImageUploadField from "@/shared/components/ImageUploadField.vue";
 import { useNotify } from "@/shared/composables/useNotify";
-import { useClubsStore, type Club } from "@/modules/clubs";
-import { emptyFormModel } from "../mappers";
+import {
+  useFormValidation,
+  rule,
+} from "@/shared/composables/useFormValidation";
+import { FILE_MENU, FILE_TYPE } from "@/shared/constants/files";
+import { pickLocalized } from "@/shared/utils/localized";
+import { clubsApi, type ClubDropdownItem } from "@/modules/clubs";
+import { personsApi } from "../api/persons.api";
+import { emptyFormModel, toFormModel, toPersonPayload } from "../mappers";
 import {
   GENDER_OPTIONS,
-  LANGS,
   ROLE_OPTIONS,
-  type Localized,
   type Person,
   type PersonFormModel,
   type Lang,
 } from "../types";
 
 const props = defineProps<{ person?: Person | null }>();
-// saved: API hazır olunca onSubmit içinde yayılacak (şimdilik kayıt yok).
-defineEmits<{ saved: []; cancel: [] }>();
+const emit = defineEmits<{ saved: []; cancel: [] }>();
 
 const notify = useNotify();
+const { validate } = useFormValidation();
 
-// Düzenleme modunda kişi verisinden, değilse boş modelle başla.
 const model = reactive<PersonFormModel>(
-  props.person
-    ? {
-        name: { ...props.person.name },
-        surname: { ...props.person.surname },
-        patronymic: { ...props.person.patronymic },
-        birthDate: props.person.birthDate
-          ? new Date(props.person.birthDate)
-          : null,
-        gender: props.person.gender ?? null,
-        clubId: props.person.clubId ?? null,
-        photoPath: props.person.photoPath ?? null,
-        roles: [...props.person.roles],
-      }
-    : emptyFormModel(),
+  props.person ? toFormModel(props.person) : emptyFormModel(),
 );
 
-// Aktif dil — çok dilli alanların tümü bu dile göre gösterilir.
 const activeLang = ref<Lang>("ru");
-const activeLangLabel = computed(
-  () => LANGS.find((l) => l.code === activeLang.value)?.label ?? "",
-);
 
-/** Bir çok dilli alanın hangi dillerde dolu olduğunu döndürür (chip göstergesi). */
-function langStatus(val: Localized) {
-  return LANGS.map((l) => ({ ...l, filled: val[l.code].trim() !== "" }));
-}
-function hasAnyLang(val: Localized): boolean {
-  return LANGS.some((l) => val[l.code].trim() !== "");
-}
+const clubs = ref<ClubDropdownItem[]>([]);
+const clubPage = ref(1);
+const clubLoading = ref(false);
+const clubHasMore = ref(true);
 
-// --- Kulüp seçenekleri (clubs modülünden) ---
-const clubsStore = useClubsStore();
-onMounted(() => {
-  if (!clubsStore.clubs.length) clubsStore.fetchClubs();
-});
-function clubLabel(c: Club): string {
-  return c.name_ru || c.name_tm || c.name_en || `#${c.id}`;
-}
-const clubOptions = computed(() =>
-  clubsStore.clubs.map((c) => ({ label: clubLabel(c), value: c.id })),
-);
+async function loadClubs(search?: string, reset = false): Promise<void> {
+  if (clubLoading.value) return;
 
-// --- Fotoğraf yükleme (gerçek API: upload-file, menu=person&type=image) ---
-const photoPreview = ref<string | null>(null);
-const photoUploading = ref(false);
-const photoInputKey = ref(0);
-const photoSrc = computed(
-  () =>
-    photoPreview.value ??
-    (model.photoPath ? resolveFileUrl(model.photoPath) : null),
-);
+  clubLoading.value = true;
 
-async function onPhotoSelect(event: FileUploadSelectEvent): Promise<void> {
-  const file = (Array.isArray(event.files) ? event.files[0] : event.files) as
-    | File
-    | undefined;
-  if (!file) return;
-
-  const previous = model.photoPath;
-  photoUploading.value = true;
   try {
-    const { data } = await fileApi.uploadFile(file, {
-      menu: "person",
-      type: "image",
+    if (reset) {
+      clubPage.value = 1;
+      clubHasMore.value = true;
+      clubs.value = [];
+    }
+
+    const { data } = await clubsApi.dropdown({
+      limit: 20,
+      page: clubPage.value,
+      lang: "ru",
+      ...(search ? { search } : {}),
     });
-    model.photoPath = data.file_path;
-    if (photoPreview.value) URL.revokeObjectURL(photoPreview.value);
-    photoPreview.value = URL.createObjectURL(file);
-    if (previous) fileApi.deleteFile(previous).catch(() => {});
-    notify.success("Фото загружено.");
-  } catch {
-    notify.error("Не удалось загрузить фото.");
+
+    const newItems = data ?? [];
+
+    if (reset) {
+      clubs.value = newItems;
+    } else {
+      clubs.value.push(...newItems);
+    }
+
+    if (newItems.length < 20) {
+      clubHasMore.value = false;
+    }
   } finally {
-    photoUploading.value = false;
+    clubLoading.value = false;
   }
 }
 
-async function removePhoto(): Promise<void> {
-  if (!model.photoPath) return;
-  try {
-    await fileApi.deleteFile(model.photoPath);
-    model.photoPath = null;
-    if (photoPreview.value) URL.revokeObjectURL(photoPreview.value);
-    photoPreview.value = null;
-    photoInputKey.value++;
-    notify.info("Фото удалено.");
-  } catch {
-    notify.error("Не удалось удалить фото.");
-  }
+let clubFilterTimer: ReturnType<typeof setTimeout> | undefined;
+function onClubFilter(event: { value: string }): void {
+  clearTimeout(clubFilterTimer);
+
+  clubFilterTimer = setTimeout(() => {
+    loadClubs(event.value.trim() || undefined, true);
+  }, 350);
 }
+
+const clubOptions = computed(() => {
+  const opts = clubs.value.map((c) => ({ label: c.name, value: c.id }));
+  const pid = props.person?.club_id;
+  if (pid && !opts.some((o) => o.value === pid)) {
+    opts.unshift({
+      label: pickLocalized(
+        props.person?.club_name_ru,
+        props.person?.club_name_tm,
+        props.person?.club_name_en,
+      ),
+      value: pid,
+    });
+  }
+  return opts;
+});
 
 const submitting = ref(false);
 
-function onSubmit(): void {
-  if (!hasAnyLang(model.name)) {
-    notify.warn("Введите имя хотя бы на одном языке.");
-    return;
+async function onSubmit(): Promise<void> {
+  const valid = validate([
+    rule.requiredLang(model.name, "Введите имя хотя бы на одном языке."),
+    rule.requiredLang(model.surname, "Введите фамилию хотя бы на одном языке."),
+    rule.requiredLang(
+      model.patronymic,
+      "Введите отчество хотя бы на одном языке.",
+    ),
+    rule.required(model.birthDate, "Укажите дату рождения."),
+    rule.required(model.gender, "Укажите пол."),
+    rule.minLen(model.roles, 1, "Выберите хотя бы одну роль."),
+  ]);
+  if (!valid) return;
+
+  submitting.value = true;
+  try {
+    const payload = toPersonPayload(model);
+    if (props.person) {
+      await personsApi.update({ ...payload, id: props.person.id });
+      notify.success("Персона обновлена.");
+    } else {
+      await personsApi.add(payload);
+      notify.success("Персона добавлена.");
+    }
+    emit("saved");
+  } catch {
+    notify.error("Не удалось сохранить персону.");
+  } finally {
+    submitting.value = false;
   }
-  if (!hasAnyLang(model.surname)) {
-    notify.warn("Введите фамилию хотя бы на одном языке.");
-    return;
+}
+
+function onClubScroll(event: Event): void {
+  const el = event.target as HTMLElement;
+
+  const nearBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 10;
+
+  if (nearBottom && !clubLoading.value && clubHasMore.value) {
+    clubPage.value++;
+    loadClubs(undefined, false);
   }
-  if (!hasAnyLang(model.patronymic)) {
-    notify.warn("Введите отчество хотя бы на одном языке.");
-    return;
-  }
-  if (!model.birthDate) {
-    notify.warn("Укажите дату рождения.");
-    return;
-  }
-  if (!model.gender) {
-    notify.warn("Укажите пол.");
-    return;
-  }
-  if (model.roles.length === 0) {
-    notify.warn("Выберите хотя бы одну роль.");
-    return;
-  }
-  // API'ler henüz hazır değil — sadece bilgi toast'ı.
-  notify.info("API ещё не готов — сохранение невозможно.");
+}
+
+function onClubsShow() {
+  if (clubs.value.length) return;
+  loadClubs(undefined, true);
 }
 
 defineExpose({ submit: onSubmit, submitting });
@@ -157,81 +159,32 @@ defineExpose({ submit: onSubmit, submitting });
 <template>
   <div class="person-form">
     <!-- Üstte tek dil seçici -->
-    <div class="person-form__lang">
-      <span class="person-form__lang-label">Язык контента</span>
-      <SelectButton
-        v-model="activeLang"
-        :options="LANGS"
-        option-label="label"
-        option-value="code"
-        :allow-empty="false"
-        aria-label="Язык контента"
-      />
-    </div>
+    <LangSelector v-model="activeLang" />
 
     <!-- Личные данные -->
     <section class="person-form__section">
       <h3 class="person-form__section-title">Личные данные</h3>
-
-      <div class="person-form__field">
-        <label for="p-name">Имя <span class="required">*</span></label>
-        <InputText
-          id="p-name"
-          v-model="model.name[activeLang]"
-          :placeholder="`Имя (${activeLangLabel})`"
-        />
-        <div class="person-form__lang-status">
-          <span
-            v-for="s in langStatus(model.name)"
-            :key="s.code"
-            class="person-form__lang-chip"
-            :class="{ 'person-form__lang-chip--filled': s.filled }"
-          >
-            <i :class="s.filled ? 'pi pi-check' : 'pi pi-minus'" />
-            {{ s.code.toUpperCase() }}
-          </span>
-        </div>
-      </div>
-
-      <div class="person-form__field">
-        <label for="p-surname">Фамилия <span class="required">*</span></label>
-        <InputText
-          id="p-surname"
-          v-model="model.surname[activeLang]"
-          :placeholder="`Фамилия (${activeLangLabel})`"
-        />
-        <div class="person-form__lang-status">
-          <span
-            v-for="s in langStatus(model.surname)"
-            :key="s.code"
-            class="person-form__lang-chip"
-            :class="{ 'person-form__lang-chip--filled': s.filled }"
-          >
-            <i :class="s.filled ? 'pi pi-check' : 'pi pi-minus'" />
-            {{ s.code.toUpperCase() }}
-          </span>
-        </div>
-      </div>
-
-      <div class="person-form__field">
-        <label for="p-patr">Отчество <span class="required">*</span></label>
-        <InputText
-          id="p-patr"
-          v-model="model.patronymic[activeLang]"
-          :placeholder="`Отчество (${activeLangLabel})`"
-        />
-        <div class="person-form__lang-status">
-          <span
-            v-for="s in langStatus(model.patronymic)"
-            :key="s.code"
-            class="person-form__lang-chip"
-            :class="{ 'person-form__lang-chip--filled': s.filled }"
-          >
-            <i :class="s.filled ? 'pi pi-check' : 'pi pi-minus'" />
-            {{ s.code.toUpperCase() }}
-          </span>
-        </div>
-      </div>
+      <LangField
+        v-model="model.name"
+        :lang="activeLang"
+        label="Имя"
+        required
+        id="p-name"
+      />
+      <LangField
+        v-model="model.surname"
+        :lang="activeLang"
+        label="Фамилия"
+        required
+        id="p-surname"
+      />
+      <LangField
+        v-model="model.patronymic"
+        :lang="activeLang"
+        label="Отчество"
+        required
+        id="p-patr"
+      />
     </section>
 
     <!-- Детали -->
@@ -273,7 +226,21 @@ defineExpose({ submit: onSubmit, submitting });
           placeholder="Выберите клуб"
           show-clear
           filter
+          :reset-filter-on-hide="true"
           append-to="body"
+          @filter="onClubFilter"
+          @panel-hide="clubPage = 1"
+          @show="onClubsShow"
+          @scroll="onClubScroll"
+        />
+      </div>
+
+      <div class="person-form__field">
+        <label for="p-fiba">Ссылка FIBA</label>
+        <InputText
+          id="p-fiba"
+          v-model="model.fibaLink"
+          placeholder="https://www.fiba.basketball/..."
         />
       </div>
     </section>
@@ -305,43 +272,21 @@ defineExpose({ submit: onSubmit, submitting });
     <!-- Фото -->
     <section class="person-form__section">
       <h3 class="person-form__section-title">Фото</h3>
-      <div class="person-form__photo">
-        <div class="person-form__photo-box">
-          <img
-            v-if="photoSrc"
-            :src="photoSrc"
-            alt="Предпросмотр фото"
-            class="person-form__photo-img"
-          />
-          <i v-else class="pi pi-user person-form__photo-icon" />
-        </div>
-        <div class="person-form__photo-actions">
-          <FileUpload
-            :key="photoInputKey"
-            mode="basic"
-            :auto="false"
-            accept="image/*"
-            choose-label="Выбрать фото"
-            choose-icon="pi pi-upload"
-            custom-upload
-            :disabled="photoUploading"
-            @select="onPhotoSelect"
-          />
-          <Button
-            v-if="model.photoPath"
-            type="button"
-            label="Удалить"
-            icon="pi pi-trash"
-            severity="danger"
-            text
-            size="small"
-            @click="removePhoto"
-          />
-          <small v-if="photoUploading" class="person-form__hint"
-            >Загрузка…</small
-          >
-        </div>
-      </div>
+      <ImageUploadField
+        v-model="model.photoPath"
+        :menu="FILE_MENU.person"
+        :type="FILE_TYPE.image"
+        choose-label="Выбрать фото"
+        icon="pi pi-user"
+        circle
+        alt="Предпросмотр фото"
+        :messages="{
+          uploaded: 'Фото загружено.',
+          uploadError: 'Не удалось загрузить фото.',
+          removed: 'Фото удалено.',
+          removeError: 'Не удалось удалить фото.',
+        }"
+      />
     </section>
   </div>
 </template>

@@ -1,87 +1,131 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, useTemplateRef } from "vue";
-import { useConfirm } from "primevue/useconfirm";
-import DataTable from "primevue/datatable";
+import { computed, onMounted, ref } from "vue";
+import DataTable, { type DataTablePageEvent } from "primevue/datatable";
 import Column from "primevue/column";
 import Button from "primevue/button";
 import Tag from "primevue/tag";
+import Skeleton from "primevue/skeleton";
+import InputText from "primevue/inputtext";
+import IconField from "primevue/iconfield";
+import InputIcon from "primevue/inputicon";
+import Popover from "primevue/popover";
+import Listbox from "primevue/listbox";
 import AppModal from "@/shared/components/AppModal.vue";
 import { resolveFileUrl } from "@/shared/api";
+import { skeletonRows } from "@/shared/utils/table";
 import { useNotify } from "@/shared/composables/useNotify";
+import { useCrudList } from "@/shared/composables/useCrudList";
+import { useConfirmDelete } from "@/shared/composables/useConfirmDelete";
 import { usePersonsStore } from "../store/persons.store";
-import { genderLabel, pickLocalized, roleLabel } from "../mappers";
+import {
+  genderLabel,
+  pickLocalized,
+  pickPersonFullName,
+  roleLabel,
+  rolesOf,
+} from "../mappers";
 import PersonForm from "../components/PersonForm.vue";
-import type { Person } from "../types";
+import { ROLE_OPTIONS, type Person, type PersonRole } from "../types";
+import { getAge } from "@/shared/utils/getAge.ts";
 
 const personsStore = usePersonsStore();
 const notify = useNotify();
-const confirm = useConfirm();
+const { confirmDelete } = useConfirmDelete();
 
-const showForm = ref(false);
-const editing = ref<Person | null>(null);
-const formRef = useTemplateRef<InstanceType<typeof PersonForm>>("formRef");
+// Rol filtresi — Роли kolon başlığındaki ikon Popover'ı açar.
+const selectedRole = ref<PersonRole | null>(null);
+const rolePopover = ref<InstanceType<typeof Popover> | null>(null);
 
-const modalHeader = computed(() =>
-  editing.value ? "Редактировать персону" : "Добавить персону",
-);
+function toggleRolePopover(event: Event): void {
+  rolePopover.value?.toggle(event);
+}
+
+const roleFilterOptions = [{ label: "Все", value: null }, ...ROLE_OPTIONS];
+
+function onRoleChange(): void {
+  personsStore.setPersonsRole(selectedRole.value ?? undefined);
+  rolePopover.value?.hide();
+}
+
+const loadingRows = computed(() => skeletonRows(personsStore.pageSize));
+
+const {
+  showForm,
+  editing,
+  formRef,
+  modalHeader,
+  openCreate,
+  openEdit,
+  submitForm,
+  onSaved,
+  search,
+  onSearchInput,
+} = useCrudList<Person>({
+  createLabel: "Добавить персону",
+  editLabel: "Редактировать персону",
+  reload: personsStore.fetchPersons,
+  onSearch: personsStore.searchPersons,
+});
+
+function onPage(event: DataTablePageEvent): void {
+  personsStore.setPersonsPage(event.page + 1);
+}
+
+function onDelete(person: Person): void {
+  confirmDelete({
+    header: "Удаление персоны",
+    message: `Удалить «${pickPersonFullName(person)}»? Действие необратимо.`,
+    onAccept: async () => {
+      try {
+        await personsStore.removePerson(person.id);
+        notify.success("Персона удалена.");
+      } catch {
+        notify.error("Не удалось удалить персону.");
+      }
+    },
+  });
+}
 
 onMounted(() => {
   personsStore.fetchPersons();
 });
-
-function openCreate(): void {
-  editing.value = null;
-  showForm.value = true;
-}
-
-function openEdit(person: Person): void {
-  editing.value = person;
-  showForm.value = true;
-}
-
-function submitForm(): void {
-  formRef.value?.submit();
-}
-
-function onSaved(): void {
-  showForm.value = false;
-  personsStore.fetchPersons();
-}
-
-function confirmDelete(person: Person): void {
-  confirm.require({
-    header: "Удаление персоны",
-    message: `Удалить «${pickLocalized(person.surname)} ${pickLocalized(person.name)}»? Действие необратимо.`,
-    icon: "pi pi-exclamation-triangle",
-    acceptLabel: "Удалить",
-    rejectLabel: "Отмена",
-    acceptProps: { severity: "danger" },
-    accept: () => {
-      personsStore.removePerson(person.id);
-      notify.success("Персона удалена.");
-    },
-  });
-}
 </script>
 
 <template>
   <section class="persons">
     <div class="persons__header">
       <h2 class="persons__title">Персоны</h2>
-      <Button label="Добавить персону" icon="pi pi-plus" @click="openCreate" />
+      <div class="persons__toolbar">
+        <IconField>
+          <InputIcon class="pi pi-search" />
+          <InputText
+            v-model="search"
+            placeholder="Поиск персоны..."
+            @input="onSearchInput"
+          />
+        </IconField>
+        <Button
+          label="Добавить персону"
+          icon="pi pi-plus"
+          @click="openCreate"
+        />
+      </div>
     </div>
 
     <DataTable
-      :value="personsStore.persons"
-      :loading="personsStore.loading"
+      :value="personsStore.initialLoading ? loadingRows : personsStore.persons"
+      lazy
       paginator
-      :rows="10"
+      :rows="personsStore.pageSize"
+      :total-records="personsStore.totalCount"
+      :first="(personsStore.page - 1) * personsStore.pageSize"
       data-key="id"
       striped-rows
       scrollable
+      @page="onPage"
     >
       <template #empty>
-        <div v-if="!personsStore.loading" class="persons__empty">
+        <div v-if="!personsStore.initialLoading" class="persons__empty">
           <i class="pi pi-inbox" />
           <p>Персоны не найдены.</p>
           <Button
@@ -95,9 +139,14 @@ function confirmDelete(person: Person): void {
 
       <Column header="Фото" style="width: 64px">
         <template #body="{ data }">
+          <Skeleton
+            v-if="personsStore.initialLoading"
+            shape="circle"
+            size="40px"
+          />
           <img
-            v-if="data.photoPath"
-            :src="resolveFileUrl(data.photoPath)"
+            v-else-if="data.image_path"
+            :src="resolveFileUrl(data.image_path)"
             alt="photo"
             class="persons__photo-cell"
           />
@@ -108,53 +157,108 @@ function confirmDelete(person: Person): void {
       </Column>
 
       <Column header="Имя">
-        <template #body="{ data }">{{ pickLocalized(data.name) }}</template>
-      </Column>
-
-      <Column header="Фамилия">
-        <template #body="{ data }">{{ pickLocalized(data.surname) }}</template>
-      </Column>
-
-      <Column header="Отчество">
-        <template #body="{ data }">{{
-          pickLocalized(data.patronymic)
-        }}</template>
-      </Column>
-
-      <Column header="Дата рождения">
-        <template #body="{ data }">{{ data.birthDate ?? "—" }}</template>
-      </Column>
-
-      <Column header="Пол">
-        <template #body="{ data }">{{ genderLabel(data.gender) }}</template>
-      </Column>
-
-      <Column header="Клуб">
-        <template #body="{ data }">{{ data.clubName ?? "—" }}</template>
-      </Column>
-
-      <Column header="Роли">
         <template #body="{ data }">
-          <div class="persons__roles">
-            <Tag
-              v-for="role in data.roles"
-              :key="role"
-              :value="roleLabel(role)"
-              severity="info"
-            />
-          </div>
+          <Skeleton v-if="personsStore.initialLoading" width="70%" />
+          <template v-else>
+            {{ pickLocalized(data.name_ru, data.name_tm, data.name_en) }}
+          </template>
         </template>
       </Column>
 
-      <Column header="Соревнования">
+      <Column header="Фамилия">
         <template #body="{ data }">
-          {{ data.competitions?.length ? data.competitions.join(", ") : "—" }}
+          <Skeleton v-if="personsStore.initialLoading" width="70%" />
+          <template v-else>
+            {{
+              pickLocalized(data.surname_ru, data.surname_tm, data.surname_en)
+            }}
+          </template>
+        </template>
+      </Column>
+
+      <Column header="Дата рождения">
+        <template #body="{ data }">
+          <Skeleton v-if="personsStore.initialLoading" width="60%" />
+          <template v-else>
+            {{ data.birthday || "—" }}
+            <span v-if="getAge(data.birthday)">
+              ({{ getAge(data.birthday) }} лет)
+            </span></template
+          >
+        </template>
+      </Column>
+
+      <Column header="Пол">
+        <template #body="{ data }">
+          <Skeleton v-if="personsStore.initialLoading" width="50%" />
+          <template v-else>{{ genderLabel(data.gender) }}</template>
+        </template>
+      </Column>
+
+      <Column header="Клуб">
+        <template #body="{ data }">
+          <Skeleton v-if="personsStore.initialLoading" width="70%" />
+
+          <template v-else>
+            <div class="persons__club">
+              <img
+                v-if="data.club_logo"
+                :src="resolveFileUrl(data.club_logo)"
+                alt="logo"
+                class="persons__club-logo"
+              />
+              <div v-else class="persons__club-logo-placeholder">
+                <i class="pi pi-image" />
+              </div>
+              {{
+                pickLocalized(
+                  data.club_name_ru,
+                  data.club_name_tm,
+                  data.club_name_en,
+                )
+              }}
+            </div>
+          </template>
+        </template>
+      </Column>
+
+      <Column>
+        <template #header>
+          <span>Роли</span>
+          <Button
+            :icon="selectedRole ? 'pi pi-filter-fill' : 'pi pi-filter'"
+            :severity="selectedRole ? 'primary' : 'secondary'"
+            text
+            rounded
+            size="small"
+            aria-label="Фильтр по роли"
+            class="persons__roles-filter-btn"
+            @click="toggleRolePopover"
+          />
+        </template>
+        <template #body="{ data }">
+          <Skeleton v-if="personsStore.initialLoading" width="80%" />
+          <div v-else class="persons__roles">
+            <Tag
+              v-for="role in rolesOf(data)"
+              :key="role"
+              :value="roleLabel(role)"
+              severity="info"
+              class="persons__roles-tag"
+            />
+            <span v-if="rolesOf(data).length === 0">—</span>
+          </div>
         </template>
       </Column>
 
       <Column header="Действия" style="width: 120px">
         <template #body="{ data }">
-          <div class="persons__actions">
+          <Skeleton
+            v-if="personsStore.initialLoading"
+            width="80px"
+            height="2rem"
+          />
+          <div v-else class="persons__actions">
             <Button
               icon="pi pi-pencil"
               severity="secondary"
@@ -169,12 +273,24 @@ function confirmDelete(person: Person): void {
               text
               rounded
               aria-label="Удалить"
-              @click="confirmDelete(data)"
+              disabled
+              @click="onDelete(data)"
             />
           </div>
         </template>
       </Column>
     </DataTable>
+
+    <Popover ref="rolePopover">
+      <Listbox
+        v-model="selectedRole"
+        :options="roleFilterOptions"
+        option-label="label"
+        option-value="value"
+        class="persons__roles-filter-list"
+        @change="onRoleChange"
+      />
+    </Popover>
 
     <AppModal v-model:visible="showForm" :header="modalHeader">
       <PersonForm

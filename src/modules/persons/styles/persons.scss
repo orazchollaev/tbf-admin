@@ -13,6 +13,11 @@
     font-weight: 600;
   }
 
+  &__toolbar {
+    @include flex(flex-end, center, $space-sm);
+    flex-wrap: wrap;
+  }
+
   &__photo-cell {
     width: 40px;
     height: 40px;
@@ -33,6 +38,21 @@
   &__roles {
     @include flex(flex-start, center, $space-xs);
     flex-wrap: wrap;
+
+    &-tag {
+      font-size: 0.7rem;
+      padding: 0.1rem 0.3rem;
+    }
+
+    &-filter-btn {
+      margin-left: $space-xs;
+    }
+
+    &-filter-list {
+      border: none;
+      box-shadow: none;
+      min-width: 140px;
+    }
   }
 
   &__actions {
@@ -52,6 +72,27 @@
 
     p {
       font-size: 14px;
+    }
+  }
+
+  &__club {
+    @include flex(flex-start, center, $space-sm);
+
+    &-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: $radius-sm;
+      object-fit: contain;
+      background: transparent;
+
+      &-placeholder {
+        @include flex-center;
+        width: 30px;
+        height: 30px;
+        border-radius: $radius-sm;
+        background: $color-bg;
+        color: $color-text-muted;
+      }
     }
   }
 }

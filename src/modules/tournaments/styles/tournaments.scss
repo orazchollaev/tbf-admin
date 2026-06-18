@@ -1,0 +1,780 @@
+// Tournaments modülü stilleri (BEM). Global token & mixin'leri kullanır.
+@use "@/assets/styles/variables" as *;
+@use "@/assets/styles/mixins" as *;
+
+/* ===================================================== LIST PAGE */
+.tournaments {
+  &__header {
+    @include flex(space-between, center, $space-md);
+    flex-wrap: wrap;
+    margin-bottom: $space-lg;
+  }
+
+  &__title {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  &__filters {
+    @include flex(flex-start, center, $space-sm);
+    flex-wrap: wrap;
+    margin-bottom: $space-md;
+  }
+
+  &__search {
+    min-width: 240px;
+    flex: 1 1 240px;
+  }
+
+  &__filter {
+    min-width: 150px;
+  }
+
+  &__table :deep(tbody tr) {
+    cursor: pointer;
+  }
+
+  &__name-cell {
+    @include flex(flex-start, center, $space-sm);
+  }
+
+  &__logo {
+    @include flex-center;
+    width: 36px;
+    height: 36px;
+    border-radius: $radius-sm;
+    background: $color-bg;
+    overflow: hidden;
+    flex-shrink: 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    i {
+      color: $color-text-muted;
+    }
+  }
+
+  &__actions {
+    @include flex(flex-end, center, $space-xs);
+  }
+
+  &__empty {
+    @include flex-center;
+    flex-direction: column;
+    gap: $space-md;
+    padding: $space-xl;
+    color: $color-text-muted;
+
+    i {
+      font-size: 36px;
+      opacity: 0.6;
+    }
+  }
+}
+
+/* ===================================================== FORMS (shared) */
+.tournament-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+  }
+
+  &__section-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: $color-text;
+
+    small {
+      font-weight: 400;
+      color: $color-text-muted;
+    }
+
+    .required {
+      color: $color-danger;
+      margin-left: 4px;
+    }
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-md;
+
+    @media (max-width: $bp-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+
+    label {
+      font-size: 13px;
+      font-weight: 500;
+      color: $color-text;
+
+      .required {
+        color: $color-danger;
+      }
+    }
+
+    :deep(.p-inputtext),
+    :deep(.p-select),
+    :deep(.p-datepicker),
+    :deep(.p-multiselect),
+    :deep(.p-inputnumber) {
+      width: 100%;
+    }
+  }
+
+  &__hint {
+    font-size: 12px;
+    color: $color-text-muted;
+  }
+
+  &__note {
+    font-size: 12px;
+    color: $color-text-muted;
+    margin: 0;
+  }
+
+  .required {
+    color: $color-danger;
+  }
+}
+
+/* ===================================================== CREATE PAGE */
+.tournament-create {
+  max-width: 760px;
+  margin: 0 auto;
+
+  &__head {
+    @include flex(flex-start, center, $space-sm);
+    margin-bottom: $space-lg;
+  }
+
+  &__title {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  &__body {
+    @include card;
+    padding: $space-lg;
+  }
+
+  &__footer {
+    @include flex(flex-end, center, $space-sm);
+    margin-top: $space-lg;
+  }
+}
+
+/* ===================================================== IMAGE PICKER */
+.image-picker {
+  @include flex(flex-start, center, $space-md);
+  flex-wrap: wrap;
+
+  &__preview {
+    @include flex-center;
+    width: 96px;
+    height: 96px;
+    border-radius: $radius-md;
+    border: 1px dashed $color-border;
+    background: $color-bg;
+    overflow: hidden;
+    flex-shrink: 0;
+
+    &.is-circle {
+      border-radius: 50%;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+    }
+
+    &.is-cover img {
+      object-fit: cover;
+    }
+    &.is-contain img {
+      object-fit: contain;
+    }
+
+    i {
+      font-size: 28px;
+      color: $color-text-muted;
+    }
+  }
+
+  &__actions {
+    @include flex(flex-start, flex-start, $space-xs);
+    flex-direction: column;
+  }
+}
+
+/* ===================================================== DETAIL PAGE */
+.t-detail {
+  &__loading,
+  &__missing {
+    @include flex-center;
+    flex-direction: column;
+    gap: $space-md;
+    padding: $space-xl;
+    color: $color-text-muted;
+
+    i {
+      font-size: 40px;
+      opacity: 0.6;
+    }
+  }
+
+  &__header {
+    @include flex(flex-start, center, $space-md);
+    margin-bottom: $space-lg;
+  }
+
+  &__logo {
+    @include flex-center;
+    width: 56px;
+    height: 56px;
+    border-radius: $radius-md;
+    background: $color-bg;
+    overflow: hidden;
+    flex-shrink: 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    i {
+      font-size: 24px;
+      color: $color-primary;
+    }
+  }
+
+  &__heading {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  &__title-row {
+    @include flex(flex-start, center, $space-sm);
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+
+  &__title {
+    font-size: 20px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  &__meta {
+    @include flex(flex-start, center, $space-md);
+    flex-wrap: wrap;
+    margin-top: $space-xs;
+    font-size: 13px;
+    color: $color-text-muted;
+
+    span {
+      @include flex(flex-start, center, 4px);
+    }
+  }
+}
+
+/* ===================================================== TAB SHELL */
+.tab {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+
+  &__toolbar {
+    @include flex(space-between, center, $space-sm);
+    flex-wrap: wrap;
+
+    &--wrap {
+      justify-content: flex-start;
+    }
+  }
+
+  &__hint {
+    font-size: 13px;
+    color: $color-text-muted;
+    margin: 0;
+    flex: 1 1 auto;
+  }
+
+  &__filter {
+    min-width: 170px;
+  }
+
+  &__spacer {
+    flex: 1 1 auto;
+  }
+
+  &__actions {
+    @include flex(flex-end, center, $space-xs);
+  }
+
+  &__muted {
+    color: $color-text-muted;
+  }
+
+  &__empty {
+    @include flex-center;
+    flex-direction: column;
+    gap: $space-sm;
+    padding: $space-xl;
+    color: $color-text-muted;
+
+    i {
+      font-size: 32px;
+      opacity: 0.6;
+    }
+  }
+}
+
+.match-cell {
+  @include flex(flex-start, center, $space-xs);
+  min-width: 0;
+  overflow: hidden;
+
+  em {
+    color: $color-text-muted;
+    font-style: normal;
+    flex-shrink: 0;
+  }
+
+  & > span,
+  & > :not(em) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* ===================================================== OVERVIEW TAB */
+.ov {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+
+  &__head {
+    @include flex(space-between, center, $space-md);
+    flex-wrap: wrap;
+  }
+
+  &__name {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  &__desc {
+    color: $color-text-muted;
+    margin: 0;
+  }
+
+  &__tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: $space-md;
+  }
+
+  &__tile {
+    @include card;
+    @include flex-center;
+    flex-direction: column;
+    gap: 2px;
+    padding: $space-md;
+
+    i {
+      font-size: 20px;
+      color: $color-primary;
+      margin-bottom: $space-xs;
+    }
+  }
+
+  &__tile-num {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  &__tile-label {
+    font-size: 12px;
+    color: $color-text-muted;
+  }
+
+  &__info {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: $space-sm;
+    font-size: 14px;
+
+    span {
+      color: $color-text-muted;
+      margin-right: $space-xs;
+    }
+  }
+
+  &__cats h4 {
+    margin: 0 0 $space-sm;
+    font-size: 15px;
+  }
+
+  &__empty-line {
+    color: $color-text-muted;
+    font-size: 14px;
+  }
+
+  &__chips {
+    @include flex(flex-start, stretch, $space-sm);
+    flex-wrap: wrap;
+  }
+
+  &__chip {
+    @include card;
+    @include flex(flex-start, center, $space-sm);
+    flex-wrap: wrap;
+    padding: $space-sm $space-md;
+  }
+
+  &__chip-meta {
+    font-size: 12px;
+    color: $color-text-muted;
+  }
+}
+
+/* ===================================================== AGE / FORMAT SELECT */
+.age-select {
+  @include flex(flex-start, center, $space-sm);
+
+  &__input {
+    flex: 1 1 auto;
+  }
+}
+
+.format-select {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+
+  &__check {
+    @include flex(flex-start, center, $space-sm);
+
+    label {
+      font-size: 14px;
+    }
+  }
+}
+
+/* ===================================================== ROSTER */
+.roster {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+
+  &__head {
+    @include flex(space-between, center, $space-sm);
+  }
+
+  &__title {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  &__empty {
+    font-size: 13px;
+    color: $color-text-muted;
+    margin: 0;
+  }
+
+  &__row {
+    @include flex(flex-start, center, $space-sm);
+  }
+
+  &__name {
+    flex: 1 1 auto;
+  }
+
+  &__num {
+    width: 72px;
+    flex-shrink: 0;
+  }
+}
+
+/* ===================================================== SCORE ENTRY */
+.score-entry {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+
+  &__teams {
+    @include flex(space-between, center, $space-sm);
+    font-weight: 600;
+    text-align: center;
+  }
+
+  &__vs {
+    color: $color-text-muted;
+  }
+
+  &__scores {
+    @include flex-center;
+    gap: $space-md;
+
+    &.is-disabled {
+      opacity: 0.5;
+    }
+
+    :deep(.p-inputnumber-input) {
+      width: 80px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+    }
+  }
+
+  &__colon {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  &__forfeit {
+    @include flex(flex-start, center, $space-sm);
+
+    label {
+      font-size: 14px;
+    }
+  }
+}
+
+/* ===================================================== STANDINGS / BRACKET */
+.standings {
+  &__block {
+    @include card;
+    padding: $space-md;
+    margin-bottom: $space-md;
+  }
+
+  &__head {
+    @include flex(flex-start, center, $space-sm);
+    margin-bottom: $space-md;
+
+    h4 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+  }
+
+  &__groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: $space-md;
+    margin-bottom: $space-md;
+  }
+
+  &__group {
+    @include card;
+    padding: $space-md;
+    border-left: 3px solid $color-primary;
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+  }
+
+  &__group-title {
+    @include flex(flex-start, center, $space-sm);
+    font-size: 13px;
+    font-weight: 600;
+    color: $color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 $space-xs;
+  }
+
+  &__group-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: $color-primary;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  &__info-box {
+    @include flex(flex-start, flex-start, $space-sm);
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: $radius-md;
+    padding: $space-md;
+    color: #166534;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: $space-sm;
+
+    i {
+      font-size: 16px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+  }
+
+  &__hint {
+    color: $color-text-muted;
+    font-size: 14px;
+  }
+
+  &__placement {
+    margin-top: $space-md;
+  }
+
+  &__place-row {
+    @include flex(space-between, center, $space-md);
+    padding: $space-sm $space-md;
+    border-radius: $radius-sm;
+    background: $color-bg;
+    margin-bottom: $space-xs;
+    flex-wrap: wrap;
+    gap: $space-sm;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__place-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: $color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+  }
+
+  &__place-score {
+    @include flex(center, center, $space-md);
+    flex: 1;
+  }
+
+  &__team-name {
+    font-size: 14px;
+    font-weight: 500;
+    flex: 1;
+    text-align: right;
+
+    &--away {
+      text-align: left;
+    }
+  }
+
+  &__score-badge {
+    background: $color-primary;
+    color: #fff;
+    border-radius: $radius-sm;
+    padding: 2px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+
+    &--empty {
+      background: $color-border;
+      color: $color-text-muted;
+    }
+  }
+}
+
+.t-bracket-wrap {
+  @include card;
+  overflow: hidden;
+  padding: 0;
+  margin-bottom: $space-sm;
+}
+
+.t-bracket-header {
+  @include flex(flex-start, center, $space-sm);
+  padding: $space-sm $space-md;
+  border-bottom: 1px solid $color-border;
+  font-size: 12px;
+  font-weight: 600;
+  color: $color-text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  i {
+    color: $color-primary;
+    font-size: 14px;
+  }
+}
+
+.t-bracket {
+  width: 100%;
+  min-height: 460px;
+  overflow-x: auto;
+  padding: $space-md;
+}
+
+/* ===================================================== GROUP STAGE */
+.groups {
+  display: flex;
+  gap: $space-md;
+  flex-wrap: wrap;
+  margin-bottom: $space-md;
+
+  &__col {
+    @include card;
+    padding: $space-md;
+    min-width: 180px;
+    flex: 1 1 180px;
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+
+    &--free {
+      background: $color-bg;
+    }
+  }
+
+  &__head {
+    @include flex(space-between, center, $space-sm);
+    font-weight: 600;
+    margin-bottom: $space-xs;
+  }
+
+  &__team {
+    font-size: 14px;
+    padding: $space-xs $space-sm;
+    border-radius: $radius-sm;
+    background: $color-bg;
+  }
+
+  &__col--free &__team {
+    background: $color-surface;
+  }
+
+  &__empty {
+    color: $color-text-muted;
+    margin: 0;
+  }
+}

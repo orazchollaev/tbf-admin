@@ -100,10 +100,6 @@
       font-size: 13px;
       font-weight: 500;
     }
-
-    .required {
-      color: $color-danger;
-    }
   }
 
   &__hint {
@@ -208,4 +204,7 @@
   :deep(.p-datepicker) {
     width: 100%;
   }
+}
+.required {
+  color: $color-danger;
 }

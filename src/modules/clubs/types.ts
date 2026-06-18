@@ -1,9 +1,10 @@
 /** Clubs (kulüp) modülüne özgü tipler. */
 
-export type Lang = "tk" | "ru" | "en";
+import type { Localized } from "@/shared/types/lang";
 
-/** Çok dilli metin alanı: her dil için bir değer. */
-export type Localized = Record<Lang, string>;
+export type { Lang, Localized } from "@/shared/types/lang";
+export { LANGS } from "@/shared/types/lang";
+export { emptyLocalized } from "@/shared/utils/localized";
 
 /** Sosyal bağlantı / iletişim satırı (dinamik liste). API'de "contacts". */
 export interface Social {
@@ -54,13 +55,6 @@ export interface Club extends ClubPayload {
   player_count?: number;
 }
 
-/** Desteklenen diller (sekme etiketleriyle). */
-export const LANGS: { code: Lang; label: string }[] = [
-  { code: "tk", label: "Türkmençe" },
-  { code: "ru", label: "Русский" },
-  { code: "en", label: "English" },
-];
-
 /** Sosyal bağlantı türü seçenekleri (ikon = PrimeIcons). */
 export const SOCIAL_TYPES: { label: string; value: string; icon: string }[] = [
   { label: "Телефон", value: "phone", icon: "pi pi-phone" },
@@ -75,6 +69,3 @@ export const SOCIAL_TYPES: { label: string; value: string; icon: string }[] = [
   { label: "WhatsApp", value: "whatsapp", icon: "pi pi-whatsapp" },
   { label: "LinkedIn", value: "linkedin", icon: "pi pi-linkedin" },
 ];
-
-/** Boş çok dilli alan üretir. */
-export const emptyLocalized = (): Localized => ({ tk: "", ru: "", en: "" });

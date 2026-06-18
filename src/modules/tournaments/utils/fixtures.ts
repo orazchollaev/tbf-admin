@@ -1,0 +1,367 @@
+/**
+ * Saf fikstür üretimi — Vue/api import etmez, yan etkisi yoktur.
+ * Çıktı `DraftMatch[]` olup id/tournament/category bilgisi içermez; bunları
+ * `materializeDraftMatches` bir id ayırıcı (allocator) ile gerçek `Match`'e çevirir.
+ *
+ * Tam desteklenen (otomatik): round robin / league, single elimination.
+ * Diğer formatlar boş döner (manuel planlama) — store bunu UI ipucuna çevirir.
+ */
+
+import type { Match, StageType } from "../types";
+
+const STAGE_LABEL: Partial<Record<StageType, string>> = {
+  final: "Финал",
+  semi_final: "1/2 финала",
+  quarter_final: "1/4 финала",
+  round_of_16: "1/8 финала",
+  playoff: "Плей-офф",
+  group: "Группа",
+};
+
+/** Henüz id'si olmayan maç taslağı; bracket bağlantısı dizi indeksiyle tutulur. */
+export type DraftMatch = Omit<
+  Match,
+  | "id"
+  | "tournament_id"
+  | "category_id"
+  | "next_match_id"
+  | "loser_next_match_id"
+> & {
+  next_local_index?: number | null;
+  loser_next_local_index?: number | null;
+};
+
+function baseDraft(p: Partial<DraftMatch>): DraftMatch {
+  return {
+    stage_type: "group",
+    stage_name: undefined,
+    round_index: null,
+    slot: null,
+    home_team_id: null,
+    away_team_id: null,
+    court_id: null,
+    datetime: null,
+    referee_ids: [],
+    status: "scheduled",
+    home_score: null,
+    away_score: null,
+    forfeit: null,
+    period_scores: null,
+    next_local_index: null,
+    next_slot: null,
+    loser_next_local_index: null,
+    loser_next_slot: null,
+    ...p,
+  };
+}
+
+/* ------------------------------------------------------------- Round robin */
+
+/**
+ * Tek/çift devreli lig (circle method). Tek sayıda takımda "bye" atlanır.
+ * Her maç `stage_type: "group"`; `round_index` tur numarasıdır.
+ */
+export function generateRoundRobin(
+  teamIds: number[],
+  opts: { legs?: 1 | 2 } = {},
+): DraftMatch[] {
+  const legs = opts.legs ?? 1;
+  if (teamIds.length < 2) return [];
+
+  const ids = [...teamIds];
+  if (ids.length % 2 !== 0) ids.push(-1); // bye işaretçisi
+  const n = ids.length;
+  const half = n / 2;
+  const rounds = n - 1;
+
+  const drafts: DraftMatch[] = [];
+  for (let leg = 0; leg < legs; leg++) {
+    const rot = [...ids];
+    for (let r = 0; r < rounds; r++) {
+      for (let i = 0; i < half; i++) {
+        let home = rot[i];
+        let away = rot[n - 1 - i];
+        if (home === -1 || away === -1) continue; // bye — maç yok
+        if (leg === 1) [home, away] = [away, home]; // 2. devrede ev sahibi değişir
+        drafts.push(
+          baseDraft({
+            stage_type: "group",
+            round_index: leg * rounds + r,
+            slot: drafts.length,
+            home_team_id: home,
+            away_team_id: away,
+          }),
+        );
+      }
+      rot.splice(1, 0, rot.pop() as number); // ilk eleman sabit, son başa döner
+    }
+  }
+  return drafts;
+}
+
+/* ------------------------------------------------------------- Single elimination */
+
+export function nextPow2(n: number): number {
+  let p = 1;
+  while (p < n) p *= 2;
+  return p;
+}
+
+/** Standart seribaşı yerleşimi: slot sırasına göre seed numaraları. */
+export function seedOrder(size: number): number[] {
+  let pls = [1, 2];
+  const rounds = Math.log2(size);
+  for (let r = 1; r < rounds; r++) {
+    const sum = pls.length * 2 + 1;
+    const out: number[] = [];
+    for (const p of pls) {
+      out.push(p);
+      out.push(sum - p);
+    }
+    pls = out;
+  }
+  return pls;
+}
+
+function stageForRound(r: number, totalRounds: number): StageType {
+  const fromEnd = totalRounds - 1 - r;
+  if (fromEnd === 0) return "final";
+  if (fromEnd === 1) return "semi_final";
+  if (fromEnd === 2) return "quarter_final";
+  if (fromEnd === 3) return "round_of_16";
+  return "playoff";
+}
+
+/**
+ * Tek eleme bracket'i. İlk tur slotları doldurulur (gerekirse bye = null),
+ * sonraki turlar boş (TBD) gelir; `next_local_index`/`next_slot` kazananın
+ * gideceği maçı bağlar. İsteğe bağlı 3.lük maçı eklenir.
+ */
+export function generateSingleElim(
+  teamIds: number[],
+  opts: { seeded?: boolean; third_place?: boolean } = {},
+): DraftMatch[] {
+  if (teamIds.length < 2) return [];
+
+  const size = nextPow2(teamIds.length);
+  const totalRounds = Math.log2(size);
+
+  // İlk tur slotlarına takımları yerleştir.
+  const slots: (number | null)[] = new Array(size).fill(null);
+  if (opts.seeded) {
+    const order = seedOrder(size);
+    order.forEach((seed, slot) => {
+      slots[slot] = teamIds[seed - 1] ?? null;
+    });
+  } else {
+    teamIds.forEach((id, i) => {
+      slots[i] = id;
+    });
+  }
+
+  // Tur başlangıç indeksleri (flat dizi).
+  const roundStart: number[] = [];
+  let acc = 0;
+  for (let r = 0; r < totalRounds; r++) {
+    roundStart.push(acc);
+    acc += size / Math.pow(2, r + 1);
+  }
+
+  const drafts: DraftMatch[] = [];
+  for (let r = 0; r < totalRounds; r++) {
+    const count = size / Math.pow(2, r + 1);
+    for (let j = 0; j < count; j++) {
+      const isLast = r === totalRounds - 1;
+      const nextLocal = isLast ? null : roundStart[r + 1] + Math.floor(j / 2);
+      drafts.push(
+        baseDraft({
+          stage_type: stageForRound(r, totalRounds),
+          round_index: r,
+          slot: j,
+          home_team_id: r === 0 ? slots[j * 2] : null,
+          away_team_id: r === 0 ? slots[j * 2 + 1] : null,
+          next_local_index: nextLocal,
+          next_slot: isLast ? null : j % 2 === 0 ? "home" : "away",
+        }),
+      );
+    }
+  }
+
+  if (opts.third_place && totalRounds >= 2) {
+    // 3.lük maçı: yarı final (final öncesi tur) mağlupları buraya gelir.
+    const tpIndex = drafts.length;
+    const semiRound = totalRounds - 2;
+    const semiStart = roundStart[semiRound];
+    drafts[semiStart].loser_next_local_index = tpIndex;
+    drafts[semiStart].loser_next_slot = "home";
+    drafts[semiStart + 1].loser_next_local_index = tpIndex;
+    drafts[semiStart + 1].loser_next_slot = "away";
+    drafts.push(
+      baseDraft({
+        stage_type: "final",
+        stage_name: "Матч за 3-е место",
+        round_index: totalRounds - 1,
+        slot: 1,
+      }),
+    );
+  }
+
+  return drafts;
+}
+
+/* ------------------------------------------------------------- Group stage */
+
+/** Takımları gruplara dağıtır (sıralı round-robin atama). */
+export function splitGroups(teamIds: number[], groups: number): number[][] {
+  const out: number[][] = Array.from({ length: groups }, () => []);
+  teamIds.forEach((id, i) => out[i % groups].push(id));
+  return out;
+}
+
+export const GROUP_LETTERS = "ABCDEFGH";
+
+/**
+ * Önceden gruplanmış takım listelerinden grup maçları üretir (her grup kendi
+ * içinde round-robin). `stage_name` grup harfi (A, B, ...).
+ */
+export function generateGroupMatches(
+  groups: number[][],
+  opts: { legs?: 1 | 2 } = {},
+): DraftMatch[] {
+  const drafts: DraftMatch[] = [];
+  groups.forEach((ids, gi) => {
+    const sub = generateRoundRobin(ids, { legs: opts.legs ?? 1 });
+    sub.forEach((d) => {
+      d.stage_name = GROUP_LETTERS[gi];
+      d.slot = drafts.length;
+      drafts.push(d);
+    });
+  });
+  return drafts;
+}
+
+/**
+ * Grup aşaması: takımları otomatik gruplara bölüp (i % groups) grup maçları
+ * üretir. group_playoff için de kullanılır; playoff sonradan tohumlanır.
+ */
+export function generateGroupStage(
+  teamIds: number[],
+  opts: { groups?: number; legs?: 1 | 2 } = {},
+): DraftMatch[] {
+  const groups = splitGroups(teamIds, Math.max(1, opts.groups ?? 2));
+  return generateGroupMatches(groups, { legs: opts.legs });
+}
+
+/**
+ * Grup sıralamasından playoff (çapraz tohum) + yerleştirme maçlarını üretir.
+ * `groups`: her grubun sıralı (1. → son) takım id listesi.
+ * Saf: store hem seed bu fonksiyonu paylaşır.
+ */
+export function buildPlayoffDrafts(
+  groups: number[][],
+  opts: { qualifiers: number; third_place?: boolean; placement?: boolean },
+): DraftMatch[] {
+  const Q = Math.max(1, opts.qualifiers);
+  const G = groups.length;
+
+  // Çapraz tohum: [A1, B1, ..., A2, B2, ...]
+  const seedList: number[] = [];
+  for (let r = 0; r < Q; r++) {
+    for (const g of groups) if (g[r] != null) seedList.push(g[r]);
+  }
+
+  const drafts = generateSingleElim(seedList, {
+    seeded: true,
+    third_place: opts.third_place ?? true,
+  });
+
+  // Yerleştirme maçları (sadece 2 grup): her alt sıra için A vs B.
+  if (opts.placement && G === 2) {
+    const minSize = Math.min(groups[0].length, groups[1].length);
+    for (let r = Q; r < minSize; r++) {
+      const place = r * G + 1;
+      drafts.push(
+        baseDraft({
+          stage_type: "playoff",
+          stage_name: `Матч за ${place}-е место`,
+          home_team_id: groups[0][r] ?? null,
+          away_team_id: groups[1][r] ?? null,
+        }),
+      );
+    }
+  }
+
+  return drafts;
+}
+
+/* ------------------------------------------------------------- Materialize */
+
+/**
+ * Tek-maçlık KO taslak listesini çok-ayaklı hâle genişletir.
+ * koLegs=1: değişmez. koLegs=2: her maç için 2 kopya — sadece son ayak
+ * `next_local_index` zincirini taşır (kazananı sonraki tura ilerletir).
+ * Erken ayaklar bağımsız oynanır; kazanan belirlenmez.
+ */
+export function expandKOLegs(
+  drafts: DraftMatch[],
+  koLegs: 1 | 2 | 3,
+): DraftMatch[] {
+  if (koLegs === 1) return drafts;
+
+  const result: DraftMatch[] = [];
+  // original index → new index of its last leg (the decisive one)
+  const origToLast = new Map<number, number>();
+
+  for (let origIdx = 0; origIdx < drafts.length; origIdx++) {
+    const orig = drafts[origIdx];
+    for (let leg = 1; leg <= koLegs; leg++) {
+      const isDecisive = leg === koLegs;
+      const newIdx = result.length;
+      if (isDecisive) origToLast.set(origIdx, newIdx);
+      const baseLabel =
+        orig.stage_name ?? STAGE_LABEL[orig.stage_type] ?? orig.stage_type;
+      result.push({
+        ...orig,
+        stage_name: `${baseLabel} — ${leg} матч`,
+        next_local_index: isDecisive ? orig.next_local_index : null,
+        next_slot: isDecisive ? orig.next_slot : null,
+        loser_next_local_index: isDecisive ? orig.loser_next_local_index : null,
+        loser_next_slot: isDecisive ? orig.loser_next_slot : null,
+      });
+    }
+  }
+
+  // Remap next_local_index references to point at last-leg copies
+  for (const d of result) {
+    if (d.next_local_index != null)
+      d.next_local_index = origToLast.get(d.next_local_index) ?? null;
+    if (d.loser_next_local_index != null)
+      d.loser_next_local_index =
+        origToLast.get(d.loser_next_local_index) ?? null;
+  }
+
+  return result;
+}
+
+/**
+ * Taslakları gerçek `Match`'lere çevirir. `nextId` bir id ayırıcıdır (db/seq).
+ * `next_local_index` dizi indeksini gerçek id'ye eşler.
+ */
+export function materializeDraftMatches(
+  drafts: DraftMatch[],
+  ctx: { tournament_id: number; category_id: number; nextId: () => number },
+): Match[] {
+  const ids = drafts.map(() => ctx.nextId());
+  return drafts.map((d, i) => {
+    const { next_local_index, loser_next_local_index, ...rest } = d;
+    return {
+      ...rest,
+      id: ids[i],
+      tournament_id: ctx.tournament_id,
+      category_id: ctx.category_id,
+      next_match_id: next_local_index == null ? null : ids[next_local_index],
+      loser_next_match_id:
+        loser_next_local_index == null ? null : ids[loser_next_local_index],
+    };
+  });
+}

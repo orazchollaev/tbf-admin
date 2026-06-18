@@ -1,0 +1,95 @@
+{
+  "nodes": [
+    {
+      "id": "c_users_ochollaev_desktop_tbf_admin_readme_md",
+      "label": "README.md",
+      "file_type": "document",
+      "source_file": "C:\\Users\\OChollaev\\Desktop\\tbf-admin\\README.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "tbf_admin_readme_\u0430\u0434\u043c\u0438\u043d_\u043f\u0430\u043d\u0435\u043b\u044c_\u0444\u0431\u0442_tbf_admin",
+      "label": "\u0410\u0434\u043c\u0438\u043d-\u043f\u0430\u043d\u0435\u043b\u044c \u0424\u0411\u0422 (tbf-admin)",
+      "file_type": "document",
+      "source_file": "C:\\Users\\OChollaev\\Desktop\\tbf-admin\\README.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "tbf_admin_readme_\u0441\u0442\u0435\u043a",
+      "label": "\u0421\u0442\u0435\u043a",
+      "file_type": "document",
+      "source_file": "C:\\Users\\OChollaev\\Desktop\\tbf-admin\\README.md",
+      "source_location": "L7"
+    },
+    {
+      "id": "tbf_admin_readme_\u0430\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u0430_\u043c\u043e\u0434\u0443\u043b\u044c\u043d\u0430\u044f",
+      "label": "\u0410\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u0430 (\u043c\u043e\u0434\u0443\u043b\u044c\u043d\u0430\u044f)",
+      "file_type": "document",
+      "source_file": "C:\\Users\\OChollaev\\Desktop\\tbf-admin\\README.md",
+      "source_location": "L16"
+    },
+    {
+      "id": "tbf_admin_readme_\u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0430",
+      "label": "\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0430",
+      "file_type": "document",
+      "source_file": "C:\\Users\\OChollaev\\Desktop\\tbf-admin\\README.md",
+      "source_location": "L36"
+    },
+    {
+      "id": "tbf_admin_readme_\u0437\u0430\u043f\u0443\u0441\u043a",
+      "label": "\u0417\u0430\u043f\u0443\u0441\u043a",
+      "file_type": "document",
+      "source_file": "C:\\Users\\OChollaev\\Desktop\\tbf-admin\\README.md",
+      "source_location": "L44"
+    }
+  ],
+  "edges": [
+    {
+      "source": "c_users_ochollaev_desktop_tbf_admin_readme_md",
+      "target": "tbf_admin_readme_\u0430\u0434\u043c\u0438\u043d_\u043f\u0430\u043d\u0435\u043b\u044c_\u0444\u0431\u0442_tbf_admin",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "C:\\Users\\OChollaev\\Desktop\\tbf-admin\\README.md",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "tbf_admin_readme_\u0430\u0434\u043c\u0438\u043d_\u043f\u0430\u043d\u0435\u043b\u044c_\u0444\u0431\u0442_tbf_admin",
+      "target": "tbf_admin_readme_\u0441\u0442\u0435\u043a",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "C:\\Users\\OChollaev\\Desktop\\tbf-admin\\README.md",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "tbf_admin_readme_\u0430\u0434\u043c\u0438\u043d_\u043f\u0430\u043d\u0435\u043b\u044c_\u0444\u0431\u0442_tbf_admin",
+      "target": "tbf_admin_readme_\u0430\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u0430_\u043c\u043e\u0434\u0443\u043b\u044c\u043d\u0430\u044f",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "C:\\Users\\OChollaev\\Desktop\\tbf-admin\\README.md",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "tbf_admin_readme_\u0430\u0434\u043c\u0438\u043d_\u043f\u0430\u043d\u0435\u043b\u044c_\u0444\u0431\u0442_tbf_admin",
+      "target": "tbf_admin_readme_\u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0430",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "C:\\Users\\OChollaev\\Desktop\\tbf-admin\\README.md",
+      "source_location": "L36",
+      "weight": 1.0
+    },
+    {
+      "source": "tbf_admin_readme_\u0430\u0434\u043c\u0438\u043d_\u043f\u0430\u043d\u0435\u043b\u044c_\u0444\u0431\u0442_tbf_admin",
+      "target": "tbf_admin_readme_\u0437\u0430\u043f\u0443\u0441\u043a",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "C:\\Users\\OChollaev\\Desktop\\tbf-admin\\README.md",
+      "source_location": "L44",
+      "weight": 1.0
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

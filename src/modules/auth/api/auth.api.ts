@@ -1,4 +1,5 @@
 import { http } from "@/shared/api";
+import { ENDPOINTS } from "@/shared/constants/endpoints";
 import type { LoginPayload, LoginResponse } from "../types";
 
 /**
@@ -7,6 +8,6 @@ import type { LoginPayload, LoginResponse } from "../types";
  */
 export const authApi = {
   login(payload: LoginPayload) {
-    return http.post<LoginResponse>("/admin/auth/login", payload);
+    return http.post<LoginResponse>(ENDPOINTS.auth.login, payload);
   },
 };

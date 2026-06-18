@@ -1,17 +1,21 @@
 <script setup lang="ts">
-import { computed, reactive, ref } from "vue";
-import SelectButton from "primevue/selectbutton";
+import { reactive, ref } from "vue";
 import InputText from "primevue/inputtext";
 import Select from "primevue/select";
 import DatePicker from "primevue/datepicker";
-import FileUpload, { type FileUploadSelectEvent } from "primevue/fileupload";
 import Button from "primevue/button";
-import { fileApi, resolveFileUrl } from "@/shared/api";
+import LangSelector from "@/shared/components/LangSelector.vue";
+import LangField from "@/shared/components/LangField.vue";
+import ImageUploadField from "@/shared/components/ImageUploadField.vue";
 import { useNotify } from "@/shared/composables/useNotify";
+import {
+  useFormValidation,
+  rule,
+} from "@/shared/composables/useFormValidation";
+import { FILE_MENU, FILE_TYPE } from "@/shared/constants/files";
 import { clubsApi } from "../api/clubs.api";
 import { emptyFormModel, toClubPayload, toFormModel } from "../mappers";
 import {
-  LANGS,
   SOCIAL_TYPES,
   type Club,
   type Lang,
@@ -22,6 +26,7 @@ const props = defineProps<{ club?: Club | null }>();
 const emit = defineEmits<{ saved: []; cancel: [] }>();
 
 const notify = useNotify();
+const { validate } = useFormValidation();
 
 // Düzenleme modunda kulüp verisinden, değilse boş modelle başla.
 const model = reactive<ClubFormModel>(
@@ -30,69 +35,6 @@ const model = reactive<ClubFormModel>(
 
 // Aktif dil — çok dilli alanların tümü bu dile göre gösterilir.
 const activeLang = ref<Lang>("ru");
-const activeLangLabel = computed(
-  () => LANGS.find((l) => l.code === activeLang.value)?.label ?? "",
-);
-
-// Ad alanı hangi dillerde dolu — kullanıcıya "en az 1" durumunu görünür kılar.
-const nameStatus = computed(() =>
-  LANGS.map((l) => ({ ...l, filled: model.name[l.code].trim() !== "" })),
-);
-
-// --- Logo yükleme (gerçek API: /admin/file/upload-file, menu=team&type=image) ---
-const logoPreview = ref<string | null>(null);
-const logoUploading = ref(false);
-// FileUpload (basic) kendi iç state'inde seçilen dosya adını tutar; silince
-// bu key'i artırıp bileşeni yeniden mount ederek adı da temizliyoruz.
-const logoInputKey = ref(0);
-
-// Gösterilecek logo: yeni yüklenen object URL'i öncelikli; yoksa düzenlemede
-// mevcut sunucu yolundan (image_path) çözülen URL.
-const logoSrc = computed(
-  () =>
-    logoPreview.value ??
-    (model.logoPath ? resolveFileUrl(model.logoPath) : null),
-);
-
-async function onLogoSelect(event: FileUploadSelectEvent): Promise<void> {
-  const file = (Array.isArray(event.files) ? event.files[0] : event.files) as
-    | File
-    | undefined;
-  if (!file) return;
-
-  const previous = model.logoPath;
-  logoUploading.value = true;
-  try {
-    const { data } = await fileApi.uploadFile(file, {
-      menu: "team",
-      type: "image",
-    });
-    model.logoPath = data.file_path;
-    if (logoPreview.value) URL.revokeObjectURL(logoPreview.value);
-    logoPreview.value = URL.createObjectURL(file);
-    // Yeni logo yüklendiyse eskisini sunucudan temizle (best-effort).
-    if (previous) fileApi.deleteFile(previous).catch(() => {});
-    notify.success("Логотип загружен.");
-  } catch {
-    notify.error("Не удалось загрузить логотип.");
-  } finally {
-    logoUploading.value = false;
-  }
-}
-
-async function removeLogo(): Promise<void> {
-  if (!model.logoPath) return;
-  try {
-    await fileApi.deleteFile(model.logoPath);
-    model.logoPath = null;
-    if (logoPreview.value) URL.revokeObjectURL(logoPreview.value);
-    logoPreview.value = null;
-    logoInputKey.value++; // FileUpload'ı sıfırla (dosya adı kalmasın)
-    notify.info("Логотип удалён.");
-  } catch {
-    notify.error("Не удалось удалить логотип.");
-  }
-}
 
 function socialMeta(value: string) {
   return SOCIAL_TYPES.find((t) => t.value === value);
@@ -138,15 +80,14 @@ function removeSocial(index: number): void {
 const submitting = ref(false);
 
 async function onSubmit(): Promise<void> {
-  const hasName = LANGS.some((l) => model.name[l.code].trim() !== "");
-  if (!hasName) {
-    notify.warn("Введите название клуба хотя бы на одном языке.");
-    return;
-  }
-  if (!model.logoPath) {
-    notify.warn("Логотип обязателен.");
-    return;
-  }
+  const valid = validate([
+    rule.requiredLang(
+      model.name,
+      "Введите название клуба хотя бы на одном языке.",
+    ),
+    rule.required(model.logoPath, "Логотип обязателен."),
+  ]);
+  if (!valid) return;
 
   submitting.value = true;
   try {
@@ -173,85 +114,85 @@ defineExpose({ submit: onSubmit, submitting });
 <template>
   <div class="club-form">
     <!-- Üstte tek dil seçici: tüm çok dilli alanlar bu dile göre gösterilir -->
-    <div class="club-form__lang">
-      <span class="club-form__lang-label">Язык контента</span>
-      <SelectButton
-        v-model="activeLang"
-        :options="LANGS"
-        option-label="label"
-        option-value="code"
-        :allow-empty="false"
-        aria-label="Язык контента"
-      />
-    </div>
+    <LangSelector v-model="activeLang" />
 
     <!-- Информация о клубе -->
     <section class="club-form__section">
       <h3 class="club-form__section-title">Информация о клубе</h3>
 
-      <div class="club-form__field">
-        <label for="club-name">Название <span class="required">*</span></label>
-        <InputText
-          id="club-name"
-          v-model="model.name[activeLang]"
-          :placeholder="`Название (${activeLangLabel})`"
-        />
-        <div class="club-form__lang-status">
-          <span
-            v-for="s in nameStatus"
-            :key="s.code"
-            class="club-form__lang-chip"
-            :class="{ 'club-form__lang-chip--filled': s.filled }"
-          >
-            <i :class="s.filled ? 'pi pi-check' : 'pi pi-minus'" />
-            {{ s.code.toUpperCase() }}
-          </span>
+      <!-- Логотип -->
+      <section class="club-form__section">
+        <h3 class="club-form__section-title">
+          Логотип <span class="required">*</span>
+        </h3>
+
+        <ImageUploadField
+          v-model="model.logoPath"
+          :menu="FILE_MENU.team"
+          :type="FILE_TYPE.image"
+          choose-label="Выбрать логотип"
+          icon="pi pi-image"
+          fit="contain"
+          alt="Предпросмотр логотипа"
+          :messages="{
+            uploaded: 'Логотип загружен.',
+            uploadError: 'Не удалось загрузить логотип.',
+            removed: 'Логотип удалён.',
+            removeError: 'Не удалось удалить логотип.',
+          }"
+        >
+          <template #hint>
+            <small class="club-form__hint">
+              PNG / JPG, рекомендуется квадратное соотношение.
+            </small>
+          </template>
+        </ImageUploadField>
+      </section>
+
+      <LangField
+        v-model="model.name"
+        :lang="activeLang"
+        label="Название"
+        required
+        id="club-name"
+      >
+        <template #hint>
           <small class="club-form__hint"
             >Заполните хотя бы на одном языке</small
           >
-        </div>
-      </div>
+        </template>
+      </LangField>
 
-      <div class="club-form__field">
-        <label for="club-short">Краткое название</label>
-        <InputText
-          id="club-short"
-          v-model="model.shortName[activeLang]"
-          :placeholder="`Краткое название (${activeLangLabel})`"
-        />
-      </div>
-
-      <div class="club-form__field">
-        <label for="club-long">Полное название</label>
-        <InputText
-          id="club-long"
-          v-model="model.longName[activeLang]"
-          :placeholder="`Полное название (${activeLangLabel})`"
-        />
-      </div>
+      <LangField
+        v-model="model.shortName"
+        :lang="activeLang"
+        label="Краткое название"
+        id="club-short"
+      />
+      <LangField
+        v-model="model.longName"
+        :lang="activeLang"
+        label="Полное название"
+        id="club-long"
+      />
     </section>
 
     <!-- Расположение и детали -->
     <section class="club-form__section">
       <h3 class="club-form__section-title">Расположение и детали</h3>
 
-      <div class="club-form__field">
-        <label for="club-loc">Расположение</label>
-        <InputText
-          id="club-loc"
-          v-model="model.location[activeLang]"
-          :placeholder="`Расположение (${activeLangLabel})`"
-        />
-      </div>
-
-      <div class="club-form__field">
-        <label for="training-hall">Тренировочный зал</label>
-        <InputText
-          id="training-hall"
-          v-model="model.trainingHall[activeLang]"
-          :placeholder="`Тренировочный зал (${activeLangLabel})`"
-        />
-      </div>
+      <LangField
+        v-model="model.location"
+        :lang="activeLang"
+        label="Расположение"
+        id="club-loc"
+      />
+      <LangField
+        v-model="model.trainingHall"
+        :lang="activeLang"
+        label="Тренировочный зал"
+        id="training-hall"
+      />
 
       <div class="club-form__field">
         <label for="founded-date">Год основания</label>
@@ -324,52 +265,6 @@ defineExpose({ submit: onSubmit, submitting });
         size="small"
         @click="addSocial"
       />
-    </section>
-
-    <!-- Логотип -->
-    <section class="club-form__section">
-      <h3 class="club-form__section-title">
-        Логотип <span class="required">*</span>
-      </h3>
-
-      <div class="club-form__logo">
-        <div class="club-form__logo-box">
-          <img
-            v-if="logoSrc"
-            :src="logoSrc"
-            alt="Предпросмотр логотипа"
-            class="club-form__logo-img"
-          />
-          <i v-else class="pi pi-image club-form__logo-icon" />
-        </div>
-        <div class="club-form__logo-actions">
-          <FileUpload
-            :key="logoInputKey"
-            mode="basic"
-            :auto="false"
-            accept="image/*"
-            choose-label="Выбрать логотип"
-            choose-icon="pi pi-upload"
-            custom-upload
-            :disabled="logoUploading"
-            @select="onLogoSelect"
-          />
-          <Button
-            v-if="model.logoPath"
-            type="button"
-            label="Удалить"
-            icon="pi pi-trash"
-            severity="danger"
-            text
-            size="small"
-            @click="removeLogo"
-          />
-          <small v-if="logoUploading" class="club-form__hint">Загрузка…</small>
-          <small v-else class="club-form__hint">
-            PNG / JPG, рекомендуется квадратное соотношение.
-          </small>
-        </div>
-      </div>
     </section>
   </div>
 </template>

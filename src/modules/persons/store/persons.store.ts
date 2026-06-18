@@ -1,23 +1,23 @@
 import { defineStore } from "pinia";
-import { ref } from "vue";
-import type { Person } from "../types";
+import { useListResource } from "@/shared/composables/useListResource";
+import { personsApi } from "../api/persons.api";
+import type { Person, PersonRole } from "../types";
 
-/**
- * Persons store (id 'persons'). API'ler henüz hazır olmadığı için liste boş
- * (mock) tutuluyor. Uçlar gelince fetchPersons gerçek çağrıyla doldurulacak.
- */
 export const usePersonsStore = defineStore("persons", () => {
-  const persons = ref<Person[]>([]);
-  const loading = ref(false);
+  const r = useListResource<Person>(personsApi, { pageSize: 10 });
 
-  // API hazır olunca: personsApi.getAll() ile doldurulacak.
-  async function fetchPersons(): Promise<void> {
-    // no-op (API hazır değil)
-  }
-
-  function removePerson(id: number): void {
-    persons.value = persons.value.filter((p) => p.id !== id);
-  }
-
-  return { persons, loading, fetchPersons, removePerson };
+  return {
+    persons: r.items,
+    totalCount: r.totalCount,
+    loading: r.loading,
+    initialLoading: r.initialLoading,
+    error: r.error,
+    page: r.page,
+    pageSize: r.pageSize,
+    fetchPersons: r.load,
+    setPersonsPage: r.setPage,
+    searchPersons: r.setSearch,
+    setPersonsRole: (role?: PersonRole) => r.setFilters({ sortByRole: role }),
+    removePerson: r.remove,
+  };
 });

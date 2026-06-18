@@ -1,5 +1,9 @@
-import type { Club, ClubPayload, ClubFormModel, Localized } from "./types";
+import { makeLocalized, pickLocalized } from "@/shared/utils/localized";
+import type { Club, ClubPayload, ClubFormModel } from "./types";
 import { emptyLocalized } from "./types";
+
+// Liste sayfası ortak helper'ı buradan içe aktarır (geri uyumluluk).
+export { pickLocalized } from "@/shared/utils/localized";
 
 /**
  * Form modeli ile API gövdesi arasındaki dönüşümler.
@@ -32,32 +36,18 @@ export function toClubPayload(m: ClubFormModel): ClubPayload {
   };
 }
 
-const localized = (tm: string, ru: string, en: string): Localized => ({
-  tk: tm ?? "",
-  ru: ru ?? "",
-  en: en ?? "",
-});
-
 /** Sunucu kulübünü form modeline çevirir (düzenleme için). */
 export function toFormModel(c: Club): ClubFormModel {
   return {
-    name: localized(c.name_tm, c.name_ru, c.name_en),
-    shortName: localized(c.short_name_tm, c.short_name_ru, c.short_name_en),
-    longName: localized(c.long_name_tm, c.long_name_ru, c.long_name_en),
-    location: localized(c.address_tm, c.address_ru, c.address_en),
-    trainingHall: localized(c.gym_tm, c.gym_ru, c.gym_en),
+    name: makeLocalized(c.name_tm, c.name_ru, c.name_en),
+    shortName: makeLocalized(c.short_name_tm, c.short_name_ru, c.short_name_en),
+    longName: makeLocalized(c.long_name_tm, c.long_name_ru, c.long_name_en),
+    location: makeLocalized(c.address_tm, c.address_ru, c.address_en),
+    trainingHall: makeLocalized(c.gym_tm, c.gym_ru, c.gym_en),
     socials: (c.contacts ?? []).map((s) => ({ type: s.type, value: s.value })),
     logoPath: c.image_path || null,
     foundedDate: c.year_founded ? new Date(c.year_founded, 0, 1) : null,
   };
-}
-
-/**
- * Çok dilli bir alandan gösterilecek değeri seçer: önce Rusça, yoksa dolu olan
- * ilk dil (tm → en). Hiçbiri yoksa "—".
- */
-export function pickLocalized(ru?: string, tm?: string, en?: string): string {
-  return ru || tm || en || "—";
 }
 
 /** Kulüp adından gösterilecek değeri seç (ru → tm → en). */

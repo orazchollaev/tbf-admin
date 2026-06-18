@@ -6,6 +6,7 @@ export { usePersonsStore } from "./store/persons.store";
 export { personsApi } from "./api/persons.api";
 export type {
   Person,
+  PersonPayload,
   PersonFormModel,
   PersonRole,
   Gender,
