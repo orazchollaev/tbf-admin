@@ -25,6 +25,27 @@ const route = useRoute();
 const router = useRouter();
 const store = useTournamentStore();
 
+const VALID_TABS = [
+  "overview",
+  "categories",
+  "courts",
+  "teams",
+  "formats",
+  "results",
+  "standings",
+] as const;
+const activeTab = computed({
+  get() {
+    const q = route.query.tab as string | undefined;
+    return VALID_TABS.includes(q as (typeof VALID_TABS)[number])
+      ? q!
+      : "overview";
+  },
+  set(val: string) {
+    router.replace({ query: { ...route.query, tab: val } });
+  },
+});
+
 const t = computed(() => store.tournament);
 const statusMeta = computed(() =>
   STATUS_OPTIONS.find((s) => s.value === t.value?.status),
@@ -94,7 +115,7 @@ const TABS = [
         </div>
       </header>
 
-      <Tabs value="overview" class="t-detail__tabs" scrollable>
+      <Tabs v-model:value="activeTab" class="t-detail__tabs" scrollable>
         <TabList>
           <Tab v-for="tab in TABS" :key="tab.value" :value="tab.value">
             <i :class="tab.icon" /> {{ tab.label }}

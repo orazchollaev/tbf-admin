@@ -49,6 +49,11 @@ export interface GenerateResult {
   count?: number;
 }
 
+export interface PodiumEntry {
+  rank: 1 | 2 | 3;
+  teamId: number;
+}
+
 export const useTournamentStore = defineStore("tournament-detail", () => {
   /* --------------------------------------------------------------- state */
   const tournament = ref<import("../types").Tournament | null>(null);
@@ -206,6 +211,29 @@ export const useTournamentStore = defineStore("tournament-detail", () => {
     } finally {
       saving.value = false;
     }
+  }
+
+  async function updateTeamRoster(
+    team: Team,
+    role: "player" | "coach",
+    ids: number[],
+    nameMap: Map<number, string>,
+  ): Promise<void> {
+    const toRoster = (list: number[]): import("../types").RosterMember[] =>
+      list.map((id) => ({
+        id,
+        person_id: id,
+        name: nameMap.get(id) ?? String(id),
+        role,
+      }));
+
+    const updated: Team = {
+      ...team,
+      players: role === "player" ? toRoster(ids) : team.players,
+      coaches: role === "coach" ? toRoster(ids) : team.coaches,
+    };
+    await tournamentsApi.teams.update(updated);
+    teams.value = await tournamentsApi.teams.list(tId());
   }
 
   async function removeTeam(team: Team): Promise<void> {
@@ -771,6 +799,52 @@ export const useTournamentStore = defineStore("tournament-detail", () => {
     return playoffMatchesFor(categoryId).length > 0;
   }
 
+  /**
+   * Kategori için podyum (1./2./3. takım).
+   * Bracket formatları: final + bronz maçtan türetilir.
+   * Lig/round_robin/group_stage: puan tablosu sıralamasından.
+   */
+  function podiumFor(categoryId: number): PodiumEntry[] {
+    const cat = categories.value.find((c) => c.id === categoryId);
+    if (!cat) return [];
+    const fmt = cat.format;
+
+    if (fmt === "single_elim" || fmt === "group_playoff") {
+      const playoff = playoffMatchesFor(categoryId);
+      if (!playoff.length) return [];
+      const nonBronze = playoff.filter(
+        (m) => m.stage_name !== "Матч за 3-е место",
+      );
+      if (!nonBronze.length) return [];
+      const maxRound = Math.max(...nonBronze.map((m) => m.round_index ?? 0));
+      const finalMatch = nonBronze.find((m) => m.round_index === maxRound);
+      const out: PodiumEntry[] = [];
+      if (finalMatch && isDecided(finalMatch)) {
+        const win = getWinnerId(finalMatch);
+        const lose =
+          win === finalMatch.home_team_id
+            ? finalMatch.away_team_id
+            : finalMatch.home_team_id;
+        if (win != null) out.push({ rank: 1, teamId: win });
+        if (lose != null) out.push({ rank: 2, teamId: lose });
+      }
+      const bronze = playoff.find(
+        (m) => m.stage_name === "Матч за 3-е место" && isDecided(m),
+      );
+      if (bronze) {
+        const win = getWinnerId(bronze);
+        if (win != null) out.push({ rank: 3, teamId: win });
+      }
+      return out;
+    }
+
+    // league / round_robin / group_stage → standings top 3
+    const rows = standingsFor(categoryId);
+    return rows
+      .slice(0, 3)
+      .map((r, i) => ({ rank: (i + 1) as 1 | 2 | 3, teamId: r.team_id }));
+  }
+
   function teamName(id: number | null): string {
     if (id == null) return "—";
     const t = teams.value.find((t) => t.id === id);
@@ -824,6 +898,7 @@ export const useTournamentStore = defineStore("tournament-detail", () => {
     groupStandingsFor,
     playoffMatchesFor,
     placementMatchesFor,
+    podiumFor,
     hasBracket,
     groupsComplete,
     groupLettersFor,
@@ -841,6 +916,7 @@ export const useTournamentStore = defineStore("tournament-detail", () => {
     saveCourt,
     removeCourt,
     saveTeam,
+    updateTeamRoster,
     removeTeam,
     assignTeamGroup,
     randomizeGroups,

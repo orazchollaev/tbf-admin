@@ -1,0 +1,47 @@
+import { http } from "@/shared/api/http";
+import { ENDPOINTS } from "@/shared/constants/endpoints";
+import type {
+  AddCoachPayload,
+  AddPlayerPayload,
+  DropdownParams,
+  NationalCoach,
+  NationalFilters,
+  NationalPlayer,
+  PersonalDDL,
+  UpdateCoachPayload,
+  UpdatePlayerPayload,
+} from "../types";
+
+const E = ENDPOINTS.nationalTeam;
+
+/**
+ * Milli takım API'si. get-all uçları diziyi doğrudan döner (ListResponse değil),
+ * bu yüzden createCrudApi kullanılmaz; çağrılar query param tabanlıdır.
+ */
+export const nationalTeamApi = {
+  /* ---------------------------------------------------------------- players */
+  getPlayers: (params: NationalFilters) =>
+    http.get<NationalPlayer[]>(E.players, { params }),
+
+  addPlayer: (body: AddPlayerPayload) => http.post(E.addPlayer, body),
+
+  updatePlayer: (body: UpdatePlayerPayload) => http.put(E.updatePlayer, body),
+
+  removePlayer: (id: number) => http.delete(E.deletePlayer, { params: { id } }),
+
+  playersDropdown: (params: DropdownParams) =>
+    http.get<PersonalDDL[]>(E.playersDropdown, { params }),
+
+  /* ---------------------------------------------------------------- coaches */
+  getCoaches: (params: NationalFilters) =>
+    http.get<NationalCoach[]>(E.coaches, { params }),
+
+  addCoach: (body: AddCoachPayload) => http.post(E.addCoach, body),
+
+  updateCoach: (body: UpdateCoachPayload) => http.put(E.updateCoach, body),
+
+  removeCoach: (id: number) => http.delete(E.deleteCoach, { params: { id } }),
+
+  coachesDropdown: (params: DropdownParams) =>
+    http.get<PersonalDDL[]>(E.coachesDropdown, { params }),
+};

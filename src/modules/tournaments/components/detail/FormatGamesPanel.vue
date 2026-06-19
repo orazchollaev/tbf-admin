@@ -6,9 +6,7 @@ import Button from "primevue/button";
 import Select from "primevue/select";
 import Tag from "primevue/tag";
 import AppModal from "@/shared/components/AppModal.vue";
-import { useNotify } from "@/shared/composables/useNotify";
 import { useCrudList } from "@/shared/composables/useCrudList";
-import { useConfirmDelete } from "@/shared/composables/useConfirmDelete";
 import { useTournamentStore } from "../../store/tournament.store";
 import MatchForm from "./MatchForm.vue";
 import { pickName } from "../../mappers";
@@ -29,7 +27,6 @@ defineProps<{
 const emit = defineEmits<{ "update:courtFilter": [v: number | null] }>();
 
 const store = useTournamentStore();
-const notify = useNotify();
 
 const courtOptions = computed(() =>
   store.courts.map((c) => ({ value: c.id, label: pickName(c.name) })),
@@ -46,13 +43,11 @@ function statusMeta(v: string) {
   return MATCH_STATUS_OPTIONS.find((s) => s.value === v);
 }
 
-const { confirmDelete } = useConfirmDelete();
 const {
   showForm,
   editing,
   formRef,
   modalHeader,
-  openCreate,
   openEdit,
   submitForm,
   onSaved,
@@ -62,21 +57,6 @@ const {
   reload: () => {},
   onSearch: () => {},
 });
-
-function onDeleteMatch(m: Match): void {
-  confirmDelete({
-    header: "Удаление матча",
-    message: "Удалить матч?",
-    onAccept: async () => {
-      try {
-        await store.removeMatch(m);
-        notify.success("Матч удалён.");
-      } catch {
-        notify.error("Не удалось удалить матч.");
-      }
-    },
-  });
-}
 </script>
 
 <template>
@@ -93,12 +73,6 @@ function onDeleteMatch(m: Match): void {
         @update:model-value="emit('update:courtFilter', $event)"
       />
       <div class="fmt__sched-spacer" />
-      <Button
-        label="Добавить матч"
-        icon="pi pi-plus"
-        size="small"
-        @click="openCreate"
-      />
     </div>
 
     <DataTable :value="filteredMatches" data-key="id" striped-rows>
@@ -152,24 +126,15 @@ function onDeleteMatch(m: Match): void {
           />
         </template>
       </Column>
-      <Column header="" style="width: 90px">
+      <Column header="" style="width: 50px">
         <template #body="{ data }">
-          <div class="tab__actions">
-            <Button
-              icon="pi pi-pencil"
-              severity="secondary"
-              text
-              rounded
-              @click="openEdit(data)"
-            />
-            <Button
-              icon="pi pi-trash"
-              severity="danger"
-              text
-              rounded
-              @click="onDeleteMatch(data)"
-            />
-          </div>
+          <Button
+            icon="pi pi-pencil"
+            severity="secondary"
+            text
+            rounded
+            @click="openEdit(data)"
+          />
         </template>
       </Column>
     </DataTable>

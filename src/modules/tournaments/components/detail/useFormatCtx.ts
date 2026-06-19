@@ -282,7 +282,7 @@ export function useFormatCtx(selectedCat: Readonly<Ref<Category | null>>) {
   }
 
   watch(
-    [pools, qualifiers, hasKO],
+    [pools, qualifiers, hasKO, catTeams],
     () => {
       if (hasKO.value) buildStandardSeedBoard();
     },

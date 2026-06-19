@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, provide } from "vue";
 import Select from "primevue/select";
+import SelectButton from "primevue/selectbutton";
 import Button from "primevue/button";
 import Tag from "primevue/tag";
 import { useConfirm } from "primevue/useconfirm";
@@ -19,6 +20,10 @@ const confirm = useConfirm();
 /* ── Mode ── */
 type Mode = "setup" | "games";
 const mode = ref<Mode>("setup");
+const modeOptions = [
+  { label: "Настройка", value: "setup", icon: "pi pi-cog" },
+  { label: "Игры", value: "games", icon: "pi pi-calendar" },
+];
 
 /* ── Category ── */
 const selectedCatId = ref<number | null>(null);
@@ -221,22 +226,18 @@ async function doSeedPlayoff(): Promise<void> {
   <div class="fmt">
     <!-- ══ TOP BAR ══ -->
     <div class="fmt__topbar">
-      <div class="fmt__mode-btns">
-        <button
-          class="fmt__mode-btn"
-          :class="{ 'fmt__mode-btn--active': mode === 'setup' }"
-          @click="mode = 'setup'"
-        >
-          <i class="pi pi-cog" /> Настройка
-        </button>
-        <button
-          class="fmt__mode-btn"
-          :class="{ 'fmt__mode-btn--active': mode === 'games' }"
-          @click="mode = 'games'"
-        >
-          <i class="pi pi-calendar" /> Игры
-        </button>
-      </div>
+      <SelectButton
+        v-model="mode"
+        :options="modeOptions"
+        option-label="label"
+        option-value="value"
+        :allow-empty="false"
+      >
+        <template #option="{ option }">
+          <i :class="option.icon" />
+          {{ option.label }}
+        </template>
+      </SelectButton>
 
       <div class="fmt__topbar-right">
         <template v-if="mode === 'setup' && selectedCat">
@@ -356,6 +357,7 @@ async function doSeedPlayoff(): Promise<void> {
       <!-- CENTER: Setup or Games -->
       <FormatSetupPanel
         v-if="mode === 'setup' && selectedCat"
+        :key="selectedCatId ?? 0"
         :has-played-matches="hasPlayedMatches"
       />
       <div v-else-if="mode === 'setup'" class="fmt__empty">
@@ -371,7 +373,7 @@ async function doSeedPlayoff(): Promise<void> {
       />
 
       <!-- RIGHT PANEL -->
-      <aside v-if="selectedCat" class="fmt__right">
+      <aside v-if="selectedCat && mode === 'setup'" class="fmt__right">
         <template v-if="mode === 'setup'">
           <div class="fmt__summary-title">ОБЗОР</div>
           <div class="fmt__summary-card">
@@ -420,17 +422,6 @@ async function doSeedPlayoff(): Promise<void> {
             Статистика рассчитана на основе текущих настроек формата.
           </div>
         </template>
-
-        <template v-if="mode === 'games'">
-          <div class="fmt__summary-title">
-            АКТИВНОСТИ
-            <button class="fmt__act-add"><i class="pi pi-plus" /></button>
-          </div>
-          <div class="fmt__act-empty">
-            Нет активностей (перерывы, церемонии и т.д.).<br />
-            Добавьте их кнопкой выше.
-          </div>
-        </template>
       </aside>
     </div>
   </div>
@@ -453,41 +444,11 @@ async function doSeedPlayoff(): Promise<void> {
     align-items: center;
     gap: 0.5rem;
     padding: 0.5rem 0.75rem;
-    background: #fff;
+    background: var(--p-surface-0);
     border-bottom: 1px solid var(--p-surface-200, #e4e4e7);
     flex-shrink: 0;
     flex-wrap: wrap;
     row-gap: 0.375rem;
-  }
-  &__mode-btns {
-    display: flex;
-    gap: 0.25rem;
-    flex-shrink: 0;
-  }
-  &__mode-btn {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    padding: 0.35rem 0.75rem;
-    border: 1px solid var(--p-surface-300, #d4d4d8);
-    border-radius: 5px;
-    background: var(--p-surface-50, #fafafa);
-    font-size: 0.82rem;
-    font-weight: 500;
-    cursor: pointer;
-    color: var(--p-text-muted-color, #6b7280);
-    transition: all 0.15s;
-    i {
-      font-size: 0.78rem;
-    }
-    &--active {
-      background: var(--p-surface-700, #3f3f46);
-      border-color: var(--p-surface-700, #3f3f46);
-      color: #fff;
-    }
-    &:hover:not(&--active) {
-      background: var(--p-surface-100, #f4f4f5);
-    }
   }
   &__topbar-right {
     margin-left: auto;
@@ -523,7 +484,7 @@ async function doSeedPlayoff(): Promise<void> {
   &__left {
     width: 240px;
     flex-shrink: 0;
-    background: #fff;
+    background: var(--p-surface-0);
     border-right: 1px solid var(--p-surface-200, #e4e4e7);
     padding: 0.875rem;
     display: flex;
@@ -566,9 +527,9 @@ async function doSeedPlayoff(): Promise<void> {
       flex-shrink: 0;
     }
     &--ok {
-      color: #16a34a;
-      border-color: #bbf7d0;
-      background: #f0fdf4;
+      color: var(--p-green-600);
+      border-color: var(--p-green-200);
+      background: var(--p-green-50);
     }
   }
 
@@ -646,7 +607,7 @@ async function doSeedPlayoff(): Promise<void> {
   &__right {
     width: 220px;
     flex-shrink: 0;
-    background: #fff;
+    background: var(--p-surface-0);
     border-left: 1px solid var(--p-surface-200, #e4e4e7);
     padding: 0.875rem;
     display: flex;
@@ -695,30 +656,6 @@ async function doSeedPlayoff(): Promise<void> {
     color: var(--p-text-muted-color, #6b7280);
     line-height: 1.5;
     margin-top: auto;
-  }
-  &__act-add {
-    width: 22px;
-    height: 22px;
-    border: 1px solid var(--p-surface-300, #d4d4d8);
-    border-radius: 50%;
-    background: #fff;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    i {
-      font-size: 0.7rem;
-    }
-    &:hover {
-      background: var(--p-surface-100, #f4f4f5);
-    }
-  }
-  &__act-empty {
-    font-size: 0.78rem;
-    color: var(--p-text-muted-color, #6b7280);
-    line-height: 1.5;
-    text-align: center;
-    padding: 0.5rem 0;
   }
 }
 </style>

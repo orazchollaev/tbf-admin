@@ -379,17 +379,7 @@ const subsequentRounds = computed(() => {
         <Checkbox v-model="thirdPlace" :binary="true" input-id="ko-third" />
         <label for="ko-third">Матч за 3-е место</label>
       </div>
-      <div class="fmt__pop-check">
-        <Checkbox
-          v-model="placement"
-          :binary="true"
-          input-id="ko-place"
-          :disabled="pools < 2"
-        />
-        <label for="ko-place" :class="{ 'fmt__pop-check--off': pools < 2 }"
-          >Матчи за 5-е / 7-е место</label
-        >
-      </div>
+      <!-- placement (5/7 место) временно скрыт -->
 
       <Divider />
       <div class="fmt__pop-section">Авто-посев</div>

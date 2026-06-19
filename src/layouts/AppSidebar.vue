@@ -12,6 +12,7 @@ const navItems = [
   { label: "Турниры", icon: "pi pi-trophy", to: "/tournaments" },
   { label: "Клубы", icon: "pi pi-users", to: "/clubs" },
   { label: "Персоны", icon: "pi pi-id-card", to: "/persons" },
+  { label: "Сборная", icon: "pi pi-flag", to: "/national-team" },
 ];
 
 const collapsed = ref(localStorage.getItem(STORAGE_KEY) === "1");

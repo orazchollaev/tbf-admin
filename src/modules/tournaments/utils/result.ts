@@ -8,6 +8,7 @@ import type { Match } from "../types";
 /** Kararı belli mi (skor girilmiş ya da hükmen). */
 export function isDecided(m: Match): boolean {
   if (m.status === "forfeit" && m.forfeit) return true;
+  if (m.status === "bye") return true;
   return (
     m.status === "finished" && m.home_score != null && m.away_score != null
   );
@@ -16,6 +17,7 @@ export function isDecided(m: Match): boolean {
 /** Kazanan takım id'si (yoksa null). Basketbolda beraberlik olmaz. */
 export function getWinnerId(m: Match): number | null {
   if (m.status === "forfeit" && m.forfeit) return m.forfeit.winner_team_id;
+  if (m.status === "bye") return m.home_team_id ?? m.away_team_id ?? null;
   if (
     m.status === "finished" &&
     m.home_score != null &&

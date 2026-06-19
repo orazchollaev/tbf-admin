@@ -23,13 +23,46 @@ export const ENDPOINTS = {
     update: "/admin/database/update-personal",
     remove: (id: number) => `/admin/database/delete-personal/${id}`,
   },
-  // Turnuva uçları — backend henüz hazır değil; sözleşmeyi belgeler. Şu an
-  // veri mock gateway'den gelir (modules/tournaments/mock). Hazır olunca
-  // tournaments.api.ts gövdeleri bu yollara http çağrısıyla değiştirilir.
+  // Milli takım (Türkmenistan) — oyuncu/antrenör kadroları.
+  // format/type/gender free-string; serbest değerler frontend'de tanımlı.
+  nationalTeam: {
+    players: "/admin/national-team/get-all-players",
+    addPlayer: "/admin/national-team/add-player",
+    updatePlayer: "/admin/national-team/update-player",
+    deletePlayer: "/admin/national-team/delete-player",
+    coaches: "/admin/national-team/get-all-coaches",
+    addCoach: "/admin/national-team/add-coach",
+    updateCoach: "/admin/national-team/update-coach",
+    deleteCoach: "/admin/national-team/delete-coach",
+    playersDropdown: "/admin/national-team/dropdown-players",
+    coachesDropdown: "/admin/national-team/dropdown-coaches",
+  },
+  // Turnuva yönetimi — yeni backend (tm_* tabloları, /admin/tournaments).
+  // Eski /admin/tournament (winners/schedule) ile karışmaz.
   tournaments: {
-    getAll: "/admin/database/get-all-tournaments",
-    add: "/admin/database/add-tournament",
-    update: "/admin/database/update-tournament",
-    remove: (id: number) => `/admin/database/delete-tournament/${id}`,
+    getAll: "/admin/tournaments",
+    add: "/admin/tournaments",
+    byId: (id: number) => `/admin/tournaments/${id}`,
+    update: (id: number) => `/admin/tournaments/${id}`,
+    remove: (id: number) => `/admin/tournaments/${id}`,
+    ageCategories: "/admin/tournaments/age-categories",
+    // list+add are tournament-nested; update+remove are flat (entity id is unique)
+    categories: (tid: number) => `/admin/tournaments/${tid}/categories`,
+    categoryItem: (id: number) => `/admin/tournaments/categories/${id}`,
+    courts: (tid: number) => `/admin/tournaments/${tid}/courts`,
+    courtItem: (id: number) => `/admin/tournaments/courts/${id}`,
+    teams: (tid: number) => `/admin/tournaments/${tid}/teams`,
+    teamItem: (id: number) => `/admin/tournaments/teams/${id}`,
+    matches: (tid: number) => `/admin/tournaments/${tid}/matches`,
+    matchItem: (id: number) => `/admin/tournaments/matches/${id}`,
+    matchesGenerate: (tid: number) =>
+      `/admin/tournaments/${tid}/matches/generate`,
+    matchesAppend: (tid: number) =>
+      `/admin/tournaments/${tid}/matches/append-generated`,
+    matchesSaveMany: "/admin/tournaments/matches/save-many",
+    matchesClearCategory: (c: number) =>
+      `/admin/tournaments/matches/clear-category/${c}`,
+    matchesClearPlayoff: (c: number) =>
+      `/admin/tournaments/matches/clear-playoff/${c}`,
   },
 } as const;

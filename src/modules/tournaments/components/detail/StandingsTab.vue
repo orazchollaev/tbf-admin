@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import Tag from "primevue/tag";
+import Message from "primevue/message";
 import { useTournamentStore } from "../../store/tournament.store";
 import TournamentBracket from "../TournamentBracket.vue";
 import StandingsTable from "./StandingsTable.vue";
 import { pickName } from "../../mappers";
-import { FORMAT_OPTIONS, type Category, type Match } from "../../types";
+import { FORMAT_OPTIONS, type Category } from "../../types";
 
 const store = useTournamentStore();
 const cats = computed(() => store.sortedCategories);
@@ -27,13 +28,6 @@ function bracketHint(c: Category): string {
   return c.format === "group_playoff"
     ? "Завершите групповой этап и нажмите «Сформировать плей-офф» во вкладке «Расписание»."
     : "Сетка ещё не сгенерирована — вкладка «Расписание».";
-}
-
-function scoreText(m: Match): string {
-  if (m.status === "finished" && m.home_score != null)
-    return `${m.home_score} : ${m.away_score}`;
-  if (m.status === "forfeit") return "20 : 0";
-  return "—";
 }
 </script>
 
@@ -71,47 +65,18 @@ function scoreText(m: Match): string {
       <template v-if="showsBracket(c)">
         <TournamentBracket
           v-if="store.hasBracket(c.id)"
-          :key="`bracket-${c.id}`"
+          :key="`bracket-${c.id}-${store
+            .playoffMatchesFor(c.id)
+            .map((m) => m.id)
+            .join('-')}`"
           :data="store.bracketFor(c.id)"
         />
-        <div v-else class="standings__info-box">
-          <i class="pi pi-info-circle" />
-          <span>{{ bracketHint(c) }}</span>
-        </div>
+        <Message v-else severity="info" :closable="false">
+          {{ bracketHint(c) }}
+        </Message>
       </template>
 
-      <!-- Классификационные (5/7 место) -->
-      <div
-        v-if="store.placementMatchesFor(c.id).length"
-        class="standings__placement"
-      >
-        <h5 class="standings__group-title">
-          <span class="standings__group-badge" style="background: #6b7280"
-            >М</span
-          >
-          Классификационные матчи
-        </h5>
-        <div
-          v-for="m in store.placementMatchesFor(c.id)"
-          :key="m.id"
-          class="standings__place-row"
-        >
-          <span class="standings__place-name">{{ m.stage_name }}</span>
-          <div class="standings__place-score">
-            <span class="standings__team-name">{{
-              store.teamName(m.home_team_id)
-            }}</span>
-            <span
-              class="standings__score-badge"
-              :class="{ 'standings__score-badge--empty': scoreText(m) === '—' }"
-              >{{ scoreText(m) }}</span
-            >
-            <span class="standings__team-name standings__team-name--away">{{
-              store.teamName(m.away_team_id)
-            }}</span>
-          </div>
-        </div>
-      </div>
+      <!-- Классификационные (5/7 место) временно скрыты -->
 
       <!-- Düz tablo (лига / круговой) -->
       <StandingsTable v-if="isPlainTable(c)" :rows="store.standingsFor(c.id)" />

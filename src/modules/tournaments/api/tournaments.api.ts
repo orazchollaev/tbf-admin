@@ -1,18 +1,14 @@
 /**
- * Tournaments veri erişim katmanı (gateway). ŞU AN: localStorage mock (mock/db).
- * Sadece veri okur/yazar — iş mantığı (fikstür/standings/bracket) yoktur; o
- * store + utils'tedir. Yanıt şekilleri gelecekteki gerçek API ile aynıdır.
+ * Tournaments veri erişim katmanı (gateway) — GERÇEK backend (/admin/tournaments).
+ * Sadece veri okur/yazar; iş mantığı (fikstür/standings/bracket) store+utils'te.
  *
- * GERÇEK API'YE GEÇİŞ:
- *   import { createCrudApi } from "@/shared/api";
- *   export const tournamentsApi = {
- *     ...createCrudApi<Tournament, TournamentPayload>(ENDPOINTS.tournaments),
- *     getById: (id) => http.get(`${ENDPOINTS.tournaments.getAll}/${id}`),
- *     categories: { ... }, courts: { ... }, ...
- *   };
- * Store/bileşenler değişmeden çalışmaya devam eder.
+ * Tüketim şekli (store'lara göre):
+ *  - getAll/remove → useListResource ham AxiosResponse bekler (res.data.data).
+ *  - diğer tümü → düz nesne döner (.then(r => r.data)).
  */
 
+import { http } from "@/shared/api";
+import { ENDPOINTS } from "@/shared/constants/endpoints";
 import type { GetListParams, ListResponse } from "@/shared/types/api";
 import type {
   AgeCategory,
@@ -23,21 +19,8 @@ import type {
   Tournament,
 } from "../types";
 import type { DraftMatch } from "../utils/fixtures";
-import { materializeDraftMatches } from "../utils/fixtures";
-import { load, save, nextId } from "../mock/db";
-import { delay } from "../mock/delay";
-import { pickLocalized } from "@/shared/utils/localized";
 
-/** useListResource'un beklediği AxiosResponse-benzeri sarmalayıcı. */
-type ListLike<T> = { data: ListResponse<T> };
-const listLike = <T>(data: T[], total: number): ListLike<T> => ({
-  data: { data, total_count: total },
-});
-
-function nameMatches(t: Tournament, q: string): boolean {
-  const hay = pickLocalized(t.name.ru, t.name.tk, t.name.en).toLowerCase();
-  return hay.includes(q.toLowerCase());
-}
+const E = ENDPOINTS.tournaments;
 
 /* ============================================================= TOURNAMENTS */
 
@@ -47,256 +30,162 @@ export interface TournamentListParams extends GetListParams {
   game_type?: string;
 }
 
-async function getAll(
-  params: TournamentListParams = {},
-): Promise<ListLike<Tournament>> {
-  await delay();
-  const db = load();
-  let rows = [...db.tournaments];
-
-  if (params.search) rows = rows.filter((t) => nameMatches(t, params.search!));
-  if (params.status) rows = rows.filter((t) => t.status === params.status);
-  if (params.season) rows = rows.filter((t) => t.season === params.season);
-  if (params.game_type)
-    rows = rows.filter((t) => t.game_type === params.game_type);
-
-  rows.sort((a, b) => b.id - a.id);
-
-  const total = rows.length;
-  const page = params.page ?? 1;
-  const limit = params.limit ?? 10;
-  const start = (page - 1) * limit;
-  return listLike(rows.slice(start, start + limit), total);
+function getAll(params: TournamentListParams = {}) {
+  return http.get<ListResponse<Tournament>>(E.getAll, { params });
 }
 
-async function getById(id: number): Promise<Tournament | null> {
-  await delay();
-  return load().tournaments.find((t) => t.id === id) ?? null;
+function remove(id: number) {
+  return http.delete(E.remove(id));
 }
 
-async function add(body: Omit<Tournament, "id">): Promise<Tournament> {
-  await delay();
-  const db = load();
-  const row: Tournament = {
-    ...body,
-    id: nextId(),
-    created_at: new Date().toISOString(),
-  };
-  db.tournaments.push(row);
-  save();
-  return row;
+function getById(id: number): Promise<Tournament> {
+  return http.get<Tournament>(E.byId(id)).then((r) => r.data);
 }
 
-async function update(body: Tournament): Promise<Tournament> {
-  await delay();
-  const db = load();
-  const i = db.tournaments.findIndex((t) => t.id === body.id);
-  if (i !== -1) {
-    db.tournaments[i] = { ...body, updated_at: new Date().toISOString() };
-    save();
-    return db.tournaments[i];
-  }
-  return body;
+function add(body: Omit<Tournament, "id">): Promise<Tournament> {
+  return http.post<Tournament>(E.add, body).then((r) => r.data);
 }
 
-async function remove(id: number): Promise<void> {
-  await delay();
-  const db = load();
-  db.tournaments = db.tournaments.filter((t) => t.id !== id);
-  db.categories = db.categories.filter((c) => c.tournament_id !== id);
-  db.courts = db.courts.filter((c) => c.tournament_id !== id);
-  db.teams = db.teams.filter((t) => t.tournament_id !== id);
-  db.matches = db.matches.filter((m) => m.tournament_id !== id);
-  save();
-}
-
-/* ============================================================= GENERIC HELPERS */
-
-/** Bir koleksiyona id ile ekleme/güncelleme/silme üreten küçük yardımcı. */
-function collection<T extends { id: number; tournament_id: number }>(
-  pick: (db: ReturnType<typeof load>) => T[],
-  setBack: (db: ReturnType<typeof load>, rows: T[]) => void,
-) {
-  return {
-    async list(tournamentId: number): Promise<T[]> {
-      await delay();
-      return pick(load()).filter((r) => r.tournament_id === tournamentId);
-    },
-    async add(
-      tournamentId: number,
-      body: Omit<T, "id" | "tournament_id">,
-    ): Promise<T> {
-      await delay();
-      const db = load();
-      const row = { ...body, id: nextId(), tournament_id: tournamentId } as T;
-      setBack(db, [...pick(db), row]);
-      save();
-      return row;
-    },
-    async update(body: T): Promise<T> {
-      await delay();
-      const db = load();
-      setBack(
-        db,
-        pick(db).map((r) => (r.id === body.id ? body : r)),
-      );
-      save();
-      return body;
-    },
-    async remove(id: number): Promise<void> {
-      await delay();
-      const db = load();
-      setBack(
-        db,
-        pick(db).filter((r) => r.id !== id),
-      );
-      save();
-    },
-  };
+function update(body: Tournament): Promise<Tournament> {
+  return http.put<Tournament>(E.update(body.id), body).then((r) => r.data);
 }
 
 /* ============================================================= AGE CATEGORIES (global) */
 
 const ageCategories = {
-  async list(): Promise<AgeCategory[]> {
-    await delay();
-    return [...load().ageCategories];
+  list(): Promise<AgeCategory[]> {
+    return http.get<AgeCategory[]>(E.ageCategories).then((r) => r.data);
   },
-  async add(body: Omit<AgeCategory, "id">): Promise<AgeCategory> {
-    await delay();
-    const db = load();
-    const row: AgeCategory = { ...body, id: nextId() };
-    db.ageCategories.push(row);
-    save();
-    return row;
+  add(body: Omit<AgeCategory, "id">): Promise<AgeCategory> {
+    return http.post<AgeCategory>(E.ageCategories, body).then((r) => r.data);
   },
 };
 
 /* ============================================================= NESTED RESOURCES */
 
-const categories = collection<Category>(
-  (db) => db.categories,
-  (db, rows) => {
-    db.categories = rows;
+const categories = {
+  list(tournamentId: number): Promise<Category[]> {
+    return http.get<Category[]>(E.categories(tournamentId)).then((r) => r.data);
   },
-);
-
-const courts = collection<Court>(
-  (db) => db.courts,
-  (db, rows) => {
-    db.courts = rows;
+  add(
+    tournamentId: number,
+    body: Omit<Category, "id" | "tournament_id">,
+  ): Promise<Category> {
+    return http
+      .post<Category>(E.categories(tournamentId), body)
+      .then((r) => r.data);
   },
-);
-
-const teamsBase = collection<Team>(
-  (db) => db.teams,
-  (db, rows) => {
-    db.teams = rows;
+  update(body: Category): Promise<Category> {
+    return http
+      .put<Category>(E.categoryItem(body.id), body)
+      .then((r) => r.data);
   },
-);
-const teams = {
-  ...teamsBase,
-  /** Takım silinince maçlardaki referansları boşa çeker. */
-  async remove(id: number): Promise<void> {
-    await delay();
-    const db = load();
-    db.teams = db.teams.filter((t) => t.id !== id);
-    db.matches = db.matches.map((m) => ({
-      ...m,
-      home_team_id: m.home_team_id === id ? null : m.home_team_id,
-      away_team_id: m.away_team_id === id ? null : m.away_team_id,
-    }));
-    save();
+  remove(id: number): Promise<void> {
+    return http.delete(E.categoryItem(id)).then(() => undefined);
   },
 };
 
-const matchesBase = collection<Match>(
-  (db) => db.matches,
-  (db, rows) => {
-    db.matches = rows;
+const courts = {
+  list(tournamentId: number): Promise<Court[]> {
+    return http.get<Court[]>(E.courts(tournamentId)).then((r) => r.data);
   },
-);
+  add(
+    tournamentId: number,
+    body: Omit<Court, "id" | "tournament_id">,
+  ): Promise<Court> {
+    return http.post<Court>(E.courts(tournamentId), body).then((r) => r.data);
+  },
+  update(body: Court): Promise<Court> {
+    return http.put<Court>(E.courtItem(body.id), body).then((r) => r.data);
+  },
+  remove(id: number): Promise<void> {
+    return http.delete(E.courtItem(id)).then(() => undefined);
+  },
+};
+
+const teams = {
+  list(tournamentId: number): Promise<Team[]> {
+    return http.get<Team[]>(E.teams(tournamentId)).then((r) => r.data);
+  },
+  add(
+    tournamentId: number,
+    body: Omit<Team, "id" | "tournament_id">,
+  ): Promise<Team> {
+    return http.post<Team>(E.teams(tournamentId), body).then((r) => r.data);
+  },
+  update(body: Team): Promise<Team> {
+    return http.put<Team>(E.teamItem(body.id), body).then((r) => r.data);
+  },
+  /** Takım silinince backend maçlardaki referansları boşa çeker. */
+  remove(id: number): Promise<void> {
+    return http.delete(E.teamItem(id)).then(() => undefined);
+  },
+};
+
 const matches = {
-  ...matchesBase,
   /** Bir turnuvanın tüm maçları (kategoriye göre store filtreler). */
-  async list(tournamentId: number): Promise<Match[]> {
-    await delay();
-    return load().matches.filter((m) => m.tournament_id === tournamentId);
+  list(tournamentId: number): Promise<Match[]> {
+    return http.get<Match[]>(E.matches(tournamentId)).then((r) => r.data);
   },
-  /**
-   * Bir kategorinin maçlarını üretilen taslaklarla değiştirir. Id'leri burada
-   * (veri katmanı) atar — gerçek backend de id'yi kendi atar.
-   */
-  async generateForCategory(
+  add(
+    tournamentId: number,
+    body: Omit<Match, "id" | "tournament_id">,
+  ): Promise<Match> {
+    return http.post<Match>(E.matches(tournamentId), body).then((r) => r.data);
+  },
+  update(body: Match): Promise<Match> {
+    return http.put<Match>(E.matchItem(body.id), body).then((r) => r.data);
+  },
+  remove(id: number): Promise<void> {
+    return http.delete(E.matchItem(id)).then(() => undefined);
+  },
+  /** Bir kategorinin maçlarını üretilen taslaklarla değiştirir (backend id atar). */
+  generateForCategory(
     tournamentId: number,
     categoryId: number,
     drafts: DraftMatch[],
   ): Promise<Match[]> {
-    await delay();
-    const db = load();
-    const created = materializeDraftMatches(drafts, {
-      tournament_id: tournamentId,
-      category_id: categoryId,
-      nextId,
-    });
-    db.matches = [
-      ...db.matches.filter((m) => m.category_id !== categoryId),
-      ...created,
-    ];
-    save();
-    return created;
+    return http
+      .post<Match[]>(E.matchesGenerate(tournamentId), {
+        category_id: categoryId,
+        drafts,
+      })
+      .then((r) => r.data);
   },
   /** Birden çok maçı toplu kaydeder (örn. bracket ilerletme sonrası). */
-  async saveMany(rows: Match[]): Promise<Match[]> {
-    await delay();
-    const db = load();
-    const byId = new Map(rows.map((m) => [m.id, m]));
-    db.matches = db.matches.map((m) => byId.get(m.id) ?? m);
-    save();
-    return rows;
+  saveMany(rows: Match[]): Promise<Match[]> {
+    return http.post<Match[]>(E.matchesSaveMany, rows).then((r) => r.data);
   },
   /** Bir kategorinin tüm maçlarını siler. */
-  async clearCategory(categoryId: number): Promise<void> {
-    await delay();
-    const db = load();
-    db.matches = db.matches.filter((m) => m.category_id !== categoryId);
-    save();
+  clearCategory(categoryId: number): Promise<void> {
+    return http
+      .delete(E.matchesClearCategory(categoryId))
+      .then(() => undefined);
   },
   /** Sadece playoff/yerleştirme maçlarını siler (grup maçları kalır). */
-  async clearPlayoff(categoryId: number): Promise<void> {
-    await delay();
-    const db = load();
-    db.matches = db.matches.filter(
-      (m) => !(m.category_id === categoryId && m.stage_type !== "group"),
-    );
-    save();
+  clearPlayoff(categoryId: number): Promise<void> {
+    return http.delete(E.matchesClearPlayoff(categoryId)).then(() => undefined);
   },
   /** Üretilen taslakları mevcut maçlara ekler (silmeden) — playoff tohumlama. */
-  async appendGenerated(
+  appendGenerated(
     tournamentId: number,
     categoryId: number,
     drafts: DraftMatch[],
   ): Promise<Match[]> {
-    await delay();
-    const db = load();
-    const created = materializeDraftMatches(drafts, {
-      tournament_id: tournamentId,
-      category_id: categoryId,
-      nextId,
-    });
-    db.matches = [...db.matches, ...created];
-    save();
-    return created;
+    return http
+      .post<Match[]>(E.matchesAppend(tournamentId), {
+        category_id: categoryId,
+        drafts,
+      })
+      .then((r) => r.data);
   },
 };
 
 /* ============================================================= EXPORT */
 
 export const tournamentsApi = {
-  // useListResource arayüzü (getAll + remove) — liste store'u doğrudan kullanır.
   getAll,
   remove,
-  // detay
   getById,
   add,
   update,

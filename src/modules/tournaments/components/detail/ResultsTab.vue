@@ -10,7 +10,13 @@ import { useNotify } from "@/shared/composables/useNotify";
 import { useTournamentStore } from "../../store/tournament.store";
 import ScoreEntryDialog from "./ScoreEntryDialog.vue";
 import { pickName } from "../../mappers";
-import { MATCH_STATUS_OPTIONS, type Forfeit, type Match } from "../../types";
+import { formatDateTime } from "../../utils/display";
+import {
+  MATCH_STATUS_OPTIONS,
+  STAGE_TYPE_OPTIONS,
+  type Forfeit,
+  type Match,
+} from "../../types";
 
 const store = useTournamentStore();
 const notify = useNotify();
@@ -30,10 +36,18 @@ const rows = computed(() =>
   ),
 );
 
+function stageLabel(m: Match): string {
+  if (m.stage_name) return m.stage_name;
+  return (
+    STAGE_TYPE_OPTIONS.find((s) => s.value === m.stage_type)?.label ??
+    m.stage_type
+  );
+}
 function statusMeta(v: string) {
   return MATCH_STATUS_OPTIONS.find((s) => s.value === v);
 }
 function scoreText(m: Match): string {
+  if (m.status === "bye") return "Бай";
   if (m.status === "forfeit" && m.forfeit)
     return `${store.teamName(m.forfeit.winner_team_id)} (тех.)`;
   if (m.status === "finished" && m.home_score != null)
@@ -97,6 +111,11 @@ async function handleSave(payload: {
           store.categoryName(data.category_id)
         }}</template>
       </Column>
+      <Column header="Стадия" style="width: 140px">
+        <template #body="{ data }">
+          <Tag :value="stageLabel(data)" severity="secondary" />
+        </template>
+      </Column>
       <Column header="Матч">
         <template #body="{ data }">
           <span class="match-cell">
@@ -105,6 +124,11 @@ async function handleSave(payload: {
             {{ store.teamName(data.away_team_id) }}
           </span>
         </template>
+      </Column>
+      <Column header="Дата" style="width: 150px">
+        <template #body="{ data }">{{
+          formatDateTime(data.datetime)
+        }}</template>
       </Column>
       <Column header="Счёт" style="width: 140px">
         <template #body="{ data }">
@@ -122,6 +146,7 @@ async function handleSave(payload: {
       <Column header="" style="width: 120px">
         <template #body="{ data }">
           <Button
+            v-if="data.status !== 'bye'"
             :label="data.status === 'scheduled' ? 'Ввести' : 'Изменить'"
             icon="pi pi-pencil"
             severity="secondary"

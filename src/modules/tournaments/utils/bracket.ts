@@ -40,8 +40,9 @@ function side(
   teamId: number | null,
   score: number | null,
   win: number | null,
+  tbdId?: string,
 ): BracketSide {
-  if (teamId == null) return { scores: [] };
+  if (teamId == null) return tbdId ? { contestantId: tbdId } : { scores: [] };
   return {
     contestantId: String(teamId),
     scores:
@@ -79,6 +80,7 @@ export function toBracketryData(matches: Match[], teams: Team[]): BracketData {
   });
 
   // Tur içi sıra (order) hesapla.
+  let tbdCounter = 0;
   const orderByRound = new Map<number, number>();
   const bMatches: BracketMatch[] = elim.map((m) => {
     const r = m.round_index as number;
@@ -86,13 +88,19 @@ export function toBracketryData(matches: Match[], teams: Team[]): BracketData {
     orderByRound.set(r, order + 1);
     const win = getWinnerId(m);
     const isBronze = m.stage_name === "Матч за 3-е место";
+
+    const homeTbd = m.home_team_id == null ? `tbd_${tbdCounter++}` : undefined;
+    const awayTbd = m.away_team_id == null ? `tbd_${tbdCounter++}` : undefined;
+    if (homeTbd) contestants[homeTbd] = { players: [{ title: "TBD" }] };
+    if (awayTbd) contestants[awayTbd] = { players: [{ title: "TBD" }] };
+
     return {
       roundIndex: r,
       order,
       ...(isBronze ? { isBronzeMatch: true } : {}),
       sides: [
-        side(m.home_team_id, m.home_score, win),
-        side(m.away_team_id, m.away_score, win),
+        side(m.home_team_id, m.home_score, win, homeTbd),
+        side(m.away_team_id, m.away_score, win, awayTbd),
       ],
     };
   });

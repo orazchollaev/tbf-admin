@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref } from "vue";
 import DataTable from "primevue/datatable";
 import Column from "primevue/column";
 import Button from "primevue/button";
@@ -9,6 +10,7 @@ import { useCrudList } from "@/shared/composables/useCrudList";
 import { useConfirmDelete } from "@/shared/composables/useConfirmDelete";
 import { useTournamentStore } from "../../store/tournament.store";
 import TeamForm from "./TeamForm.vue";
+import TeamRosterDialog from "./TeamRosterDialog.vue";
 import { pickName } from "../../mappers";
 import type { Team } from "../../types";
 
@@ -31,6 +33,16 @@ const {
   reload: () => {},
   onSearch: () => {},
 });
+
+const rosterVisible = ref(false);
+const rosterTeam = ref<Team | null>(null);
+const rosterRole = ref<"player" | "coach">("player");
+
+function openRoster(team: Team, role: "player" | "coach"): void {
+  rosterTeam.value = team;
+  rosterRole.value = role;
+  rosterVisible.value = true;
+}
 
 function onDelete(t: Team): void {
   confirmDelete({
@@ -90,9 +102,25 @@ function onDelete(t: Team): void {
       <Column header="Тренеры" style="width: 100px">
         <template #body="{ data }">{{ data.coaches.length }}</template>
       </Column>
-      <Column header="" style="width: 100px">
+      <Column header="" style="width: 160px">
         <template #body="{ data }">
           <div class="tab__actions">
+            <Button
+              v-tooltip.top="'Игроки'"
+              icon="pi pi-user-plus"
+              severity="secondary"
+              text
+              rounded
+              @click="openRoster(data, 'player')"
+            />
+            <Button
+              v-tooltip.top="'Тренеры'"
+              icon="pi pi-id-card"
+              severity="secondary"
+              text
+              rounded
+              @click="openRoster(data, 'coach')"
+            />
             <Button
               icon="pi pi-pencil"
               severity="secondary"
@@ -111,6 +139,13 @@ function onDelete(t: Team): void {
         </template>
       </Column>
     </DataTable>
+
+    <TeamRosterDialog
+      v-if="rosterTeam"
+      v-model:visible="rosterVisible"
+      :team="rosterTeam"
+      :role="rosterRole"
+    />
 
     <AppModal v-model:visible="showForm" :header="modalHeader" width="600px">
       <TeamForm

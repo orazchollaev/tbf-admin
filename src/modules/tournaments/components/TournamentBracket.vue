@@ -1,8 +1,4 @@
 <script setup lang="ts">
-/**
- * bracketry sarmalayıcısı — saf DOM kütüphanesini Vue yaşam döngüsüne bağlar.
- * Veri (BracketData) utils/bracket'ten gelir; bu bileşen sadece render eder.
- */
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { createBracket } from "bracketry";
 import type { BracketData } from "../utils/bracket";
@@ -21,7 +17,7 @@ const options = {
   matchTextColor: "#1f2937",
   matchFontSize: "13px",
   matchMaxWidth: 220,
-  matchMinVerticalGap: 10,
+  matchMinVerticalGap: 32,
   connectionLinesColor: "#e5e7eb",
   connectionLinesWidth: 2,
   highlightedConnectionLinesColor: "#00a755",

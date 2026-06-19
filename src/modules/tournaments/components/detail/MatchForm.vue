@@ -35,6 +35,7 @@ const model = reactive<MatchFormModel>(
     : emptyMatchForm(props.defaultCategoryId ?? null),
 );
 const submitting = ref(false);
+const isEdit = computed(() => !!props.match);
 
 const categoryOptions = computed(() =>
   store.categories.map((c) => ({ value: c.id, label: pickName(c.name) })),
@@ -60,21 +61,53 @@ watch(
   },
 );
 
+// Hakem dropdown'u — server-side arama (sortByRole=referee), sayfa 1, limit 20.
 const referees = ref<{ value: number; label: string }[]>([]);
-onMounted(async () => {
+const refLoading = ref(false);
+let refSearchTimer: ReturnType<typeof setTimeout> | null = null;
+
+const refLabel = (p: {
+  surname_ru: string;
+  surname_tm: string;
+  surname_en: string;
+  name_ru: string;
+  name_tm: string;
+  name_en: string;
+}): string =>
+  `${pickLocalized(p.surname_ru, p.surname_tm, p.surname_en)} ${pickLocalized(p.name_ru, p.name_tm, p.name_en)}`.trim();
+
+async function loadReferees(search = ""): Promise<void> {
+  refLoading.value = true;
   try {
-    const res = await personsApi.getAll({ limit: 200 });
-    referees.value = (res.data.data ?? [])
-      .filter((p) => p.referee)
-      .map((p) => ({
-        value: p.id,
-        label:
-          `${pickLocalized(p.surname_ru, p.surname_tm, p.surname_en)} ${pickLocalized(p.name_ru, p.name_tm, p.name_en)}`.trim(),
-      }));
+    const res = await personsApi.getAll({
+      sortByRole: "referee",
+      search: search || undefined,
+      page: 1,
+      limit: 20,
+    });
+    const rows = (res.data.data ?? []).map((p) => ({
+      value: p.id,
+      label: refLabel(p),
+    }));
+    // Seçili hakemlerin etiketlerini koru (sonuçta gelmese de chip boş kalmasın).
+    const merged = new Map<number, { value: number; label: string }>();
+    for (const r of referees.value)
+      if (model.refereeIds.includes(r.value)) merged.set(r.value, r);
+    for (const r of rows) merged.set(r.value, r);
+    referees.value = [...merged.values()];
   } catch {
-    referees.value = [];
+    /* mevcut listeyi koru */
+  } finally {
+    refLoading.value = false;
   }
-});
+}
+
+function onRefFilter(e: { value: string }): void {
+  if (refSearchTimer) clearTimeout(refSearchTimer);
+  refSearchTimer = setTimeout(() => loadReferees(e.value ?? ""), 300);
+}
+
+onMounted(() => loadReferees());
 
 async function onSubmit(): Promise<void> {
   if (
@@ -112,6 +145,7 @@ defineExpose({ submit: onSubmit, submitting });
         option-label="label"
         option-value="value"
         placeholder="Выберите категорию"
+        :disabled="isEdit"
       />
     </div>
 
@@ -123,11 +157,16 @@ defineExpose({ submit: onSubmit, submitting });
           :options="STAGE_TYPE_OPTIONS"
           option-label="label"
           option-value="value"
+          :disabled="isEdit"
         />
       </div>
       <div v-if="model.stageType === 'group'" class="tournament-form__field">
         <label>Группа</label>
-        <InputText v-model="model.stageName" placeholder="A" />
+        <InputText
+          v-model="model.stageName"
+          placeholder="A"
+          :disabled="isEdit"
+        />
       </div>
     </div>
 
@@ -141,6 +180,7 @@ defineExpose({ submit: onSubmit, submitting });
           option-value="value"
           placeholder="TBD"
           show-clear
+          :disabled="isEdit"
         />
       </div>
       <div class="tournament-form__field">
@@ -152,6 +192,7 @@ defineExpose({ submit: onSubmit, submitting });
           option-value="value"
           placeholder="TBD"
           show-clear
+          :disabled="isEdit"
         />
       </div>
     </div>
@@ -190,7 +231,11 @@ defineExpose({ submit: onSubmit, submitting });
         option-value="value"
         placeholder="Назначить судей"
         filter
+        :loading="refLoading"
+        filter-placeholder="Поиск судьи"
+        :show-toggle-all="false"
         display="chip"
+        @filter="onRefFilter"
       />
     </div>
   </div>

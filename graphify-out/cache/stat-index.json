@@ -48,5 +48,60 @@
     "size": 2965,
     "mtime_ns": 1781260284772441700,
     "hash": "f26a500933e3932a7d51659ed022622e3102b885180dff00468879e2c9e0a451"
+  },
+  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\.claude\\settings.json": {
+    "size": 82,
+    "mtime_ns": 1781771595424981200,
+    "hash": "5e26922b988bef84b9d73d84de2783dbf9ec829bc4042b75c7cc54bf33915512"
+  },
+  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\.husky\\_\\husky.sh": {
+    "size": 160,
+    "mtime_ns": 1781772949240348100,
+    "hash": "6db0aa99aece6ebd17bbc27c5e5287a462fb39cc4a2ca3a82a6277c166bdb3a0"
+  },
+  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\.prettierrc.json": {
+    "size": 127,
+    "mtime_ns": 1781260227163987700,
+    "hash": "e6c65cab7d94917c4d563a95763c4d7abf77d947722a44f14fcb1b21f9b081a2"
+  },
+  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\.vscode\\extensions.json": {
+    "size": 39,
+    "mtime_ns": 1769869744657147200,
+    "hash": "e816d9f484821bc6cf2d5af681691cb43d3d2d55128ec77701880a54ffcbaa07"
+  },
+  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\package.json": {
+    "size": 1381,
+    "mtime_ns": 1781772946342828000,
+    "hash": "ac998a8f52ddf19fc361a74793324d911188a7a96962cdfd9f128b332898beb0"
+  },
+  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\tsconfig.app.json": {
+    "size": 461,
+    "mtime_ns": 1781252393361462600,
+    "hash": "568919fb91af96ed141354b170a08f9bc70376c4b165ecf63269e9d194886661"
+  },
+  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\tsconfig.json": {
+    "size": 119,
+    "mtime_ns": 1769869744758805300,
+    "hash": "29ee32adbb18b6b2e96539f626b7cf4f5e925f482dcfdac8ceca1570d5cb3bc6"
+  },
+  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\tsconfig.node.json": {
+    "size": 591,
+    "mtime_ns": 1778669998406949200,
+    "hash": "363d2b77ee0b411cb1a762561e96f62e8259d30d320603aebd11b06088ad48a2"
+  },
+  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\CLAUDE.md": {
+    "size": 3803,
+    "mtime_ns": 1781771595642287600,
+    "hash": "ebaf1f6c233827e09d1cde4015c1a7fba55376d3178a8a07e645ae71675e2891"
+  },
+  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\README.md": {
+    "size": 2747,
+    "mtime_ns": 1781255583515733200,
+    "hash": "cc42179471a1e0316d262744177d96d69c577a55becc427a1f7c20fdb9f2cb8c"
+  },
+  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\README.md": {
+    "size": 2965,
+    "mtime_ns": 1781260284772441700,
+    "hash": "f26a500933e3932a7d51659ed022622e3102b885180dff00468879e2c9e0a451"
   }
 }

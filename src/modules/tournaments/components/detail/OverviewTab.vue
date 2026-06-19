@@ -10,6 +10,7 @@ import {
 } from "@/shared/composables/useFormValidation";
 import { useTournamentStore } from "../../store/tournament.store";
 import TournamentBasicsForm from "../TournamentBasicsForm.vue";
+import CategoryPodium from "./CategoryPodium.vue";
 import { pickName, toTournamentForm, fromTournamentForm } from "../../mappers";
 import { formatDateRange } from "../../utils/display";
 import {
@@ -24,6 +25,10 @@ const { validate } = useFormValidation();
 
 const t = computed(() => store.tournament);
 const s = computed(() => store.stats);
+
+const hasPodium = computed(() =>
+  store.sortedCategories.some((c) => store.podiumFor(c.id).length > 0),
+);
 
 const tiles = computed(() => [
   { label: "Категории", value: s.value.categories, icon: "pi pi-sitemap" },
@@ -128,6 +133,20 @@ async function onSave(): Promise<void> {
             {{ store.matchesFor(c.id).length }}
           </span>
         </div>
+      </div>
+    </div>
+
+    <div v-if="hasPodium" class="ov__winners">
+      <h4>Призёры</h4>
+      <div
+        v-for="c in store.sortedCategories"
+        :key="c.id"
+        class="ov__winners-cat"
+      >
+        <template v-if="store.podiumFor(c.id).length">
+          <span class="ov__winners-cat-name">{{ pickName(c.name) }}</span>
+          <CategoryPodium :category-id="c.id" />
+        </template>
       </div>
     </div>
 

@@ -623,24 +623,6 @@
     flex-shrink: 0;
   }
 
-  &__info-box {
-    @include flex(flex-start, flex-start, $space-sm);
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
-    border-radius: $radius-md;
-    padding: $space-md;
-    color: #166534;
-    font-size: 14px;
-    line-height: 1.5;
-    margin-bottom: $space-sm;
-
-    i {
-      font-size: 16px;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-  }
-
   &__hint {
     color: $color-text-muted;
     font-size: 14px;
@@ -733,6 +715,96 @@
   min-height: 460px;
   overflow-x: auto;
   padding: $space-md;
+}
+
+/* ===================================================== PODIUM */
+.ov__winners {
+  h4 {
+    margin: 0 0 $space-sm;
+    font-size: 15px;
+  }
+
+  &-cat {
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+    margin-bottom: $space-md;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &-cat-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: $color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+}
+
+.podium {
+  @include flex(flex-start, stretch, $space-sm);
+  flex-wrap: wrap;
+
+  &__place {
+    @include card;
+    @include flex(flex-start, center, $space-sm);
+    padding: $space-sm $space-md;
+    min-width: 180px;
+    flex: 1 1 180px;
+
+    &--gold .podium__rank {
+      color: #d97706;
+      background: #fef3c7;
+    }
+
+    &--silver .podium__rank {
+      color: #6b7280;
+      background: #f3f4f6;
+    }
+
+    &--bronze .podium__rank {
+      color: #92400e;
+      background: #fef9c3;
+    }
+  }
+
+  &__rank {
+    @include flex-center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    flex-shrink: 0;
+
+    i {
+      font-size: 18px;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  &__label {
+    font-size: 11px;
+    font-weight: 600;
+    color: $color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  &__team {
+    font-size: 14px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 
 /* ===================================================== GROUP STAGE */

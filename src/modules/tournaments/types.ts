@@ -38,7 +38,7 @@ export type FormatType =
   | "custom";
 
 /** Maç durumu (canlı skor yok — FIBA Event Maker mantığı). */
-export type MatchStatus = "scheduled" | "finished" | "forfeit";
+export type MatchStatus = "scheduled" | "finished" | "forfeit" | "bye";
 
 /** Hükmen / sahadan çekilme skoru (FIBA: 20-0). */
 export const FORFEIT_SCORE = 20;
@@ -354,6 +354,7 @@ export const MATCH_STATUS_OPTIONS: {
   { value: "scheduled", label: "Запланирован", severity: "secondary" },
   { value: "finished", label: "Завершён", severity: "success" },
   { value: "forfeit", label: "Тех. поражение", severity: "danger" },
+  { value: "bye", label: "Бай", severity: "info" },
 ];
 
 export const AGE_KIND_OPTIONS: { value: AgeCategoryKind; label: string }[] = [

@@ -100,14 +100,7 @@ const LEG_OPTIONS = [
           />
           <label for="gp-third">Матч за 3-е место</label>
         </div>
-        <div class="format-select__check">
-          <Checkbox
-            v-model="model.formatConfig.placement"
-            :binary="true"
-            input-id="gp-place"
-          />
-          <label for="gp-place">Матчи за 5-е / 7-е место (2 группы)</label>
-        </div>
+        <!-- placement (5/7 место) временно скрыт -->
       </template>
     </template>
 

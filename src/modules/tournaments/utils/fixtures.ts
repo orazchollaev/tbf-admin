@@ -187,26 +187,77 @@ export function generateSingleElim(
     }
   }
 
+  // Bye'ları önce çöz; 3.lük maçını bye'lar gittikten sonra ekle.
+  // Böylece 3 takım gibi tek semi-finalin olduğu durumlarda 3.lük maçı oluşmaz.
+  const resolved = resolveByes(drafts);
+
   if (opts.third_place && totalRounds >= 2) {
-    // 3.lük maçı: yarı final (final öncesi tur) mağlupları buraya gelir.
-    const tpIndex = drafts.length;
     const semiRound = totalRounds - 2;
-    const semiStart = roundStart[semiRound];
-    drafts[semiStart].loser_next_local_index = tpIndex;
-    drafts[semiStart].loser_next_slot = "home";
-    drafts[semiStart + 1].loser_next_local_index = tpIndex;
-    drafts[semiStart + 1].loser_next_slot = "away";
-    drafts.push(
-      baseDraft({
-        stage_type: "final",
-        stage_name: "Матч за 3-е место",
-        round_index: totalRounds - 1,
-        slot: 1,
-      }),
-    );
+    const semis = resolved.filter((d) => d.round_index === semiRound);
+    if (semis.length >= 2) {
+      const tpIndex = resolved.length;
+      semis[0].loser_next_local_index = tpIndex;
+      semis[0].loser_next_slot = "home";
+      semis[1].loser_next_local_index = tpIndex;
+      semis[1].loser_next_slot = "away";
+      resolved.push(
+        baseDraft({
+          stage_type: "final",
+          stage_name: "Матч за 3-е место",
+          round_index: totalRounds - 1,
+          slot: 1,
+        }),
+      );
+    }
   }
 
-  return drafts;
+  return resolved;
+}
+
+/**
+ * Round-0'daki bye maçlarını (bir taraf null, diğer taraf takım) tespit eder:
+ * - Bye takımını bir sonraki tur maçına pre-fill eder.
+ * - Bye maçını listeden çıkarır.
+ * - Kalan maçların next_local_index / loser_next_local_index referanslarını remap eder.
+ */
+function resolveByes(drafts: DraftMatch[]): DraftMatch[] {
+  const byeSet = new Set<number>();
+
+  for (let i = 0; i < drafts.length; i++) {
+    const d = drafts[i];
+    if (d.round_index !== 0) continue;
+    const homeNull = d.home_team_id == null;
+    const awayNull = d.away_team_id == null;
+    if (homeNull === awayNull) continue; // ikisi de null veya ikisi de dolu
+
+    byeSet.add(i);
+    const byeTeam = homeNull ? d.away_team_id! : d.home_team_id!;
+    if (d.next_local_index != null) {
+      const next = drafts[d.next_local_index];
+      if (d.next_slot === "home") next.home_team_id = byeTeam;
+      else next.away_team_id = byeTeam;
+    }
+  }
+
+  if (byeSet.size === 0) return drafts;
+
+  const kept = drafts.filter((_, i) => !byeSet.has(i));
+
+  // Eski indeks → yeni indeks eşlemesi.
+  const remap = new Map<number, number>();
+  let ni = 0;
+  for (let i = 0; i < drafts.length; i++) {
+    if (!byeSet.has(i)) remap.set(i, ni++);
+  }
+
+  for (const d of kept) {
+    if (d.next_local_index != null)
+      d.next_local_index = remap.get(d.next_local_index) ?? null;
+    if (d.loser_next_local_index != null)
+      d.loser_next_local_index = remap.get(d.loser_next_local_index) ?? null;
+  }
+
+  return kept;
 }
 
 /* ------------------------------------------------------------- Group stage */
