@@ -8,11 +8,18 @@ import { useNotify } from "@/shared/composables/useNotify";
 const STORAGE_KEY = "sidebar-collapsed";
 
 const navItems = [
-  { label: "Главная", icon: "pi pi-home", to: "/dashboard" },
+  { label: "Главная", icon: "pi pi-home", to: "/" },
   { label: "Турниры", icon: "pi pi-trophy", to: "/tournaments" },
   { label: "Клубы", icon: "pi pi-users", to: "/clubs" },
   { label: "Персоны", icon: "pi pi-id-card", to: "/persons" },
   { label: "Сборная", icon: "pi pi-flag", to: "/national-team" },
+  { label: "Календарь", icon: "pi pi-calendar", to: "/calendar" },
+  { label: "Новости", icon: "pi pi-megaphone", to: "/news" },
+  { label: "О нас", icon: "pi pi-info-circle", to: "/about" },
+  { label: "Медиа", icon: "pi pi-images", to: "/media" },
+  { label: "Документы", icon: "pi pi-file", to: "/documents" },
+  { label: "Партнёры", icon: "pi pi-briefcase", to: "/partners" },
+  { label: "Контакты", icon: "pi pi-phone", to: "/contact" },
 ];
 
 const collapsed = ref(localStorage.getItem(STORAGE_KEY) === "1");
@@ -171,6 +178,22 @@ function onLogout(): void {
       background: $color-primary;
       color: #fff;
     }
+
+    &--tm.sidebar__nav-item--active {
+      background: $color-tm-green;
+      border-left: 3px solid $color-tm-red;
+      padding-left: calc(#{$space-md} - 3px);
+      color: #fff;
+    }
+  }
+
+  &__nav-flag {
+    margin-left: auto;
+    width: 20px;
+    height: 14px;
+    border-radius: 2px;
+    flex-shrink: 0;
+    opacity: 0.85;
   }
 
   &--collapsed &__nav-item {

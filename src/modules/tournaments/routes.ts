@@ -22,6 +22,12 @@ const routes: RouteRecordRaw[] = [
     component: () => import("./pages/TournamentDetailPage.vue"),
     meta: { title: "Турнир", layout: "default", requiresAuth: true },
   },
+  {
+    path: "/tournaments/:id/teams/:teamId",
+    name: "tournament-team-detail",
+    component: () => import("./pages/TeamDetailPage.vue"),
+    meta: { title: "Команда", layout: "default", requiresAuth: true },
+  },
 ];
 
 export default routes;

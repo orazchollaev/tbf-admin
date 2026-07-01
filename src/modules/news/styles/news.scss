@@ -1,0 +1,181 @@
+@use "@/assets/styles/variables" as *;
+@use "@/assets/styles/mixins" as *;
+
+.news-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+
+  &__header {
+    @include flex(space-between, center, $space-md);
+    flex-wrap: wrap;
+  }
+
+  &__title {
+    font-size: 22px;
+    font-weight: 700;
+    color: $color-text;
+    margin: 0;
+  }
+
+  &__toolbar {
+    @include flex(flex-end, center, $space-sm);
+  }
+
+  &__thumb {
+    width: 56px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: $radius-sm;
+    display: block;
+  }
+
+  &__thumb-placeholder {
+    width: 56px;
+    height: 40px;
+    border-radius: $radius-sm;
+    background: $color-bg;
+    @include flex(center, center);
+    color: $color-text-muted;
+    font-size: 18px;
+  }
+
+  &__headline {
+    font-weight: 600;
+    font-size: 14px;
+    color: $color-text;
+    line-height: 1.3;
+    margin-bottom: 2px;
+  }
+
+  &__brief {
+    font-size: 12px;
+    color: $color-text-muted;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__actions {
+    @include flex(flex-start, center, 2px);
+  }
+
+  &__empty {
+    @include flex(flex-start, center, $space-sm);
+    flex-direction: column;
+    padding: $space-xl;
+    color: $color-text-muted;
+
+    i {
+      font-size: 32px;
+    }
+  }
+}
+
+.news-form-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+
+  &__title {
+    font-size: 22px;
+    font-weight: 700;
+    color: $color-text;
+    margin: 0;
+  }
+
+  &__card {
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    padding: $space-xl;
+    display: flex;
+    flex-direction: column;
+    gap: $space-lg;
+  }
+
+  // Главное фото — выделенный блок наверху формы
+  &__cover {
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+    padding: $space-lg;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    background: linear-gradient(
+      135deg,
+      rgba($color-primary, 0.06),
+      rgba($color-primary, 0.01)
+    );
+  }
+
+  &__cover-head {
+    @include flex(flex-start, center, $space-md);
+
+    > i {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: $radius-sm;
+      background: rgba($color-primary, 0.12);
+      color: $color-primary;
+      @include flex(center, center);
+      font-size: 18px;
+    }
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+  }
+
+  &__cover-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: $color-text;
+  }
+
+  &__cover-hint {
+    font-size: 12px;
+    color: $color-text-muted;
+  }
+
+  &__row {
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+  }
+
+  &__fields {
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+  }
+
+  &__meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-md;
+  }
+
+  &__footer {
+    @include flex(flex-end, center, $space-md);
+    padding-top: $space-md;
+    border-top: 1px solid $color-border;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+
+    label {
+      font-size: 13px;
+      font-weight: 500;
+    }
+  }
+}

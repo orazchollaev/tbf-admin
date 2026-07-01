@@ -1,0 +1,63 @@
+@use "@/assets/styles/variables" as *;
+@use "@/assets/styles/mixins" as *;
+
+.media-page {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+
+  &__header {
+    @include flex(space-between, center, $space-md);
+    flex-wrap: wrap;
+  }
+
+  &__title {
+    font-size: 22px;
+    font-weight: 700;
+    color: $color-text;
+    margin: 0;
+  }
+
+  &__toolbar {
+    @include flex(flex-end, center, $space-sm);
+  }
+
+  &__thumb {
+    width: 64px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: $radius-sm;
+    display: block;
+  }
+
+  &__thumb-placeholder {
+    width: 64px;
+    height: 44px;
+    border-radius: $radius-sm;
+    background: $color-bg;
+    @include flex(center, center);
+    color: $color-text-muted;
+    font-size: 20px;
+  }
+
+  &__actions {
+    @include flex(flex-start, center, 2px);
+  }
+
+  &__empty {
+    @include flex(flex-start, center, $space-sm);
+    flex-direction: column;
+    padding: $space-xl;
+    color: $color-text-muted;
+
+    i {
+      font-size: 32px;
+    }
+  }
+
+  &__name {
+    font-weight: 500;
+    font-size: 14px;
+    color: $color-text;
+  }
+}

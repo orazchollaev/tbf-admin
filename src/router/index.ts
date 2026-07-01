@@ -21,7 +21,6 @@ const moduleRoutes: RouteRecordRaw[] = Object.values(modules).flatMap(
 );
 
 const routes: RouteRecordRaw[] = [
-  { path: "/", redirect: "/dashboard" },
   ...moduleRoutes,
   {
     path: "/:pathMatch(.*)*",
@@ -44,7 +43,7 @@ router.beforeEach((to) => {
     return { name: "login", query: { redirect: to.fullPath } };
   }
   if (to.name === "login" && authed) {
-    return { path: "/dashboard" };
+    return { path: "/" };
   }
 });
 

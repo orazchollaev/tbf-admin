@@ -32,6 +32,7 @@ export function toPersonPayload(m: PersonFormModel): PersonPayload {
     player: m.roles.includes("player"),
     coach: m.roles.includes("coach"),
     referee: m.roles.includes("referee"),
+    is_deactivated: m.isDeactivated,
   };
 }
 
@@ -50,6 +51,7 @@ export function toFormModel(p: Person): PersonFormModel {
     photoPath: p.image_path || null,
     fibaLink: p.fiba_link ?? "",
     roles: rolesOf(p),
+    isDeactivated: p.is_deactivated ?? false,
   };
 }
 
@@ -86,5 +88,6 @@ export function emptyFormModel(): PersonFormModel {
     photoPath: null,
     fibaLink: "",
     roles: [],
+    isDeactivated: false,
   };
 }

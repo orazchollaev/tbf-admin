@@ -82,4 +82,4 @@ notify.error("İşlem başarısız");
 `<Toast />` `src/App.vue`'da bir kez render edilir; ToastService
 `src/plugins/primevue.ts`'de kayıtlıdır.
 
-Referans olarak `auth` (api + store + toast) ve `dashboard` modüllerine bakın.
+Referans olarak `auth` (api + store + toast) ve `clubs` modüllerine bakın.

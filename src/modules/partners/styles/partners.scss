@@ -1,0 +1,113 @@
+// Partners (partnerler) modülü stilleri (liste + form).
+@use "@/assets/styles/variables" as *;
+@use "@/assets/styles/mixins" as *;
+
+.partners {
+  &__header {
+    @include flex(space-between, center);
+    margin-bottom: $space-lg;
+  }
+
+  &__title {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  &__toolbar {
+    @include flex(flex-end, center, $space-sm);
+    flex-wrap: wrap;
+  }
+
+  &__logo-cell {
+    width: 108px;
+    height: 40px;
+    border-radius: $radius-sm;
+    object-fit: contain;
+    background: $color-bg;
+  }
+
+  &__logo-placeholder {
+    @include flex-center;
+    width: 108px;
+    height: 40px;
+    border-radius: $radius-sm;
+    background: $color-bg;
+    color: $color-text-muted;
+  }
+
+  &__link {
+    color: $color-primary;
+    text-decoration: none;
+    word-break: break-all;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__actions {
+    @include flex(flex-start, center, $space-xs);
+  }
+
+  &__empty {
+    @include flex(center, center, $space-md);
+    flex-direction: column;
+    padding: $space-xl;
+    color: $color-text-muted;
+
+    i {
+      font-size: 36px;
+      opacity: 0.6;
+    }
+
+    p {
+      font-size: 14px;
+    }
+  }
+}
+
+// Partner ekleme/düzenleme formu — dialog içinde, tek sütun sade.
+.partner-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+  }
+
+  &__section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: $color-text;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+
+    label {
+      font-size: 13px;
+      font-weight: 500;
+    }
+  }
+
+  &__hint {
+    color: $color-text-muted;
+    font-size: 12px;
+  }
+
+  // Tam genişlik input'lar
+  :deep(.p-inputtext) {
+    width: 100%;
+  }
+}
+
+.required {
+  color: $color-danger;
+}

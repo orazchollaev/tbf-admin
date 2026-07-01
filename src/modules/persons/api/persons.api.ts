@@ -6,6 +6,7 @@ import type { Person, PersonPayload } from "../types";
 
 export interface GetPersonsParams extends GetListParams {
   sortByRole?: "player" | "coach" | "referee";
+  sortByGender?: "male" | "female";
 }
 
 export type PersonListResponse = ListResponse<Person>;

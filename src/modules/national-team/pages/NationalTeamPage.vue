@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
+import { useRoute, useRouter } from "vue-router";
 import Tabs from "primevue/tabs";
 import TabList from "primevue/tablist";
 import Tab from "primevue/tab";
@@ -8,8 +9,6 @@ import TabPanel from "primevue/tabpanel";
 import DataTable from "primevue/datatable";
 import Column from "primevue/column";
 import Button from "primevue/button";
-import Select from "primevue/select";
-import Tag from "primevue/tag";
 import SelectButton from "primevue/selectbutton";
 import { resolveFileUrl } from "@/shared/api";
 import { pickLocalized } from "@/shared/utils/localized";
@@ -19,20 +18,61 @@ import { useConfirmDelete } from "@/shared/composables/useConfirmDelete";
 import { useNationalTeamStore } from "../store/national-team.store";
 import PersonPickerDialog from "../components/PersonPickerDialog.vue";
 import {
-  COMPOSITION_OPTIONS,
   FORMAT_OPTIONS,
   GENDER_OPTIONS,
   TYPE_OPTIONS,
   type NationalCoach,
+  type NationalFilters,
   type NationalPlayer,
 } from "../types";
 
 const store = useNationalTeamStore();
 const notify = useNotify();
 const { confirmDelete } = useConfirmDelete();
+const route = useRoute();
+const router = useRouter();
+
+const validFormats = new Set(FORMAT_OPTIONS.map((o) => o.value));
+const validTypes = new Set(TYPE_OPTIONS.map((o) => o.value));
+const validGenders = new Set(GENDER_OPTIONS.map((o) => o.value));
+
+function syncQueryToStore(): void {
+  const q = route.query;
+  const patch: Partial<NationalFilters> = {};
+  const fmt = String(q.format ?? "");
+  const typ = String(q.type ?? "");
+  const gen = String(q.gender ?? "");
+  if (validFormats.has(fmt as NationalFilters["format"]))
+    patch.format = fmt as NationalFilters["format"];
+  if (validTypes.has(typ as NationalFilters["type"]))
+    patch.type = typ as NationalFilters["type"];
+  if (validGenders.has(gen as NationalFilters["gender"]))
+    patch.gender = gen as NationalFilters["gender"];
+  if (Object.keys(patch).length) Object.assign(store.filters, patch);
+}
+
+async function updateFilter(patch: Partial<NationalFilters>): Promise<void> {
+  await store.setFilters(patch);
+  router.replace({
+    query: {
+      format: store.filters.format,
+      type: store.filters.type,
+      gender: store.filters.gender,
+    },
+  });
+}
 
 const showPicker = ref(false);
 const pickerRole = ref<"player" | "coach">("player");
+const pickerComposition = ref<"main" | "reserve">("main");
+
+const mainPlayers = computed(() =>
+  store.players.filter((p) => p.composition === "main"),
+);
+const reservePlayers = computed(() =>
+  store.players.filter((p) => p.composition === "reserve"),
+);
+const maxPlayers = computed(() => (store.filters.format === "5x5" ? 12 : 4));
 
 function fullName(p: NationalPlayer | NationalCoach): string {
   const surname = pickLocalized(p.surname_ru, p.surname_tm, p.surname_en);
@@ -40,16 +80,16 @@ function fullName(p: NationalPlayer | NationalCoach): string {
   return `${surname} ${name}`.replace(/—/g, "").trim() || "—";
 }
 
-function compositionMeta(v: string) {
-  return COMPOSITION_OPTIONS.find((c) => c.value === v);
-}
-
 function clubName(p: NationalPlayer | NationalCoach): string {
   return pickLocalized(p.club_name_ru, p.club_name_tm, p.club_name_en);
 }
 
-function openPicker(role: "player" | "coach"): void {
+function openPicker(
+  role: "player" | "coach",
+  composition: "main" | "reserve" = "main",
+): void {
   pickerRole.value = role;
+  pickerComposition.value = composition;
   showPicker.value = true;
 }
 
@@ -98,16 +138,28 @@ const filtersValid = computed(
 );
 
 onMounted(() => {
+  syncQueryToStore();
   store.loadAll();
+  router.replace({
+    query: {
+      format: store.filters.format,
+      type: store.filters.type,
+      gender: store.filters.gender,
+    },
+  });
 });
 </script>
 
 <template>
   <section class="nt">
     <header class="nt__header">
-      <div class="nt__title-row">
-        <i class="pi pi-flag-fill nt__flag" />
-        <h2 class="nt__title">Сборная Туркменистана</h2>
+      <div class="nt__header-stripe"></div>
+      <div class="nt__header-content">
+        <span class="fi fi-tm nt__header-flag" />
+        <div class="nt__header-text">
+          <h2 class="nt__title">Сборная Туркменистана</h2>
+          <p class="nt__subtitle">Milli Basketbol Topary</p>
+        </div>
       </div>
     </header>
 
@@ -121,7 +173,7 @@ onMounted(() => {
           option-label="label"
           option-value="value"
           :allow-empty="false"
-          @update:model-value="store.setFilters({ format: $event })"
+          @update:model-value="updateFilter({ format: $event })"
         />
       </div>
       <div class="nt__filter">
@@ -132,7 +184,7 @@ onMounted(() => {
           option-label="label"
           option-value="value"
           :allow-empty="false"
-          @update:model-value="store.setFilters({ type: $event })"
+          @update:model-value="updateFilter({ type: $event })"
         />
       </div>
       <div class="nt__filter">
@@ -143,16 +195,30 @@ onMounted(() => {
           option-label="label"
           option-value="value"
           :allow-empty="false"
-          @update:model-value="store.setFilters({ gender: $event })"
+          @update:model-value="updateFilter({ gender: $event })"
         />
       </div>
     </div>
 
-    <Tabs value="players" class="nt__tabs">
+    <Tabs value="main" class="nt__tabs">
       <TabList>
-        <Tab value="players">
-          <i class="pi pi-users" /> Игроки
-          <span class="nt__count">{{ store.players.length }}</span>
+        <Tab value="main">
+          <i class="pi pi-shield" /> Основной
+          <span
+            class="nt__count"
+            :class="{ 'nt__count--full': mainPlayers.length >= maxPlayers }"
+          >
+            {{ mainPlayers.length }} / {{ maxPlayers }}
+          </span>
+        </Tab>
+        <Tab value="reserve">
+          <i class="pi pi-users" /> Запасной
+          <span
+            class="nt__count"
+            :class="{ 'nt__count--full': reservePlayers.length >= maxPlayers }"
+          >
+            {{ reservePlayers.length }} / {{ maxPlayers }}
+          </span>
         </Tab>
         <Tab value="coaches">
           <i class="pi pi-user" /> Тренеры
@@ -161,27 +227,30 @@ onMounted(() => {
       </TabList>
 
       <TabPanels>
-        <!-- ============================================ ИГРОКИ -->
-        <TabPanel value="players">
+        <!-- ============================================ ОСНОВНОЙ СОСТАВ -->
+        <TabPanel value="main">
           <div class="nt__toolbar">
+            <span v-if="mainPlayers.length >= maxPlayers" class="nt__limit-msg">
+              <i class="pi pi-lock" /> Лимит {{ maxPlayers }} достигнут
+            </span>
             <Button
-              label="Добавить игроков"
+              label="Добавить"
               icon="pi pi-plus"
-              :disabled="!filtersValid"
-              @click="openPicker('player')"
+              :disabled="!filtersValid || mainPlayers.length >= maxPlayers"
+              @click="openPicker('player', 'main')"
             />
           </div>
 
           <DataTable
-            :value="store.players"
+            :value="mainPlayers"
             :loading="store.loadingPlayers"
             data-key="id"
             striped-rows
           >
             <template #empty>
               <div class="nt__empty">
-                <i class="pi pi-users" />
-                <p>В этом составе пока нет игроков.</p>
+                <i class="pi pi-shield" />
+                <p>Основной состав пуст.</p>
               </div>
             </template>
 
@@ -229,23 +298,116 @@ onMounted(() => {
               </template>
             </Column>
 
-            <Column header="Состав" style="width: 170px">
+            <Column header="FIBA" style="width: 80px">
               <template #body="{ data }">
-                <Select
-                  :model-value="data.composition"
-                  :options="COMPOSITION_OPTIONS"
-                  option-label="label"
-                  option-value="value"
-                  size="small"
-                  @update:model-value="onComposition(data, $event)"
+                <a
+                  v-if="data.fiba_link"
+                  :href="data.fiba_link"
+                  target="_blank"
+                  rel="noopener"
+                  class="nt__fiba"
                 >
-                  <template #value="{ value }">
-                    <Tag
-                      :value="compositionMeta(value)?.label ?? value"
-                      :severity="compositionMeta(value)?.severity"
-                    />
-                  </template>
-                </Select>
+                  <i class="pi pi-external-link" />
+                </a>
+                <span v-else class="nt__muted">—</span>
+              </template>
+            </Column>
+
+            <Column header="" style="width: 90px">
+              <template #body="{ data }">
+                <Button
+                  v-tooltip.top="'В запасной'"
+                  icon="pi pi-arrow-down"
+                  severity="secondary"
+                  text
+                  rounded
+                  :disabled="reservePlayers.length >= maxPlayers"
+                  @click="onComposition(data, 'reserve')"
+                />
+                <Button
+                  icon="pi pi-trash"
+                  severity="danger"
+                  text
+                  rounded
+                  aria-label="Убрать"
+                  @click="onDeletePlayer(data)"
+                />
+              </template>
+            </Column>
+          </DataTable>
+        </TabPanel>
+
+        <!-- ============================================ ЗАПАСНОЙ СОСТАВ -->
+        <TabPanel value="reserve">
+          <div class="nt__toolbar">
+            <span
+              v-if="reservePlayers.length >= maxPlayers"
+              class="nt__limit-msg"
+            >
+              <i class="pi pi-lock" /> Лимит {{ maxPlayers }} достигнут
+            </span>
+            <Button
+              label="Добавить"
+              icon="pi pi-plus"
+              :disabled="!filtersValid || reservePlayers.length >= maxPlayers"
+              @click="openPicker('player', 'reserve')"
+            />
+          </div>
+
+          <DataTable
+            :value="reservePlayers"
+            :loading="store.loadingPlayers"
+            data-key="id"
+            striped-rows
+          >
+            <template #empty>
+              <div class="nt__empty">
+                <i class="pi pi-users" />
+                <p>Запасной состав пуст.</p>
+              </div>
+            </template>
+
+            <Column header="Фото" style="width: 64px">
+              <template #body="{ data }">
+                <img
+                  v-if="data.image_path"
+                  :src="resolveFileUrl(data.image_path)"
+                  alt=""
+                  class="nt__photo"
+                />
+                <div v-else class="nt__photo-ph"><i class="pi pi-user" /></div>
+              </template>
+            </Column>
+
+            <Column header="Игрок">
+              <template #body="{ data }">
+                <span class="nt__name">{{ fullName(data) }}</span>
+              </template>
+            </Column>
+
+            <Column header="Клуб" style="width: 200px">
+              <template #body="{ data }">
+                <div v-if="clubName(data) !== '—'" class="nt__club">
+                  <img
+                    v-if="data.club_logo"
+                    :src="resolveFileUrl(data.club_logo)"
+                    alt=""
+                    class="nt__club-logo"
+                  />
+                  <span class="nt__club-name">{{ clubName(data) }}</span>
+                </div>
+                <span v-else class="nt__muted">—</span>
+              </template>
+            </Column>
+
+            <Column header="Дата рождения" style="width: 160px">
+              <template #body="{ data }">
+                <span class="nt__muted">
+                  {{ data.birthday || "—" }}
+                  <template v-if="getAge(data.birthday)"
+                    >({{ getAge(data.birthday) }})</template
+                  >
+                </span>
               </template>
             </Column>
 
@@ -264,8 +426,17 @@ onMounted(() => {
               </template>
             </Column>
 
-            <Column header="" style="width: 60px">
+            <Column header="" style="width: 90px">
               <template #body="{ data }">
+                <Button
+                  v-tooltip.top="'В основной'"
+                  icon="pi pi-arrow-up"
+                  severity="secondary"
+                  text
+                  rounded
+                  :disabled="mainPlayers.length >= maxPlayers"
+                  @click="onComposition(data, 'main')"
+                />
                 <Button
                   icon="pi pi-trash"
                   severity="danger"
@@ -382,6 +553,9 @@ onMounted(() => {
     <PersonPickerDialog
       v-model:visible="showPicker"
       :role="pickerRole"
+      :default-composition="
+        pickerRole === 'player' ? pickerComposition : undefined
+      "
       @saved="store.loadAll"
     />
   </section>
@@ -396,20 +570,57 @@ onMounted(() => {
   flex-direction: column;
   gap: $space-md;
 
-  &__title-row {
-    display: flex;
-    align-items: center;
-    gap: $space-sm;
+  &__header {
+    position: relative;
+    background: linear-gradient(120deg, #006830 0%, #00843d 55%, #007035 100%);
+    border-radius: $radius-md;
+    overflow: hidden;
+    padding: $space-xl $space-xl $space-xl calc(#{$space-xl} + 8px);
   }
 
-  &__flag {
-    color: $color-primary;
-    font-size: 1.3rem;
+  &__header-stripe {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 8px;
+    background: $color-tm-red;
+  }
+
+  &__header-content {
+    display: flex;
+    align-items: center;
+    gap: $space-lg;
+  }
+
+  &__header-flag {
+    width: 80px;
+    height: 54px;
+    border-radius: $radius-sm;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    flex-shrink: 0;
+  }
+
+  &__header-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
   }
 
   &__title {
     margin: 0;
-    font-size: 1.4rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.3px;
+  }
+
+  &__subtitle {
+    margin: 0;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 2px;
   }
 
   &__filters {
@@ -448,12 +659,28 @@ onMounted(() => {
     background: var(--p-content-hover-background);
     font-size: 0.72rem;
     font-weight: 700;
+
+    &--full {
+      background: $color-danger;
+      color: #fff;
+    }
   }
 
   &__toolbar {
     display: flex;
+    align-items: center;
     justify-content: flex-end;
+    gap: $space-md;
     padding: $space-sm 0;
+  }
+
+  &__limit-msg {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: $color-danger;
+    font-weight: 500;
   }
 
   &__photo {

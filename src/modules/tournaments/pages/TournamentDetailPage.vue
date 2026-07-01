@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import Tabs from "primevue/tabs";
 import TabList from "primevue/tablist";
@@ -53,6 +53,8 @@ const statusMeta = computed(() =>
 const gameTypeLabel = computed(
   () => GAME_TYPE_OPTIONS.find((g) => g.value === t.value?.game_type)?.label,
 );
+
+const overviewTabRef = ref<InstanceType<typeof OverviewTab> | null>(null);
 
 onMounted(() => {
   store.loadDetail(Number(route.params.id));
@@ -113,6 +115,13 @@ const TABS = [
             <span><i class="pi pi-hashtag" /> {{ t.season }}</span>
           </div>
         </div>
+        <Button
+          label="Редактировать"
+          icon="pi pi-pencil"
+          size="small"
+          class="t-detail__edit-btn"
+          @click="overviewTabRef?.openEdit()"
+        />
       </header>
 
       <Tabs v-model:value="activeTab" class="t-detail__tabs" scrollable>
@@ -122,7 +131,9 @@ const TABS = [
           </Tab>
         </TabList>
         <TabPanels>
-          <TabPanel value="overview"><OverviewTab /></TabPanel>
+          <TabPanel value="overview"
+            ><OverviewTab ref="overviewTabRef"
+          /></TabPanel>
           <TabPanel value="categories"><CategoriesTab /></TabPanel>
           <TabPanel value="courts"><CourtsTab /></TabPanel>
           <TabPanel value="teams"><TeamsTab /></TabPanel>

@@ -77,20 +77,14 @@ async function onSave(): Promise<void> {
     submitting.value = false;
   }
 }
+
+defineExpose({ openEdit });
 </script>
 
 <template>
   <div v-if="t" class="ov">
     <div class="ov__head">
       <h3 class="ov__name">{{ pickName(t.name) }}</h3>
-      <Button
-        label="Редактировать"
-        icon="pi pi-pencil"
-        severity="secondary"
-        outlined
-        size="small"
-        @click="openEdit"
-      />
     </div>
 
     <p v-if="pickName(t.description) !== '—'" class="ov__desc">

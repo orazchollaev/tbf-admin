@@ -1,7 +1,7 @@
 import { defineStore } from "pinia";
 import { useListResource } from "@/shared/composables/useListResource";
 import { personsApi } from "../api/persons.api";
-import type { Person, PersonRole } from "../types";
+import type { Person, PersonRole, Gender } from "../types";
 
 export const usePersonsStore = defineStore("persons", () => {
   const r = useListResource<Person>(personsApi, { pageSize: 10 });
@@ -18,6 +18,8 @@ export const usePersonsStore = defineStore("persons", () => {
     setPersonsPage: r.setPage,
     searchPersons: r.setSearch,
     setPersonsRole: (role?: PersonRole) => r.setFilters({ sortByRole: role }),
+    setPersonsGender: (gender?: Gender) =>
+      r.setFilters({ sortByGender: gender }),
     removePerson: r.remove,
   };
 });

@@ -7,11 +7,6 @@ import { definePreset } from "@primeuix/themes";
 
 import "primeicons/primeicons.css";
 
-/**
- * Marka primary rengi: #00a755 (yeşil). Aura preset'inin primary paleti bu
- * tona göre override edilir; tüm PrimeVue bileşenleri (Button, SelectButton,
- * vb.) bu paleti kullanır. SCSS tarafı için bkz. _variables.scss.
- */
 const TbfPreset = definePreset(Aura, {
   semantic: {
     primary: {
@@ -30,11 +25,6 @@ const TbfPreset = definePreset(Aura, {
   },
 });
 
-/**
- * PrimeVue kurulumunu tek yerde toplar. main.ts sadece bunu çağırır.
- * Tema/preset değişiklikleri burada yapılır.
- * ToastService global bildirim mekanizmasını sağlar (bkz. useNotify).
- */
 export function registerPrimeVue(app: App): void {
   app.use(PrimeVue, {
     theme: {

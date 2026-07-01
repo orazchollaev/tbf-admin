@@ -23,6 +23,7 @@ export interface PersonFormModel {
   photoPath: string | null; // opsiyonel
   fibaLink: string; // opsiyonel (FIBA profil bağlantısı)
   roles: PersonRole[]; // en az 1 zorunlu
+  isDeactivated: boolean;
 }
 
 export interface PersonPayload {
@@ -43,6 +44,7 @@ export interface PersonPayload {
   player: boolean;
   coach: boolean;
   referee: boolean;
+  is_deactivated: boolean;
 }
 
 /** Sunucudan dönen kişi (id'li + kulüp adı). */
@@ -52,6 +54,7 @@ export interface Person extends PersonPayload {
   club_name_ru?: string;
   club_name_en?: string;
   club_logo?: string;
+  is_national?: boolean;
 }
 
 /** Rol seçenekleri (checkbox). */

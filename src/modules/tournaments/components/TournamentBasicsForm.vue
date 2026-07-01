@@ -9,7 +9,8 @@ import DatePicker from "primevue/datepicker";
 import Select from "primevue/select";
 import LangSelector from "@/shared/components/LangSelector.vue";
 import LangField from "@/shared/components/LangField.vue";
-import ImagePickerField from "./ImagePickerField.vue";
+import ImageUploadField from "@/shared/components/ImageUploadField.vue";
+import { FILE_MENU, FILE_TYPE } from "@/shared/constants/files";
 import {
   GAME_TYPE_OPTIONS,
   STATUS_OPTIONS,
@@ -27,18 +28,20 @@ const activeLang = ref<Lang>("ru");
 
     <section class="tournament-form__section">
       <h3 class="tournament-form__section-title">Логотип</h3>
-      <ImagePickerField
+      <ImageUploadField
         v-model="model.imagePath"
+        :menu="FILE_MENU.tournament"
+        :type="FILE_TYPE.image"
         choose-label="Выбрать логотип"
-        fit="contain"
+        icon="pi pi-image"
         alt="Логотип турнира"
-      >
-        <template #hint>
-          <small class="tournament-form__hint"
-            >PNG / JPG, рекомендуется квадрат.</small
-          >
-        </template>
-      </ImagePickerField>
+        :messages="{
+          uploaded: 'Логотип загружен.',
+          uploadError: 'Не удалось загрузить логотип.',
+          removed: 'Логотип удалён.',
+          removeError: 'Не удалось удалить логотип.',
+        }"
+      />
     </section>
 
     <section class="tournament-form__section">

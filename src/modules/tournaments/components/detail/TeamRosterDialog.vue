@@ -25,12 +25,18 @@ const emit = defineEmits<{
 const store = useTournamentStore();
 const notify = useNotify();
 
+interface MemberInfo {
+  name: string;
+  image_path: string | null;
+  is_national: boolean;
+}
+
 const persons = ref<Person[]>([]);
 const loading = ref(false);
 const saving = ref(false);
 const search = ref("");
 const selectedIds = ref<Set<number>>(new Set());
-const nameMap = ref<Map<number, string>>(new Map());
+const infoMap = ref<Map<number, MemberInfo>>(new Map());
 
 let searchTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -66,6 +72,16 @@ const liveTeam = computed(
   () => store.teams.find((t) => t.id === props.team.id) ?? props.team,
 );
 
+// Takımın kategorisinin cinsiyeti — sadece oyuncu listesini filtreler (tренер değil).
+// coach çekerken, mixed veya kategori yoksa filtre gönderilmez.
+const teamGender = computed<"male" | "female" | undefined>(() => {
+  if (props.role !== "player") return undefined;
+  const cat = store.categories.find((c) => c.id === liveTeam.value.category_id);
+  return cat?.gender === "male" || cat?.gender === "female"
+    ? cat.gender
+    : undefined;
+});
+
 const selectedCount = computed(() => selectedIds.value.size);
 
 async function fetchPersons(searchVal: string): Promise<void> {
@@ -76,10 +92,15 @@ async function fetchPersons(searchVal: string): Promise<void> {
       page: 1,
       search: searchVal || undefined,
       sortByRole: props.role,
+      sortByGender: teamGender.value,
     });
     persons.value = res.data.data ?? [];
     for (const p of persons.value) {
-      nameMap.value.set(p.id, fullName(p));
+      infoMap.value.set(p.id, {
+        name: fullName(p),
+        image_path: p.image_path ?? null,
+        is_national: !!p.is_national,
+      });
     }
   } catch {
     persons.value = [];
@@ -98,13 +119,17 @@ watch(
   async (v) => {
     if (!v) return;
     search.value = "";
-    nameMap.value = new Map();
+    infoMap.value = new Map();
 
     const roster =
       props.role === "player" ? liveTeam.value.players : liveTeam.value.coaches;
     for (const m of roster) {
       if (m.person_id != null) {
-        nameMap.value.set(m.person_id, m.name);
+        infoMap.value.set(m.person_id, {
+          name: m.name,
+          image_path: m.image_path ?? null,
+          is_national: m.is_national ?? false,
+        });
       }
     }
     selectedIds.value = new Set(
@@ -128,12 +153,18 @@ function toggle(id: number): void {
 async function onSave(): Promise<void> {
   saving.value = true;
   try {
-    await store.updateTeamRoster(
-      liveTeam.value,
-      props.role,
-      [...selectedIds.value],
-      nameMap.value,
-    );
+    const members = [...selectedIds.value].map((id) => {
+      const info = infoMap.value.get(id);
+      return {
+        id,
+        person_id: id,
+        name: info?.name ?? String(id),
+        role: props.role,
+        image_path: info?.image_path ?? null,
+        is_national: info?.is_national ?? false,
+      };
+    });
+    await store.updateTeamRoster(liveTeam.value, props.role, members);
     notify.success("Состав обновлён.");
     emit("saved");
     emit("update:visible", false);
@@ -198,7 +229,14 @@ async function onSave(): Promise<void> {
 
           <!-- Info -->
           <div class="rd__info">
-            <span class="rd__name">{{ fullName(p) }}</span>
+            <span class="rd__name">
+              {{ fullName(p) }}
+              <span
+                v-if="p.is_national"
+                class="fi fi-tm rd__flag"
+                title="Национальная сборная"
+              />
+            </span>
             <div v-if="clubName(p)" class="rd__club">
               <img
                 v-if="clubLogoSrc(p)"
@@ -371,6 +409,18 @@ async function onSave(): Promise<void> {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  &__flag {
+    width: 16px !important;
+    height: 12px !important;
+    background-size: cover !important;
+    flex-shrink: 0;
+    border-radius: 2px;
+    display: inline-block;
   }
 
   &__club {

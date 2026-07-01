@@ -3,10 +3,10 @@
 /* ============================================================= ENUMS / UNIONS */
 
 /** Oyun formatı — turnuva GameType ile aynı değerler. */
-export type NtFormat = "5x5" | "3x3" | "mini5x5";
+export type NtFormat = "5x5" | "3x3";
 
 /** Yaş kategorisi. */
-export type NtType = "senior" | "u18" | "u16" | "u14" | "u12" | "u10";
+export type NtType = "senior" | "u18" | "u16" | "u14" | "u17" | "u15";
 
 /** Cinsiyet. */
 export type NtGender = "male" | "female";
@@ -123,16 +123,15 @@ export interface DropdownParams extends NationalFilters {
 export const FORMAT_OPTIONS: { value: NtFormat; label: string }[] = [
   { value: "5x5", label: "5x5" },
   { value: "3x3", label: "3x3" },
-  { value: "mini5x5", label: "Мини 5x5" },
 ];
 
 export const TYPE_OPTIONS: { value: NtType; label: string }[] = [
-  { value: "senior", label: "Взрослая" },
+  { value: "senior", label: "Национальная" },
   { value: "u18", label: "U18" },
+  { value: "u17", label: "U17" },
   { value: "u16", label: "U16" },
+  { value: "u15", label: "U15" },
   { value: "u14", label: "U14" },
-  { value: "u12", label: "U12" },
-  { value: "u10", label: "U10" },
 ];
 
 export const GENDER_OPTIONS: { value: NtGender; label: string }[] = [

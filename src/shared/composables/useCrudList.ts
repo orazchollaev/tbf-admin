@@ -17,6 +17,8 @@ export interface CrudListOptions {
   onSearch: (search?: string) => void | Promise<void>;
   /** Arama debounce süresi (ms). */
   debounceMs?: number;
+  /** Şablondaki form bileşeni ref anahtarı. Aynı sayfada birden fazla useCrudList varsa benzersiz olmalı. */
+  refKey?: string;
 }
 
 /**
@@ -29,7 +31,7 @@ export interface CrudListOptions {
 export function useCrudList<T>(options: CrudListOptions) {
   const showForm = ref(false);
   const editing = ref<T | null>(null) as Ref<T | null>;
-  const formRef = useTemplateRef<CrudFormInstance>("formRef");
+  const formRef = useTemplateRef<CrudFormInstance>(options.refKey ?? "formRef");
 
   const modalHeader = computed(() =>
     editing.value ? options.editLabel : options.createLabel,

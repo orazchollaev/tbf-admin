@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { useRoute, useRouter } from "vue-router";
 import DataTable from "primevue/datatable";
 import Column from "primevue/column";
 import Button from "primevue/button";
@@ -10,12 +10,13 @@ import { useCrudList } from "@/shared/composables/useCrudList";
 import { useConfirmDelete } from "@/shared/composables/useConfirmDelete";
 import { useTournamentStore } from "../../store/tournament.store";
 import TeamForm from "./TeamForm.vue";
-import TeamRosterDialog from "./TeamRosterDialog.vue";
 import { pickName } from "../../mappers";
 import type { Team } from "../../types";
 
 const store = useTournamentStore();
 const notify = useNotify();
+const route = useRoute();
+const router = useRouter();
 const { confirmDelete } = useConfirmDelete();
 
 const {
@@ -34,14 +35,11 @@ const {
   onSearch: () => {},
 });
 
-const rosterVisible = ref(false);
-const rosterTeam = ref<Team | null>(null);
-const rosterRole = ref<"player" | "coach">("player");
-
-function openRoster(team: Team, role: "player" | "coach"): void {
-  rosterTeam.value = team;
-  rosterRole.value = role;
-  rosterVisible.value = true;
+function openTeam(team: Team): void {
+  router.push({
+    name: "tournament-team-detail",
+    params: { id: route.params.id, teamId: team.id },
+  });
 }
 
 function onDelete(t: Team): void {
@@ -69,7 +67,14 @@ function onDelete(t: Team): void {
       <Button label="Добавить команду" icon="pi pi-plus" @click="openCreate" />
     </div>
 
-    <DataTable :value="store.teams" data-key="id" striped-rows>
+    <DataTable
+      :value="store.teams"
+      data-key="id"
+      striped-rows
+      row-hover
+      class="tab__clickable"
+      @row-click="openTeam($event.data)"
+    >
       <template #empty>
         <div class="tab__empty">
           <i class="pi pi-users" />
@@ -102,50 +107,27 @@ function onDelete(t: Team): void {
       <Column header="Тренеры" style="width: 100px">
         <template #body="{ data }">{{ data.coaches.length }}</template>
       </Column>
-      <Column header="" style="width: 160px">
+      <Column header="" style="width: 110px">
         <template #body="{ data }">
           <div class="tab__actions">
-            <Button
-              v-tooltip.top="'Игроки'"
-              icon="pi pi-user-plus"
-              severity="secondary"
-              text
-              rounded
-              @click="openRoster(data, 'player')"
-            />
-            <Button
-              v-tooltip.top="'Тренеры'"
-              icon="pi pi-id-card"
-              severity="secondary"
-              text
-              rounded
-              @click="openRoster(data, 'coach')"
-            />
             <Button
               icon="pi pi-pencil"
               severity="secondary"
               text
               rounded
-              @click="openEdit(data)"
+              @click.stop="openEdit(data)"
             />
             <Button
               icon="pi pi-trash"
               severity="danger"
               text
               rounded
-              @click="onDelete(data)"
+              @click.stop="onDelete(data)"
             />
           </div>
         </template>
       </Column>
     </DataTable>
-
-    <TeamRosterDialog
-      v-if="rosterTeam"
-      v-model:visible="rosterVisible"
-      :team="rosterTeam"
-      :role="rosterRole"
-    />
 
     <AppModal v-model:visible="showForm" :header="modalHeader" width="600px">
       <TeamForm
@@ -175,4 +157,8 @@ function onDelete(t: Team): void {
 
 <style scoped lang="scss">
 @use "../../styles/tournaments.scss";
+
+.tab__clickable :deep(tbody tr) {
+  cursor: pointer;
+}
 </style>

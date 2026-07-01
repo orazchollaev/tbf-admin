@@ -4,6 +4,7 @@ import { router } from "./router";
 import { pinia } from "./stores";
 import { registerPrimeVue } from "./plugins/primevue";
 import "./assets/styles/main.scss";
+import "flag-icons/css/flag-icons.min.css";
 
 const app = createApp(App);
 

@@ -244,6 +244,11 @@
     margin-bottom: $space-lg;
   }
 
+  &__edit-btn {
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
   &__logo {
     @include flex-center;
     width: 56px;
@@ -585,7 +590,7 @@
 
   &__groups {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
     gap: $space-md;
     margin-bottom: $space-md;
   }

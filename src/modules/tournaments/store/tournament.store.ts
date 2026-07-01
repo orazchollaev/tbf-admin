@@ -193,6 +193,16 @@ export const useTournamentStore = defineStore("tournament-detail", () => {
   }
 
   /* --------------------------------------------------------------- teams */
+  async function loadTeamDetail(id: number): Promise<void> {
+    const fresh = await tournamentsApi.teams.getById(id);
+    const idx = teams.value.findIndex((t) => t.id === id);
+    if (idx !== -1) {
+      teams.value[idx] = fresh;
+    } else {
+      teams.value.push(fresh);
+    }
+  }
+
   async function saveTeam(
     form: TeamFormModel,
     editing: Team | null,
@@ -216,21 +226,29 @@ export const useTournamentStore = defineStore("tournament-detail", () => {
   async function updateTeamRoster(
     team: Team,
     role: "player" | "coach",
-    ids: number[],
-    nameMap: Map<number, string>,
+    members: import("../types").RosterMember[],
   ): Promise<void> {
-    const toRoster = (list: number[]): import("../types").RosterMember[] =>
-      list.map((id) => ({
-        id,
-        person_id: id,
-        name: nameMap.get(id) ?? String(id),
-        role,
-      }));
-
     const updated: Team = {
       ...team,
-      players: role === "player" ? toRoster(ids) : team.players,
-      coaches: role === "coach" ? toRoster(ids) : team.coaches,
+      players: role === "player" ? members : team.players,
+      coaches: role === "coach" ? members : team.coaches,
+    };
+    await tournamentsApi.teams.update(updated);
+    teams.value = await tournamentsApi.teams.list(tId());
+  }
+
+  /** Tek kadro üyesini takımdan çıkarır (oyuncu veya antrenör). */
+  async function removeRosterMember(
+    team: Team,
+    role: "player" | "coach",
+    member: import("../types").RosterMember,
+  ): Promise<void> {
+    const without = (list: import("../types").RosterMember[]) =>
+      list.filter((m) => m.id !== member.id);
+    const updated: Team = {
+      ...team,
+      players: role === "player" ? without(team.players) : team.players,
+      coaches: role === "coach" ? without(team.coaches) : team.coaches,
     };
     await tournamentsApi.teams.update(updated);
     teams.value = await tournamentsApi.teams.list(tId());
@@ -915,8 +933,10 @@ export const useTournamentStore = defineStore("tournament-detail", () => {
     removeCategory,
     saveCourt,
     removeCourt,
+    loadTeamDetail,
     saveTeam,
     updateTeamRoster,
+    removeRosterMember,
     removeTeam,
     assignTeamGroup,
     randomizeGroups,

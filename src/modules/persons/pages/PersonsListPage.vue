@@ -25,7 +25,13 @@ import {
   rolesOf,
 } from "../mappers";
 import PersonForm from "../components/PersonForm.vue";
-import { ROLE_OPTIONS, type Person, type PersonRole } from "../types";
+import {
+  ROLE_OPTIONS,
+  GENDER_OPTIONS,
+  type Person,
+  type PersonRole,
+  type Gender,
+} from "../types";
 import { getAge } from "@/shared/utils/getAge.ts";
 
 const personsStore = usePersonsStore();
@@ -45,6 +51,21 @@ const roleFilterOptions = [{ label: "Все", value: null }, ...ROLE_OPTIONS];
 function onRoleChange(): void {
   personsStore.setPersonsRole(selectedRole.value ?? undefined);
   rolePopover.value?.hide();
+}
+
+// Cinsiyet filtresi — Пол kolon başlığındaki ikon Popover'ı açar.
+const selectedGender = ref<Gender | null>(null);
+const genderPopover = ref<InstanceType<typeof Popover> | null>(null);
+
+function toggleGenderPopover(event: Event): void {
+  genderPopover.value?.toggle(event);
+}
+
+const genderFilterOptions = [{ label: "Все", value: null }, ...GENDER_OPTIONS];
+
+function onGenderChange(): void {
+  personsStore.setPersonsGender(selectedGender.value ?? undefined);
+  genderPopover.value?.hide();
 }
 
 const loadingRows = computed(() => skeletonRows(personsStore.pageSize));
@@ -160,7 +181,14 @@ onMounted(() => {
         <template #body="{ data }">
           <Skeleton v-if="personsStore.initialLoading" width="70%" />
           <template v-else>
-            {{ pickLocalized(data.name_ru, data.name_tm, data.name_en) }}
+            <span class="persons__name-cell">
+              {{ pickLocalized(data.name_ru, data.name_tm, data.name_en) }}
+              <span
+                v-if="data.is_national"
+                class="fi fi-tm persons__flag"
+                title="Национальная сборная"
+              />
+            </span>
           </template>
         </template>
       </Column>
@@ -188,7 +216,20 @@ onMounted(() => {
         </template>
       </Column>
 
-      <Column header="Пол">
+      <Column>
+        <template #header>
+          <span>Пол</span>
+          <Button
+            :icon="selectedGender ? 'pi pi-filter-fill' : 'pi pi-filter'"
+            :severity="selectedGender ? 'primary' : 'secondary'"
+            text
+            rounded
+            size="small"
+            aria-label="Фильтр по полу"
+            class="persons__roles-filter-btn"
+            @click="toggleGenderPopover"
+          />
+        </template>
         <template #body="{ data }">
           <Skeleton v-if="personsStore.initialLoading" width="50%" />
           <template v-else>{{ genderLabel(data.gender) }}</template>
@@ -251,6 +292,21 @@ onMounted(() => {
         </template>
       </Column>
 
+      <Column header="Статус" style="width: 120px">
+        <template #body="{ data }">
+          <Skeleton
+            v-if="personsStore.initialLoading"
+            width="80px"
+            height="1.5rem"
+          />
+          <Tag
+            v-else
+            :value="data.is_deactivated ? 'Деактив.' : 'Активен'"
+            :severity="data.is_deactivated ? 'danger' : 'success'"
+          />
+        </template>
+      </Column>
+
       <Column header="Действия" style="width: 120px">
         <template #body="{ data }">
           <Skeleton
@@ -273,7 +329,6 @@ onMounted(() => {
               text
               rounded
               aria-label="Удалить"
-              disabled
               @click="onDelete(data)"
             />
           </div>
@@ -289,6 +344,17 @@ onMounted(() => {
         option-value="value"
         class="persons__roles-filter-list"
         @change="onRoleChange"
+      />
+    </Popover>
+
+    <Popover ref="genderPopover">
+      <Listbox
+        v-model="selectedGender"
+        :options="genderFilterOptions"
+        option-label="label"
+        option-value="value"
+        class="persons__roles-filter-list"
+        @change="onGenderChange"
       />
     </Popover>
 

@@ -13,6 +13,7 @@ import { COMPOSITION_OPTIONS, type PersonalDDL } from "../types";
 const props = defineProps<{
   visible: boolean;
   role: "player" | "coach";
+  defaultComposition?: string;
 }>();
 
 const emit = defineEmits<{
@@ -82,7 +83,7 @@ watch(
   (v) => {
     if (!v) return;
     search.value = "";
-    composition.value = "main";
+    composition.value = props.defaultComposition ?? "main";
     selectedIds.value = new Set();
     fetchPeople("");
   },
@@ -137,7 +138,7 @@ async function onSave(): Promise<void> {
           />
         </div>
         <Select
-          v-if="role === 'player'"
+          v-if="role === 'player' && !defaultComposition"
           v-model="composition"
           :options="COMPOSITION_OPTIONS"
           option-label="label"

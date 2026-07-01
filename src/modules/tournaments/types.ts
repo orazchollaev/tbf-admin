@@ -100,6 +100,10 @@ export interface RosterMember {
   name: string;
   number?: string;
   role: RosterRole;
+  /** Oyuncu/antrenör fotoğrafı (backend yakında ekleyecek; persons'tan taşınır). */
+  image_path?: string | null;
+  /** Milli takım üyesi mi (persons'tan taşınır). */
+  is_national?: boolean;
 }
 
 /** Takım — kulüpten tamamen bağımsız; logo, kulüp bağlantısı ve menajer yok. */

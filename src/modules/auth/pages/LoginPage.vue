@@ -26,7 +26,7 @@ async function onSubmit(): Promise<void> {
   try {
     await authStore.login({ ...form.value });
     notify.success("Вход выполнен успешно.");
-    const redirect = (route.query.redirect as string) || "/dashboard";
+    const redirect = (route.query.redirect as string) || "/";
     router.push(redirect);
   } catch (err) {
     const message =

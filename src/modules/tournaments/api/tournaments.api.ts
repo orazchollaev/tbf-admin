@@ -107,6 +107,9 @@ const teams = {
   list(tournamentId: number): Promise<Team[]> {
     return http.get<Team[]>(E.teams(tournamentId)).then((r) => r.data);
   },
+  getById(id: number): Promise<Team> {
+    return http.get<Team>(E.teamItem(id)).then((r) => r.data);
+  },
   add(
     tournamentId: number,
     body: Omit<Team, "id" | "tournament_id">,

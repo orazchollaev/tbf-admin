@@ -20,8 +20,11 @@ const E = ENDPOINTS.nationalTeam;
  */
 export const nationalTeamApi = {
   /* ---------------------------------------------------------------- players */
+  // gender'ı ayrıca sortByGender olarak da gönder (backend bu param ile sıralar).
   getPlayers: (params: NationalFilters) =>
-    http.get<NationalPlayer[]>(E.players, { params }),
+    http.get<NationalPlayer[]>(E.players, {
+      params: { ...params, sortByGender: params.gender },
+    }),
 
   addPlayer: (body: AddPlayerPayload) => http.post(E.addPlayer, body),
 

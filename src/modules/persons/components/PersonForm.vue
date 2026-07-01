@@ -5,6 +5,7 @@ import InputText from "primevue/inputtext";
 import Select from "primevue/select";
 import DatePicker from "primevue/datepicker";
 import Checkbox from "primevue/checkbox";
+import ToggleSwitch from "primevue/toggleswitch";
 import LangSelector from "@/shared/components/LangSelector.vue";
 import LangField from "@/shared/components/LangField.vue";
 import ImageUploadField from "@/shared/components/ImageUploadField.vue";
@@ -161,6 +162,25 @@ defineExpose({ submit: onSubmit, submitting });
     <!-- Üstte tek dil seçici -->
     <LangSelector v-model="activeLang" />
 
+    <section class="person-form__section">
+      <h3 class="person-form__section-title">Фото</h3>
+      <ImageUploadField
+        v-model="model.photoPath"
+        :menu="FILE_MENU.person"
+        :type="FILE_TYPE.image"
+        choose-label="Выбрать фото"
+        icon="pi pi-user"
+        circle
+        alt="Предпросмотр фото"
+        :messages="{
+          uploaded: 'Фото загружено.',
+          uploadError: 'Не удалось загрузить фото.',
+          removed: 'Фото удалено.',
+          removeError: 'Не удалось удалить фото.',
+        }"
+      />
+    </section>
+
     <!-- Личные данные -->
     <section class="person-form__section">
       <h3 class="person-form__section-title">Личные данные</h3>
@@ -245,6 +265,17 @@ defineExpose({ submit: onSubmit, submitting });
       </div>
     </section>
 
+    <!-- Статус -->
+    <section class="person-form__section">
+      <h3 class="person-form__section-title">Статус</h3>
+      <div class="person-form__field person-form__toggle-row">
+        <ToggleSwitch v-model="model.isDeactivated" input-id="p-deactivated" />
+        <label for="p-deactivated" class="person-form__toggle-label">
+          {{ model.isDeactivated ? "Деактивирован" : "Активен" }}
+        </label>
+      </div>
+    </section>
+
     <!-- Роли -->
     <section class="person-form__section">
       <h3 class="person-form__section-title">
@@ -267,26 +298,6 @@ defineExpose({ submit: onSubmit, submitting });
       <small class="person-form__hint"
         >Выберите одну или несколько ролей.</small
       >
-    </section>
-
-    <!-- Фото -->
-    <section class="person-form__section">
-      <h3 class="person-form__section-title">Фото</h3>
-      <ImageUploadField
-        v-model="model.photoPath"
-        :menu="FILE_MENU.person"
-        :type="FILE_TYPE.image"
-        choose-label="Выбрать фото"
-        icon="pi pi-user"
-        circle
-        alt="Предпросмотр фото"
-        :messages="{
-          uploaded: 'Фото загружено.',
-          uploadError: 'Не удалось загрузить фото.',
-          removed: 'Фото удалено.',
-          removeError: 'Не удалось удалить фото.',
-        }"
-      />
     </section>
   </div>
 </template>

@@ -1,0 +1,87 @@
+// Documents modülü stilleri (liste + form).
+@use "@/assets/styles/variables" as *;
+@use "@/assets/styles/mixins" as *;
+
+.documents {
+  &__header {
+    @include flex(space-between, center);
+    margin-bottom: $space-lg;
+  }
+
+  &__title {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  &__toolbar {
+    @include flex(flex-end, center, $space-sm);
+    flex-wrap: wrap;
+  }
+
+  &__actions {
+    @include flex(flex-start, center, $space-xs);
+  }
+
+  &__empty {
+    @include flex(center, center, $space-md);
+    flex-direction: column;
+    padding: $space-xl;
+    color: $color-text-muted;
+
+    i {
+      font-size: 36px;
+      opacity: 0.6;
+    }
+
+    p {
+      font-size: 14px;
+    }
+  }
+}
+
+.document-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+
+    label {
+      font-size: 13px;
+      font-weight: 500;
+    }
+  }
+
+  &__file {
+    @include flex(flex-start, center, $space-md);
+    flex-wrap: wrap;
+  }
+
+  &__file-name {
+    @include flex(flex-start, center, $space-xs);
+    font-size: 13px;
+    color: $color-text;
+  }
+
+  &__hint {
+    color: $color-text-muted;
+    font-size: 12px;
+  }
+
+  :deep(.p-select) {
+    width: 100%;
+  }
+}
+
+.required {
+  color: $color-danger;
+}

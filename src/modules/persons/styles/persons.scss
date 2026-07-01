@@ -55,6 +55,19 @@
     }
   }
 
+  &__name-cell {
+    @include flex(flex-start, center, $space-xs);
+  }
+
+  &__flag {
+    width: 18px !important;
+    height: 14px !important;
+    background-size: cover !important;
+    flex-shrink: 0;
+    border-radius: 2px;
+    display: inline-block;
+  }
+
   &__actions {
     @include flex(flex-start, center, $space-xs);
   }
@@ -148,6 +161,17 @@
   &__hint {
     color: $color-text-muted;
     font-size: 12px;
+  }
+
+  &__toggle-row {
+    flex-direction: row !important;
+    align-items: center;
+    gap: $space-sm;
+  }
+
+  &__toggle-label {
+    font-size: 14px;
+    cursor: pointer;
   }
 
   // Ad/soyad/baba adı altındaki dil doluluk göstergesi
