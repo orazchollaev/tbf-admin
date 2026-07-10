@@ -5,8 +5,8 @@
 /** Oyun formatı — turnuva GameType ile aynı değerler. */
 export type NtFormat = "5x5" | "3x3";
 
-/** Yaş kategorisi. */
-export type NtType = "senior" | "u18" | "u16" | "u14" | "u17" | "u15";
+/** Yaş kategorisi — artık DB'den dinamik geliyor (bkz. NTCategory), kod (code) serbest string. */
+export type NtType = string;
 
 /** Cinsiyet. */
 export type NtGender = "male" | "female";
@@ -78,6 +78,31 @@ export interface PersonalDDL {
   club_logo: string;
 }
 
+/** Dinamik milli takım kategorisi (yaş grubu ya da custom, ör. "Universite Milli Ýygyndysy"). */
+export interface NTCategory {
+  id: number;
+  code: string;
+  label_tk: string;
+  label_ru: string;
+  label_en: string;
+  kind: "age" | "custom";
+  sort_order: number;
+  is_active: boolean;
+}
+
+export interface AddCategoryPayload {
+  code: string;
+  label_tk: string;
+  label_ru: string;
+  label_en: string;
+  kind: "age" | "custom";
+  sort_order: number;
+}
+export interface UpdateCategoryPayload extends AddCategoryPayload {
+  id: number;
+  is_active: boolean;
+}
+
 /* ============================================================= PAYLOADS */
 
 export interface AddPlayerPayload {
@@ -123,15 +148,6 @@ export interface DropdownParams extends NationalFilters {
 export const FORMAT_OPTIONS: { value: NtFormat; label: string }[] = [
   { value: "5x5", label: "5x5" },
   { value: "3x3", label: "3x3" },
-];
-
-export const TYPE_OPTIONS: { value: NtType; label: string }[] = [
-  { value: "senior", label: "Национальная" },
-  { value: "u18", label: "U18" },
-  { value: "u17", label: "U17" },
-  { value: "u16", label: "U16" },
-  { value: "u15", label: "U15" },
-  { value: "u14", label: "U14" },
 ];
 
 export const GENDER_OPTIONS: { value: NtGender; label: string }[] = [

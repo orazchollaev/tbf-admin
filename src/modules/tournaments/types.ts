@@ -130,8 +130,10 @@ export interface FormatConfig {
   seeded?: boolean;
   /** Grup başına üst tura çıkan (group_playoff). */
   qualifiers_per_group?: number;
-  /** Eleyenler için yerleştirme maçları (5./7. lik) — group_playoff, 2 grup. */
-  placement?: boolean;
+  /** Eleyenler için 5.lik maçı — group_playoff (2 grup) veya poolsuz single_elim (6 takım). */
+  placement_fifth?: boolean;
+  /** Eleyenler için 7.lik maçı — group_playoff, 2 grup. */
+  placement_seventh?: boolean;
   /** group_stage + third_place: hangi sıralar yerleştirme maçı oynar. [2] = 3.lük. */
   placement_ranks?: number[];
   /** Pley-off her tur maçında kaç oyun: 1 = tek maç, 2 = iki ayak, 3 = best-of-3. */
@@ -175,6 +177,10 @@ export interface Match {
   round_index?: number | null;
   /** Tur içindeki bracket sırası. */
   slot?: number | null;
+  /** Çok ayaklı eşleşmede bu maçın ayak numarası (1 = ilk ayak). Tek maçta boş. */
+  leg?: number | null;
+  /** Eşleşmenin toplam ayak sayısı (ko_legs). Tek maçta boş. */
+  legs?: number | null;
   home_team_id: number | null;
   away_team_id: number | null;
   court_id: number | null;

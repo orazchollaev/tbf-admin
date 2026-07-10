@@ -32,7 +32,8 @@ export function useFormatCtx(selectedCat: Readonly<Ref<Category | null>>) {
   const legs = ref<1 | 2>(1);
   const qualifiers = ref(2);
   const thirdPlace = ref(true);
-  const placement = ref(false);
+  const placementFifth = ref(false);
+  const placementSeventh = ref(false);
   const koLegs = ref<1 | 2 | 3>(1);
   const _loadedFormat = ref<FormatType | null>(null);
 
@@ -51,7 +52,8 @@ export function useFormatCtx(selectedCat: Readonly<Ref<Category | null>>) {
     legs.value = (c.legs ?? 1) as 1 | 2;
     qualifiers.value = c.qualifiers_per_group ?? 2;
     thirdPlace.value = c.third_place ?? true;
-    placement.value = c.placement ?? false;
+    placementFifth.value = c.placement_fifth ?? false;
+    placementSeventh.value = c.placement_seventh ?? false;
     koLegs.value = (c.ko_legs ?? 1) as 1 | 2 | 3;
   }
   watch(
@@ -96,14 +98,21 @@ export function useFormatCtx(selectedCat: Readonly<Ref<Category | null>>) {
         placement_ranks: [2],
       };
     if (f === "single_elim")
-      return { seeded: false, third_place: thirdPlace.value, ...kl, ...so };
+      return {
+        seeded: true,
+        third_place: thirdPlace.value,
+        placement_fifth: placementFifth.value,
+        ...kl,
+        ...so,
+      };
     if (f === "group_playoff")
       return {
         groups: pools.value,
         legs: legs.value,
         qualifiers_per_group: qualifiers.value,
         third_place: thirdPlace.value,
-        placement: placement.value,
+        placement_fifth: placementFifth.value,
+        placement_seventh: placementSeventh.value,
         ...kl,
         ...so,
       };
@@ -128,6 +137,36 @@ export function useFormatCtx(selectedCat: Readonly<Ref<Category | null>>) {
     return pools.value * qualifiers.value;
   });
 
+  /** 3x3'te 5./7. lik oynanmaz — sadece 5x5 turnuvalarında ayar gösterilir. */
+  const is5x5 = computed(() => store.tournament?.game_type === "5x5");
+
+  // group_playoff'ta Q=1 ise 3.lük fallback rank Q'yu kullanır; 5./7. bir sonrakinden başlar.
+  const fifthRank = computed(() =>
+    qualifiers.value === 1 ? qualifiers.value + 1 : qualifiers.value,
+  );
+  const seventhRank = computed(() => fifthRank.value + 1);
+
+  const fifthAvailable = computed(() => {
+    if (!hasKO.value) return false;
+    if (hasPool.value)
+      return pools.value === 2 && teamsPerPool.value > fifthRank.value;
+    return teamCount.value === 6;
+  });
+  const seventhAvailable = computed(
+    () =>
+      hasKO.value &&
+      hasPool.value &&
+      pools.value === 2 &&
+      teamsPerPool.value > seventhRank.value,
+  );
+
+  watch([is5x5, fifthAvailable], ([ok5x5, avail]) => {
+    if (!ok5x5 || !avail) placementFifth.value = false;
+  });
+  watch([is5x5, seventhAvailable], ([ok5x5, avail]) => {
+    if (!ok5x5 || !avail) placementSeventh.value = false;
+  });
+
   function poolGames(n: number) {
     return Math.floor((n * (n - 1)) / 2) * legs.value;
   }
@@ -137,10 +176,13 @@ export function useFormatCtx(selectedCat: Readonly<Ref<Category | null>>) {
   });
   const totalKOGames = computed(() => {
     if (!hasKO.value) return 0;
-    let g = koTeamCount.value - 1;
-    if (thirdPlace.value) g += 1;
-    if (placement.value && pools.value >= 2) g += 2;
-    return g * koLegs.value;
+    const bracketGames = koTeamCount.value - 1;
+    let placementGames = 0;
+    if (thirdPlace.value) placementGames += 1;
+    if (placementFifth.value) placementGames += 1;
+    if (placementSeventh.value) placementGames += 1;
+    // Plasman maçları (3./5./7.lik) de ko_legs kadar ayak oynar.
+    return (bracketGames + placementGames) * koLegs.value;
   });
   const totalGames = computed(() => totalPoolGames.value + totalKOGames.value);
   const totalHours = computed(() => ((totalGames.value * 20) / 60).toFixed(1));
@@ -274,6 +316,22 @@ export function useFormatCtx(selectedCat: Readonly<Ref<Category | null>>) {
   }
 
   function buildRandomSeedBoard() {
+    if (!hasPool.value && hasKO.value) {
+      // Takımları rastgele sırala, sonra standart seed algoritmasıyla yerleştir —
+      // böylece bay'lar (varsa) her zaman farklı yarılara düşer, birbirleriyle eşleşmez.
+      const teams = [...catTeams.value].sort(() => Math.random() - 0.5);
+      if (teams.length < 2) return;
+      const size = nextPow2(teams.length);
+      const order = calcSeedOrder(size);
+      const slots = order.map((s1) =>
+        teams[s1 - 1] ? String(teams[s1 - 1].id) : "?",
+      );
+      const matches: SeedMatch[] = [];
+      for (let i = 0; i < slots.length; i += 2)
+        matches.push({ home: slots[i], away: slots[i + 1] ?? "?" });
+      seedBoard.value = matches;
+      return;
+    }
     const seeds = [...availableSeeds.value].sort(() => Math.random() - 0.5);
     const matches: SeedMatch[] = [];
     for (let i = 0; i < seeds.length; i += 2)
@@ -324,7 +382,8 @@ export function useFormatCtx(selectedCat: Readonly<Ref<Category | null>>) {
     legs,
     qualifiers,
     thirdPlace,
-    placement,
+    placementFifth,
+    placementSeventh,
     koLegs,
     deriveFormat,
     buildConfig,
@@ -332,6 +391,9 @@ export function useFormatCtx(selectedCat: Readonly<Ref<Category | null>>) {
     catTeams,
     koTeamCount,
     teamsPerPool,
+    is5x5,
+    fifthAvailable,
+    seventhAvailable,
     totalPoolGames,
     totalKOGames,
     totalGames,

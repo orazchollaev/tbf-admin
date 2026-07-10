@@ -20,9 +20,19 @@ import {
   seedOrder,
   type DraftMatch,
 } from "../utils/fixtures";
-import { resolveAdvancements, getWinnerId, isDecided } from "../utils/result";
+import {
+  resolveAdvancements,
+  getWinnerId,
+  isDecided,
+  groupTies,
+  evaluateTie,
+} from "../utils/result";
 import { computeStandings } from "../utils/standings";
 import { toBracketryData } from "../utils/bracket";
+import {
+  computeFinalStandings,
+  isCategoryFinished as isCategoryFinishedPure,
+} from "../utils/finalRanking";
 import {
   fromCategoryForm,
   fromCourtForm,
@@ -387,6 +397,7 @@ export const useTournamentStore = defineStore("tournament-detail", () => {
         generateSingleElim(teamIds, {
           seeded: cfg.seeded,
           third_place: cfg.third_place,
+          placement_fifth: cfg.placement_fifth,
         }),
         (cfg.ko_legs ?? 1) as 1 | 2 | 3,
       );
@@ -482,11 +493,15 @@ export const useTournamentStore = defineStore("tournament-detail", () => {
     );
     if (groups.length < 2) return { ok: false, reason: "not_enough_teams" };
 
-    const drafts = buildPlayoffDrafts(groups, {
-      qualifiers: cfg.qualifiers_per_group ?? 2,
-      third_place: cfg.third_place ?? true,
-      placement: cfg.placement,
-    });
+    const drafts = expandKOLegs(
+      buildPlayoffDrafts(groups, {
+        qualifiers: cfg.qualifiers_per_group ?? 2,
+        third_place: cfg.third_place ?? true,
+        placement_fifth: cfg.placement_fifth,
+        placement_seventh: cfg.placement_seventh,
+      }),
+      (cfg.ko_legs ?? 1) as 1 | 2 | 3,
+    );
 
     saving.value = true;
     try {
@@ -615,7 +630,9 @@ export const useTournamentStore = defineStore("tournament-detail", () => {
     });
 
     const allGroupStandings = groupStandingsFor(category.id);
-    const changed: Match[] = [];
+    // id bazında birikimli — bir maçın hem ev hem deplasman tarafı aynı çağrıda
+    // tohumlanabilir; her iki değişiklik de korunmalı (üzerine yazılmamalı).
+    const changedById = new Map<number, Match>();
 
     for (let gi = 0; gi < G; gi++) {
       const letter = GROUP_LETTERS[gi];
@@ -639,33 +656,28 @@ export const useTournamentStore = defineStore("tournament-detail", () => {
         const koMatch = koFirstRound[mapping.matchSlot];
         if (!koMatch) continue;
 
-        const current =
-          mapping.side === "home" ? koMatch.home_team_id : koMatch.away_team_id;
-        if (current !== teamId) {
-          // ko_legs > 1: aynı slot'taki tüm ayakları güncelle
-          const slotMatches = slotMap.get(koMatch.slot ?? 0) ?? [koMatch];
-          for (const km of slotMatches) {
-            const curLeg =
-              mapping.side === "home" ? km.home_team_id : km.away_team_id;
-            if (curLeg !== teamId) {
-              changed.push({
-                ...km,
-                home_team_id:
-                  mapping.side === "home" ? teamId : km.home_team_id,
-                away_team_id:
-                  mapping.side === "away" ? teamId : km.away_team_id,
-              });
-            }
+        // ko_legs > 1: aynı slot'taki tüm ayakları güncelle. Çift ayak numaralı
+        // maçlarda ev/deplasman yer değiştirdiği için (bkz. expandKOLegs) takım
+        // ayak paritesine göre doğru tarafa yazılır.
+        const slotMatches = slotMap.get(koMatch.slot ?? 0) ?? [koMatch];
+        for (const km of slotMatches) {
+          const oddLeg = (km.leg ?? 1) % 2 === 1;
+          const useHome = (mapping.side === "home") === oddLeg;
+          const base = changedById.get(km.id) ?? km;
+          const curLeg = useHome ? base.home_team_id : base.away_team_id;
+          if (curLeg !== teamId) {
+            changedById.set(km.id, {
+              ...base,
+              home_team_id: useHome ? teamId : base.home_team_id,
+              away_team_id: useHome ? base.away_team_id : teamId,
+            });
           }
-          // Sonraki iterasyonlar için yerel referansı güncelle
-          if (mapping.side === "home") koMatch.home_team_id = teamId;
-          else koMatch.away_team_id = teamId;
         }
       }
     }
 
-    if (changed.length) {
-      await tournamentsApi.matches.saveMany(changed);
+    if (changedById.size) {
+      await tournamentsApi.matches.saveMany([...changedById.values()]);
     }
   }
 
@@ -830,28 +842,25 @@ export const useTournamentStore = defineStore("tournament-detail", () => {
     if (fmt === "single_elim" || fmt === "group_playoff") {
       const playoff = playoffMatchesFor(categoryId);
       if (!playoff.length) return [];
-      const nonBronze = playoff.filter(
-        (m) => m.stage_name !== "Матч за 3-е место",
-      );
+      // Çok ayaklı seriler: final ve bronz maçı tie olarak değerlendirilir.
+      const baseName = (m: Match) =>
+        (m.stage_name ?? "").replace(/\s*—\s*\d+\s*матч\s*$/i, "").trim();
+      const isBronze = (m: Match) => baseName(m) === "Матч за 3-е место";
+      const nonBronze = playoff.filter((m) => !isBronze(m));
       if (!nonBronze.length) return [];
       const maxRound = Math.max(...nonBronze.map((m) => m.round_index ?? 0));
-      const finalMatch = nonBronze.find((m) => m.round_index === maxRound);
+      const finalLegs = nonBronze.filter((m) => m.round_index === maxRound);
       const out: PodiumEntry[] = [];
-      if (finalMatch && isDecided(finalMatch)) {
-        const win = getWinnerId(finalMatch);
-        const lose =
-          win === finalMatch.home_team_id
-            ? finalMatch.away_team_id
-            : finalMatch.home_team_id;
-        if (win != null) out.push({ rank: 1, teamId: win });
-        if (lose != null) out.push({ rank: 2, teamId: lose });
+      const finalTie = [...groupTies(finalLegs).values()][0];
+      if (finalTie) {
+        const { winner, loser, decided } = evaluateTie(finalTie);
+        if (decided && winner != null) out.push({ rank: 1, teamId: winner });
+        if (decided && loser != null) out.push({ rank: 2, teamId: loser });
       }
-      const bronze = playoff.find(
-        (m) => m.stage_name === "Матч за 3-е место" && isDecided(m),
-      );
-      if (bronze) {
-        const win = getWinnerId(bronze);
-        if (win != null) out.push({ rank: 3, teamId: win });
+      const bronzeTie = [...groupTies(playoff.filter(isBronze)).values()][0];
+      if (bronzeTie) {
+        const { winner, decided } = evaluateTie(bronzeTie);
+        if (decided && winner != null) out.push({ rank: 3, teamId: winner });
       }
       return out;
     }
@@ -861,6 +870,24 @@ export const useTournamentStore = defineStore("tournament-detail", () => {
     return rows
       .slice(0, 3)
       .map((r, i) => ({ rank: (i + 1) as 1 | 2 | 3, teamId: r.team_id }));
+  }
+
+  /** Kategori/turnuvanın tüm sonuçları belli mi (final + plasman + gruplar). */
+  function isCategoryFinished(categoryId: number): boolean {
+    const cat = categories.value.find((c) => c.id === categoryId);
+    if (!cat) return false;
+    return isCategoryFinishedPure(matchesFor(categoryId), cat.format);
+  }
+
+  /** Kategori bittiğinde 1..N nihai sıralama (bkz. utils/finalRanking). */
+  function finalRankingFor(categoryId: number) {
+    const cat = categories.value.find((c) => c.id === categoryId);
+    if (!cat) return [];
+    return computeFinalStandings(
+      matchesFor(categoryId),
+      teamsFor(categoryId),
+      cat.format,
+    );
   }
 
   function teamName(id: number | null): string {
@@ -917,6 +944,8 @@ export const useTournamentStore = defineStore("tournament-detail", () => {
     playoffMatchesFor,
     placementMatchesFor,
     podiumFor,
+    isCategoryFinished,
+    finalRankingFor,
     hasBracket,
     groupsComplete,
     groupLettersFor,

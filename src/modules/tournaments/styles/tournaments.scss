@@ -722,6 +722,115 @@
   padding: $space-md;
 }
 
+.bm-card-wrap {
+  position: relative;
+}
+
+.bm-card {
+  @include card;
+  overflow: hidden;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    transform 0.15s;
+
+  &:hover {
+    border-color: $color-primary;
+    box-shadow: 0 6px 16px -6px rgba($color-primary, 0.35);
+    transform: translateY(-1px);
+  }
+}
+
+.bm-caption {
+  position: absolute;
+  top: -18px;
+  left: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: $color-primary;
+  white-space: nowrap;
+}
+
+.bm-side {
+  @include flex(space-between, center, $space-sm);
+  height: 28px;
+  padding: 0 $space-sm;
+  box-sizing: border-box;
+
+  & + & {
+    border-top: 1px solid $color-border;
+  }
+
+  &--winner {
+    background: rgba($color-primary, 0.08);
+
+    .bm-name {
+      font-weight: 700;
+      color: $color-primary;
+    }
+  }
+}
+
+.bm-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: $color-text;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bm-scores {
+  @include flex(flex-start, center, 4px);
+  flex-shrink: 0;
+}
+
+.bm-score {
+  min-width: 24px;
+  padding: 1px 7px;
+  border-radius: 9999px;
+  background: $color-bg;
+  color: $color-text;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+
+  &--win {
+    background: $color-primary;
+    color: #fff;
+  }
+}
+
+.bm-tree {
+  position: relative;
+}
+
+.bm-column-title {
+  position: absolute;
+  top: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+.bm-connector {
+  position: absolute;
+  border-color: $color-border;
+}
+
+.bm-placement-title {
+  position: absolute;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
 /* ===================================================== PODIUM */
 .ov__winners {
   h4 {

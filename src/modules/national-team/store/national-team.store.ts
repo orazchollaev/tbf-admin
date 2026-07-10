@@ -1,7 +1,14 @@
 import { defineStore } from "pinia";
 import { reactive, ref } from "vue";
 import { nationalTeamApi } from "../api/national-team.api";
-import type { NationalCoach, NationalFilters, NationalPlayer } from "../types";
+import type {
+  AddCategoryPayload,
+  NationalCoach,
+  NationalFilters,
+  NationalPlayer,
+  NTCategory,
+  UpdateCategoryPayload,
+} from "../types";
 
 /**
  * Milli takım store'u. Aktif filtre (format/type/gender) hangi kadronun
@@ -16,8 +23,10 @@ export const useNationalTeamStore = defineStore("nationalTeam", () => {
 
   const players = ref<NationalPlayer[]>([]);
   const coaches = ref<NationalCoach[]>([]);
+  const categories = ref<NTCategory[]>([]);
   const loadingPlayers = ref(false);
   const loadingCoaches = ref(false);
+  const loadingCategories = ref(false);
 
   function snapshot(): NationalFilters {
     return {
@@ -108,20 +117,53 @@ export const useNationalTeamStore = defineStore("nationalTeam", () => {
     await loadCoaches();
   }
 
+  /* -------------------------------------------------------- category ops */
+
+  async function loadCategories(): Promise<void> {
+    loadingCategories.value = true;
+    try {
+      const { data } = await nationalTeamApi.getCategories();
+      categories.value = data ?? [];
+    } finally {
+      loadingCategories.value = false;
+    }
+  }
+
+  async function addCategory(payload: AddCategoryPayload): Promise<void> {
+    await nationalTeamApi.addCategory(payload);
+    await loadCategories();
+  }
+
+  async function updateCategory(payload: UpdateCategoryPayload): Promise<void> {
+    await nationalTeamApi.updateCategory(payload);
+    await loadCategories();
+  }
+
+  async function removeCategory(id: number): Promise<void> {
+    await nationalTeamApi.removeCategory(id);
+    await loadCategories();
+  }
+
   return {
     filters,
     players,
     coaches,
+    categories,
     loadingPlayers,
     loadingCoaches,
+    loadingCategories,
     loadAll,
     loadPlayers,
     loadCoaches,
+    loadCategories,
     setFilters,
     addPlayers,
     updatePlayerComposition,
     removePlayer,
     addCoaches,
     removeCoach,
+    addCategory,
+    updateCategory,
+    removeCategory,
   };
 });

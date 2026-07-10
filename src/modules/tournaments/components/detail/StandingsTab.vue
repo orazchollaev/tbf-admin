@@ -5,6 +5,7 @@ import Message from "primevue/message";
 import { useTournamentStore } from "../../store/tournament.store";
 import TournamentBracket from "../TournamentBracket.vue";
 import StandingsTable from "./StandingsTable.vue";
+import FinalRankingTable from "./FinalRankingTable.vue";
 import { pickName } from "../../mappers";
 import { FORMAT_OPTIONS, type Category } from "../../types";
 
@@ -44,6 +45,15 @@ function bracketHint(c: Category): string {
         <Tag :value="formatMeta(c)?.label" severity="secondary" />
       </div>
 
+      <!-- Итоговая турнирная таблица (турнир завершён) -->
+      <template v-if="store.isCategoryFinished(c.id)">
+        <h5 class="standings__group-title">Итоговая таблица</h5>
+        <FinalRankingTable
+          style="margin-bottom: 24px"
+          :rows="store.finalRankingFor(c.id)"
+        />
+      </template>
+
       <!-- Grup tabloları -->
       <template v-if="isGroup(c)">
         <div class="standings__groups">
@@ -75,8 +85,6 @@ function bracketHint(c: Category): string {
           {{ bracketHint(c) }}
         </Message>
       </template>
-
-      <!-- Классификационные (5/7 место) временно скрыты -->
 
       <!-- Düz tablo (лига / круговой) -->
       <StandingsTable v-if="isPlainTable(c)" :rows="store.standingsFor(c.id)" />

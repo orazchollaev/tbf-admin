@@ -14,6 +14,7 @@ import MatchForm from "./MatchForm.vue";
 import FormatSelect from "../FormatSelect.vue";
 import { pickName } from "../../mappers";
 import { formatDateTime } from "../../utils/display";
+import { compareMatches } from "../../utils/sort";
 import {
   STAGE_TYPE_OPTIONS,
   MATCH_STATUS_OPTIONS,
@@ -64,13 +65,15 @@ const canSeedPlayoff = computed(
 );
 
 const filtered = computed(() =>
-  store.matches.filter(
-    (m) =>
-      (categoryFilter.value == null ||
-        m.category_id === categoryFilter.value) &&
-      (courtFilter.value == null || m.court_id === courtFilter.value) &&
-      (stageFilter.value == null || m.stage_type === stageFilter.value),
-  ),
+  store.matches
+    .filter(
+      (m) =>
+        (categoryFilter.value == null ||
+          m.category_id === categoryFilter.value) &&
+        (courtFilter.value == null || m.court_id === courtFilter.value) &&
+        (stageFilter.value == null || m.stage_type === stageFilter.value),
+    )
+    .sort(compareMatches),
 );
 
 function stageLabel(m: Match): string {

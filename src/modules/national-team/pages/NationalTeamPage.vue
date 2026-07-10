@@ -17,10 +17,10 @@ import { useNotify } from "@/shared/composables/useNotify";
 import { useConfirmDelete } from "@/shared/composables/useConfirmDelete";
 import { useNationalTeamStore } from "../store/national-team.store";
 import PersonPickerDialog from "../components/PersonPickerDialog.vue";
+import CategoryManagerDialog from "../components/CategoryManagerDialog.vue";
 import {
   FORMAT_OPTIONS,
   GENDER_OPTIONS,
-  TYPE_OPTIONS,
   type NationalCoach,
   type NationalFilters,
   type NationalPlayer,
@@ -32,8 +32,15 @@ const { confirmDelete } = useConfirmDelete();
 const route = useRoute();
 const router = useRouter();
 
+const categoryOptions = computed(() =>
+  store.categories.map((c) => ({
+    value: c.code,
+    label: c.label_ru || c.label_tk || c.label_en || c.code,
+  })),
+);
+const showCategoryManager = ref(false);
+
 const validFormats = new Set(FORMAT_OPTIONS.map((o) => o.value));
-const validTypes = new Set(TYPE_OPTIONS.map((o) => o.value));
 const validGenders = new Set(GENDER_OPTIONS.map((o) => o.value));
 
 function syncQueryToStore(): void {
@@ -44,8 +51,7 @@ function syncQueryToStore(): void {
   const gen = String(q.gender ?? "");
   if (validFormats.has(fmt as NationalFilters["format"]))
     patch.format = fmt as NationalFilters["format"];
-  if (validTypes.has(typ as NationalFilters["type"]))
-    patch.type = typ as NationalFilters["type"];
+  if (typ) patch.type = typ;
   if (validGenders.has(gen as NationalFilters["gender"]))
     patch.gender = gen as NationalFilters["gender"];
   if (Object.keys(patch).length) Object.assign(store.filters, patch);
@@ -140,6 +146,7 @@ const filtersValid = computed(
 onMounted(() => {
   syncQueryToStore();
   store.loadAll();
+  store.loadCategories();
   router.replace({
     query: {
       format: store.filters.format,
@@ -178,14 +185,25 @@ onMounted(() => {
       </div>
       <div class="nt__filter">
         <label>Категория</label>
-        <SelectButton
-          :model-value="store.filters.type"
-          :options="TYPE_OPTIONS"
-          option-label="label"
-          option-value="value"
-          :allow-empty="false"
-          @update:model-value="updateFilter({ type: $event })"
-        />
+        <div class="nt__filter-row">
+          <SelectButton
+            :model-value="store.filters.type"
+            :options="categoryOptions"
+            option-label="label"
+            option-value="value"
+            :allow-empty="false"
+            @update:model-value="updateFilter({ type: $event })"
+          />
+          <Button
+            icon="pi pi-cog"
+            severity="secondary"
+            text
+            rounded
+            v-tooltip.top="'Категории'"
+            aria-label="Управление категориями"
+            @click="showCategoryManager = true"
+          />
+        </div>
       </div>
       <div class="nt__filter">
         <label>Пол</label>
@@ -558,6 +576,8 @@ onMounted(() => {
       "
       @saved="store.loadAll"
     />
+
+    <CategoryManagerDialog v-model:visible="showCategoryManager" />
   </section>
 </template>
 
@@ -645,6 +665,12 @@ onMounted(() => {
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
+  }
+
+  &__filter-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
   }
 
   &__count {

@@ -36,6 +36,10 @@ export const ENDPOINTS = {
     deleteCoach: "/admin/national-team/delete-coach",
     playersDropdown: "/admin/national-team/dropdown-players",
     coachesDropdown: "/admin/national-team/dropdown-coaches",
+    categories: "/admin/national-team/get-all-categories",
+    addCategory: "/admin/national-team/add-category",
+    updateCategory: "/admin/national-team/update-category",
+    deleteCategory: "/admin/national-team/delete-category",
   },
   // Turnuva yönetimi — yeni backend (tm_* tabloları, /admin/tournaments).
   // Eski /admin/tournament (winners/schedule) ile karışmaz.

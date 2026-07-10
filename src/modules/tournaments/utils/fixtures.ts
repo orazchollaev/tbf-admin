@@ -139,7 +139,11 @@ function stageForRound(r: number, totalRounds: number): StageType {
  */
 export function generateSingleElim(
   teamIds: number[],
-  opts: { seeded?: boolean; third_place?: boolean } = {},
+  opts: {
+    seeded?: boolean;
+    third_place?: boolean;
+    placement_fifth?: boolean;
+  } = {},
 ): DraftMatch[] {
   if (teamIds.length < 2) return [];
 
@@ -206,6 +210,25 @@ export function generateSingleElim(
           stage_name: "Матч за 3-е место",
           round_index: totalRounds - 1,
           slot: 1,
+        }),
+      );
+    }
+  }
+
+  // Havuzsuz (grup yok) direkt play-off'ta 5.lik: ilk turun (çeyrek final
+  // eşdeğeri) tam 2 gerçek maçı varsa (bye'lar hariç) kaybedenler 5.lik oynar.
+  if (opts.placement_fifth && totalRounds >= 3) {
+    const round0 = resolved.filter((d) => d.round_index === 0);
+    if (round0.length === 2) {
+      const fpIndex = resolved.length;
+      round0[0].loser_next_local_index = fpIndex;
+      round0[0].loser_next_slot = "home";
+      round0[1].loser_next_local_index = fpIndex;
+      round0[1].loser_next_slot = "away";
+      resolved.push(
+        baseDraft({
+          stage_type: "playoff",
+          stage_name: "Матч за 5-е место",
         }),
       );
     }
@@ -310,7 +333,12 @@ export function generateGroupStage(
  */
 export function buildPlayoffDrafts(
   groups: number[][],
-  opts: { qualifiers: number; third_place?: boolean; placement?: boolean },
+  opts: {
+    qualifiers: number;
+    third_place?: boolean;
+    placement_fifth?: boolean;
+    placement_seventh?: boolean;
+  },
 ): DraftMatch[] {
   const Q = Math.max(1, opts.qualifiers);
   const G = groups.length;
@@ -326,17 +354,54 @@ export function buildPlayoffDrafts(
     third_place: opts.third_place ?? true,
   });
 
-  // Yerleştirme maçları (sadece 2 grup): her alt sıra için A vs B.
-  if (opts.placement && G === 2) {
+  // Bracket'ta yarı final yoksa (Q=1: sadece final oynanıyor) 3.lük maçı
+  // generateSingleElim içinde oluşmaz — grup ikincilerinden kur.
+  const bracketHasThirdPlace = seedList.length >= 4;
+  const wantsThirdPlace = opts.third_place ?? true;
+  const fallbackThirdPlace =
+    wantsThirdPlace &&
+    !bracketHasThirdPlace &&
+    G === 2 &&
+    groups[0].length > Q &&
+    groups[1].length > Q;
+
+  if (fallbackThirdPlace) {
+    drafts.push(
+      baseDraft({
+        stage_type: "final",
+        stage_name: "Матч за 3-е место",
+        round_index: 0,
+        slot: 1,
+        home_team_id: groups[0][Q] ?? null,
+        away_team_id: groups[1][Q] ?? null,
+      }),
+    );
+  }
+
+  // Yerleştirme maçları (sadece 2 grup): 5.lik ve 7.lik ayrı ayrı açılabilir.
+  // 3.lük fallback ile üretildiyse (Q=1) bir sonraki sıradan başla.
+  if (G === 2) {
     const minSize = Math.min(groups[0].length, groups[1].length);
-    for (let r = Q; r < minSize; r++) {
-      const place = r * G + 1;
+    const fifthRank = fallbackThirdPlace ? Q + 1 : Q;
+    const seventhRank = fifthRank + 1;
+
+    if (opts.placement_fifth && minSize > fifthRank) {
       drafts.push(
         baseDraft({
           stage_type: "playoff",
-          stage_name: `Матч за ${place}-е место`,
-          home_team_id: groups[0][r] ?? null,
-          away_team_id: groups[1][r] ?? null,
+          stage_name: `Матч за ${fifthRank * G + 1}-е место`,
+          home_team_id: groups[0][fifthRank] ?? null,
+          away_team_id: groups[1][fifthRank] ?? null,
+        }),
+      );
+    }
+    if (opts.placement_seventh && minSize > seventhRank) {
+      drafts.push(
+        baseDraft({
+          stage_type: "playoff",
+          stage_name: `Матч за ${seventhRank * G + 1}-е место`,
+          home_team_id: groups[0][seventhRank] ?? null,
+          away_team_id: groups[1][seventhRank] ?? null,
         }),
       );
     }
@@ -348,10 +413,13 @@ export function buildPlayoffDrafts(
 /* ------------------------------------------------------------- Materialize */
 
 /**
- * Tek-maçlık KO taslak listesini çok-ayaklı hâle genişletir.
- * koLegs=1: değişmez. koLegs=2: her maç için 2 kopya — sadece son ayak
- * `next_local_index` zincirini taşır (kazananı sonraki tura ilerletir).
- * Erken ayaklar bağımsız oynanır; kazanan belirlenmez.
+ * Tek-maçlık KO taslak listesini çok-ayaklı hâle genişletir (3.lük/5.lik/7.lik
+ * plasman maçları dahil — hepsi ko_legs kadar ayak oynar).
+ * koLegs=1: değişmez. koLegs=N: her eşleşme için N kopya — sadece son (karar)
+ * ayak `next_local_index`/`loser_next_local_index` zincirini taşır. Çift ayak
+ * numaralı kopyalarda ev/deplasman yer değiştirir; böylece aynı takım bir ayakta
+ * evde bir ayakta deplasmanda görünür. İlerletme (resolveAdvancements) kazananı
+ * sonraki eşleşmenin tüm ayaklarına aynı parite kuralıyla yerleştirir.
  */
 export function expandKOLegs(
   drafts: DraftMatch[],
@@ -365,15 +433,22 @@ export function expandKOLegs(
 
   for (let origIdx = 0; origIdx < drafts.length; origIdx++) {
     const orig = drafts[origIdx];
-    for (let leg = 1; leg <= koLegs; leg++) {
-      const isDecisive = leg === koLegs;
+    const legsForThis = koLegs;
+    for (let leg = 1; leg <= legsForThis; leg++) {
+      const isDecisive = leg === legsForThis;
       const newIdx = result.length;
       if (isDecisive) origToLast.set(origIdx, newIdx);
       const baseLabel =
         orig.stage_name ?? STAGE_LABEL[orig.stage_type] ?? orig.stage_type;
+      // Çift ayakta ev/deplasman yer değiştirir (leg 2, 4, ...).
+      const swap = leg % 2 === 0;
       result.push({
         ...orig,
         stage_name: `${baseLabel} — ${leg} матч`,
+        leg,
+        legs: legsForThis,
+        home_team_id: swap ? orig.away_team_id : orig.home_team_id,
+        away_team_id: swap ? orig.home_team_id : orig.away_team_id,
         next_local_index: isDecisive ? orig.next_local_index : null,
         next_slot: isDecisive ? orig.next_slot : null,
         loser_next_local_index: isDecisive ? orig.loser_next_local_index : null,

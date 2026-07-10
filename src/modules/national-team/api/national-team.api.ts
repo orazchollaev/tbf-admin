@@ -1,13 +1,16 @@
 import { http } from "@/shared/api/http";
 import { ENDPOINTS } from "@/shared/constants/endpoints";
 import type {
+  AddCategoryPayload,
   AddCoachPayload,
   AddPlayerPayload,
   DropdownParams,
   NationalCoach,
   NationalFilters,
   NationalPlayer,
+  NTCategory,
   PersonalDDL,
+  UpdateCategoryPayload,
   UpdateCoachPayload,
   UpdatePlayerPayload,
 } from "../types";
@@ -47,4 +50,15 @@ export const nationalTeamApi = {
 
   coachesDropdown: (params: DropdownParams) =>
     http.get<PersonalDDL[]>(E.coachesDropdown, { params }),
+
+  /* -------------------------------------------------------------- categories */
+  getCategories: () => http.get<NTCategory[]>(E.categories),
+
+  addCategory: (body: AddCategoryPayload) => http.post(E.addCategory, body),
+
+  updateCategory: (body: UpdateCategoryPayload) =>
+    http.put(E.updateCategory, body),
+
+  removeCategory: (id: number) =>
+    http.delete(E.deleteCategory, { params: { id } }),
 };

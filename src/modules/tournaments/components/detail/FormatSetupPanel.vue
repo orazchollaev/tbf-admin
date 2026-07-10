@@ -22,7 +22,11 @@ const {
   legs,
   qualifiers,
   thirdPlace,
-  placement,
+  placementFifth,
+  placementSeventh,
+  is5x5,
+  fifthAvailable,
+  seventhAvailable,
   koLegs,
   teamCount,
   koTeamCount,
@@ -281,8 +285,11 @@ const subsequentRounds = computed(() => {
         <span v-if="thirdPlace" class="fmt__con-badge"
           ><i class="pi pi-check" /> Матч за 3-е место</span
         >
-        <span v-if="placement" class="fmt__con-badge"
-          ><i class="pi pi-check" /> Матчи за 5-е/7-е место</span
+        <span v-if="placementFifth" class="fmt__con-badge"
+          ><i class="pi pi-check" /> Матч за 5-е место</span
+        >
+        <span v-if="placementSeventh" class="fmt__con-badge"
+          ><i class="pi pi-check" /> Матч за 7-е место</span
         >
       </div>
 
@@ -371,7 +378,7 @@ const subsequentRounds = computed(() => {
         </button>
       </div>
       <small class="fmt__pop-hint"
-        >1 = один матч · 2 = два ayak · 3 = best-of-3</small
+        >1 = один матч · 2 = два матч · 3 = best-of-3</small
       >
 
       <Divider />
@@ -379,11 +386,28 @@ const subsequentRounds = computed(() => {
         <Checkbox v-model="thirdPlace" :binary="true" input-id="ko-third" />
         <label for="ko-third">Матч за 3-е место</label>
       </div>
-      <!-- placement (5/7 место) временно скрыт -->
+      <template v-if="is5x5">
+        <div v-if="fifthAvailable" class="fmt__pop-check">
+          <Checkbox
+            v-model="placementFifth"
+            :binary="true"
+            input-id="ko-fifth"
+          />
+          <label for="ko-fifth">Матч за 5-е место</label>
+        </div>
+        <div v-if="seventhAvailable" class="fmt__pop-check">
+          <Checkbox
+            v-model="placementSeventh"
+            :binary="true"
+            input-id="ko-seventh"
+          />
+          <label for="ko-seventh">Матч за 7-е место</label>
+        </div>
+      </template>
 
-      <Divider />
+      <!-- <Divider />
       <div class="fmt__pop-section">Авто-посев</div>
-      <button class="fmt__pop-action">Стандартный</button>
+      <button class="fmt__pop-action">Стандартный</button> -->
     </div>
   </Popover>
 </template>
