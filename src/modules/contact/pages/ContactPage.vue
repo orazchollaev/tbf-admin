@@ -13,6 +13,11 @@ import { useContactStore } from "../store/contact.store";
 import { SOCIAL_PLATFORMS } from "../types";
 import type { SocialItem } from "../types";
 import type { Lang } from "@/shared/types/lang";
+import type {
+  YMapsMap,
+  YMapsPlacemark,
+  YMapsEvent,
+} from "@/shared/types/yandex-maps";
 
 const store = useContactStore();
 const notify = useNotify();
@@ -145,8 +150,8 @@ async function saveContact(): Promise<void> {
 }
 
 // Yandex Maps
-let map = null;
-let placemark = null;
+let map: YMapsMap | null = null;
+let placemark: YMapsPlacemark | null = null;
 
 function loadYandexMaps(): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -182,14 +187,14 @@ async function initMap(): Promise<void> {
   map.geoObjects.add(placemark);
 
   placemark.events.add("dragend", () => {
-    if (!isEdit.value || !store.contact) return;
+    if (!isEdit.value || !store.contact || !placemark) return;
     const coords = placemark.geometry.getCoordinates();
     store.contact.location.latitude = coords[0];
     store.contact.location.longitude = coords[1];
   });
 
-  map.events.add("click", (e) => {
-    if (!isEdit.value || !store.contact) return;
+  map.events.add("click", (e: YMapsEvent) => {
+    if (!isEdit.value || !store.contact || !placemark) return;
     const coords = e.get("coords");
     store.contact.location.latitude = coords[0];
     store.contact.location.longitude = coords[1];
