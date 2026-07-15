@@ -1,655 +1,1055 @@
 {
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\.claude\\settings.json": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\.claude\\launch.json": {
+    "mtime": 1783676958.965088,
+    "ast_hash": "69e69bf7d6643611d2c2a2f86591c5c8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\.claude\\settings.json": {
     "mtime": 1781771595.424981,
     "ast_hash": "ef9cb0e50ebb93a25931963aae64386e",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\.husky\\_\\applypatch-msg": {
-    "mtime": 1781772949.2353446,
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\.husky\\_\\applypatch-msg": {
+    "mtime": 1783519122.8602738,
     "ast_hash": "0b71c2e7d39daa010985d529f1320b37",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\.husky\\_\\commit-msg": {
-    "mtime": 1781772949.234346,
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\.husky\\_\\commit-msg": {
+    "mtime": 1783519122.8566577,
     "ast_hash": "0b71c2e7d39daa010985d529f1320b37",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\.husky\\_\\h": {
-    "mtime": 1769687825.670514,
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\.husky\\_\\h": {
+    "mtime": 1783492579.3434856,
     "ast_hash": "15239a01c5554e56ff745570fb583a91",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\.husky\\_\\husky.sh": {
-    "mtime": 1781772949.240348,
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\.husky\\_\\husky.sh": {
+    "mtime": 1783519122.8642137,
     "ast_hash": "13871d2ab13e8423790ecb2c01c78c18",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\.husky\\_\\post-applypatch": {
-    "mtime": 1781772949.236348,
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\.husky\\_\\post-applypatch": {
+    "mtime": 1783519122.8602738,
     "ast_hash": "0b71c2e7d39daa010985d529f1320b37",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\.husky\\_\\post-checkout": {
-    "mtime": 1781772949.2383451,
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\.husky\\_\\post-checkout": {
+    "mtime": 1783519122.862374,
     "ast_hash": "0b71c2e7d39daa010985d529f1320b37",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\.husky\\_\\post-commit": {
-    "mtime": 1781772949.2353446,
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\.husky\\_\\post-commit": {
+    "mtime": 1783519122.8602738,
     "ast_hash": "0b71c2e7d39daa010985d529f1320b37",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\.husky\\_\\post-merge": {
-    "mtime": 1781772949.2383451,
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\.husky\\_\\post-merge": {
+    "mtime": 1783519122.862374,
     "ast_hash": "0b71c2e7d39daa010985d529f1320b37",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\.husky\\_\\post-rewrite": {
-    "mtime": 1781772949.2373464,
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\.husky\\_\\post-rewrite": {
+    "mtime": 1783519122.862374,
     "ast_hash": "0b71c2e7d39daa010985d529f1320b37",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\.husky\\_\\pre-applypatch": {
-    "mtime": 1781772949.236348,
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\.husky\\_\\pre-applypatch": {
+    "mtime": 1783519122.8602738,
     "ast_hash": "0b71c2e7d39daa010985d529f1320b37",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\.husky\\_\\pre-auto-gc": {
-    "mtime": 1781772949.239345,
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\.husky\\_\\pre-auto-gc": {
+    "mtime": 1783519122.8642137,
     "ast_hash": "0b71c2e7d39daa010985d529f1320b37",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\.husky\\_\\pre-commit": {
-    "mtime": 1781772949.2333393,
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\.husky\\_\\pre-commit": {
+    "mtime": 1783519122.8566577,
     "ast_hash": "0b71c2e7d39daa010985d529f1320b37",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\.husky\\_\\pre-merge-commit": {
-    "mtime": 1781772949.234346,
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\.husky\\_\\pre-merge-commit": {
+    "mtime": 1783519122.8566577,
     "ast_hash": "0b71c2e7d39daa010985d529f1320b37",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\.husky\\_\\pre-push": {
-    "mtime": 1781772949.2383451,
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\.husky\\_\\pre-push": {
+    "mtime": 1783519122.862374,
     "ast_hash": "0b71c2e7d39daa010985d529f1320b37",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\.husky\\_\\pre-rebase": {
-    "mtime": 1781772949.2373464,
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\.husky\\_\\pre-rebase": {
+    "mtime": 1783519122.8602738,
     "ast_hash": "0b71c2e7d39daa010985d529f1320b37",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\.husky\\_\\prepare-commit-msg": {
-    "mtime": 1781772949.234346,
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\.husky\\_\\prepare-commit-msg": {
+    "mtime": 1783519122.8566577,
     "ast_hash": "0b71c2e7d39daa010985d529f1320b37",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\.prettierrc.json": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\.prettierrc.json": {
     "mtime": 1781260227.1639876,
     "ast_hash": "8b90cfe99ec6fad8ea5ad8ced5726b87",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\.vscode\\extensions.json": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\.vscode\\extensions.json": {
     "mtime": 1769869744.6571472,
     "ast_hash": "886c161c2f2d9388473a64033e7d1931",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\commitlint.config.js": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\commitlint.config.js": {
     "mtime": 1781260237.2512128,
     "ast_hash": "b856a9eabd637c448db4198679b1ffa7",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\eslint.config.js": {
-    "mtime": 1781260220.3880248,
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\eslint.config.js": {
+    "mtime": 1783680697.215286,
     "ast_hash": "20b0ddbf36418346a1f94d8f33f52e39",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\package.json": {
-    "mtime": 1781772946.342828,
-    "ast_hash": "cc5fbca2ef53d32007532910ca8eb478",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\package.json": {
+    "mtime": 1783676958.976092,
+    "ast_hash": "68957545cfddd9c3e3401b8e0eee94e4",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\App.vue": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\App.vue": {
     "mtime": 1781266054.5629487,
     "ast_hash": "4d8baa547d34a473c511293404559c92",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\layouts\\AppSidebar.vue": {
-    "mtime": 1781771604.9694486,
-    "ast_hash": "234714cf90421875909d2fc27c813356",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\layouts\\AppSidebar.vue": {
+    "mtime": 1783949115.488206,
+    "ast_hash": "a402f38b722f313d7aa1e30b87d8509b",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\layouts\\BlankLayout.vue": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\layouts\\BlankLayout.vue": {
     "mtime": 1781260284.4290178,
     "ast_hash": "f8984d0e65b1095c0651aaceafbfd51a",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\layouts\\DefaultLayout.vue": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\layouts\\DefaultLayout.vue": {
     "mtime": 1781771605.0120254,
     "ast_hash": "439c4f06a6fa5dbc751a0871ebcf5b17",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\main.ts": {
-    "mtime": 1781260284.5115213,
-    "ast_hash": "5ba96d92f736e24d8de2a408aefe8de6",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\main.ts": {
+    "mtime": 1782903699.639039,
+    "ast_hash": "0269e8916088e7965f42f7de3b78dec8",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\auth\\api\\auth.api.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\about\\api\\about.api.ts": {
+    "mtime": 1782903699.736663,
+    "ast_hash": "9a9d35370076c463d2f01915cba7090f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\about\\components\\AboutUsForm.vue": {
+    "mtime": 1782903699.847432,
+    "ast_hash": "10c5db6a90a6b53ebf342ce88a1a6acb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\about\\components\\AchievementForm.vue": {
+    "mtime": 1782903699.999825,
+    "ast_hash": "a6087d968b71821095c21ca29a2ade93",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\about\\components\\LeaderForm.vue": {
+    "mtime": 1783949191.2564044,
+    "ast_hash": "7d5430e855eefb4bcee01dc3508167dc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\about\\components\\SectionForm.vue": {
+    "mtime": 1782903700.4224663,
+    "ast_hash": "e9895840c9f9a4afea20ccea205d3bf2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\about\\index.ts": {
+    "mtime": 1782903700.4570887,
+    "ast_hash": "353bddd75abdb62d76f35a04df346bc8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\about\\mappers.ts": {
+    "mtime": 1783949178.4003332,
+    "ast_hash": "0ec0ac8c9d4102d822e363e011ea5640",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\about\\pages\\AboutPage.vue": {
+    "mtime": 1782903701.7605493,
+    "ast_hash": "993e2ee6646ddcbafc1cd2fa7fbac7ed",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\about\\routes.ts": {
+    "mtime": 1782903701.8883288,
+    "ast_hash": "249634d5c5b7e9f8866f5858aa116bff",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\about\\store\\about.store.ts": {
+    "mtime": 1782903702.2185864,
+    "ast_hash": "9ee0d46229e70f503ac18035d6adc865",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\about\\types.ts": {
+    "mtime": 1783949159.9718392,
+    "ast_hash": "875816c4f0338f8af441add4e7799630",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\auth\\api\\auth.api.ts": {
     "mtime": 1781771605.1430495,
     "ast_hash": "1661360814dff9858b4761cffa4c7cf3",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\auth\\index.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\auth\\index.ts": {
     "mtime": 1781260284.5365207,
     "ast_hash": "9570a8f5a75ee93a38d4a9add3e248ec",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\auth\\pages\\LoginPage.vue": {
-    "mtime": 1781260284.5842443,
-    "ast_hash": "2533cef212e5cb97fa49d903ce5612c5",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\auth\\pages\\LoginPage.vue": {
+    "mtime": 1782903702.7711325,
+    "ast_hash": "ab477f5628d16c7bc8cf8a2df7ada741",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\auth\\routes.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\auth\\routes.ts": {
     "mtime": 1781260284.5962415,
     "ast_hash": "3a440bcaf6e5e17b06126be144eb01a5",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\auth\\store\\auth.store.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\auth\\store\\auth.store.ts": {
     "mtime": 1781260284.6182485,
     "ast_hash": "36ea00e04dc93629dee6afa2c129bcb6",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\auth\\types.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\auth\\types.ts": {
     "mtime": 1781260284.6472564,
     "ast_hash": "47d6b8f5c012fad940360a2534899900",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\clubs\\api\\clubs.api.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\calendar\\api\\calendar.api.ts": {
+    "mtime": 1782903702.9428694,
+    "ast_hash": "9f6b83cdbc189651a6e6938ca63ab0e4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\calendar\\components\\EventForm.vue": {
+    "mtime": 1782903703.3610437,
+    "ast_hash": "573a602abda89cbf447e300508aacbb5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\calendar\\constants.ts": {
+    "mtime": 1782903703.5225487,
+    "ast_hash": "5d0d96f4e421492af62cbd9763109b28",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\calendar\\index.ts": {
+    "mtime": 1782903703.6648102,
+    "ast_hash": "75d4b09dea715498cd9bd5d22f277a7e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\calendar\\mappers.ts": {
+    "mtime": 1782903703.7461996,
+    "ast_hash": "f5649dc9d81447c9f2ee3439a9f1f274",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\calendar\\pages\\CalendarListPage.vue": {
+    "mtime": 1782903704.4318995,
+    "ast_hash": "ae140a5cc1f7d4312b3cc6753c34a234",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\calendar\\routes.ts": {
+    "mtime": 1782903704.6047707,
+    "ast_hash": "a59960bc4bab5e7c08365f63c23a0386",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\calendar\\store\\calendar.store.ts": {
+    "mtime": 1782903704.6319518,
+    "ast_hash": "40fef31104eda2370ae52f7d244e5d42",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\calendar\\types.ts": {
+    "mtime": 1782903704.774523,
+    "ast_hash": "52e23fd46486421fd275e7d259d06411",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\clubs\\api\\clubs.api.ts": {
     "mtime": 1781771605.2675543,
     "ast_hash": "9fa47f3a844b7e0a86eb7abcde3e3d35",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\clubs\\components\\ClubForm.vue": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\clubs\\components\\ClubForm.vue": {
     "mtime": 1781771605.5958,
     "ast_hash": "f829874ce13d33a163670c3ac947165b",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\clubs\\index.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\clubs\\index.ts": {
     "mtime": 1781771605.6407213,
     "ast_hash": "943bd8ca7aeef5dabc1ae170ba375f71",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\clubs\\mappers.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\clubs\\mappers.ts": {
     "mtime": 1781771605.7229428,
     "ast_hash": "36637a3ba6029aad6ab5d6f50ab5a098",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\clubs\\pages\\ClubsListPage.vue": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\clubs\\pages\\ClubsListPage.vue": {
     "mtime": 1781771605.9510365,
     "ast_hash": "8795b15e497b63b3c9d2de3179bcdd2e",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\clubs\\routes.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\clubs\\routes.ts": {
     "mtime": 1781266413.7006707,
     "ast_hash": "21653f24170641973efa16fda08df651",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\clubs\\store\\clubs.store.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\clubs\\store\\clubs.store.ts": {
     "mtime": 1781771606.0311637,
     "ast_hash": "6d8bc77d2d745d5b62b6d6c1591ff6e8",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\clubs\\types.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\clubs\\types.ts": {
     "mtime": 1781771606.068501,
     "ast_hash": "20ada0ba604bc222ef6005760c2707c1",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\dashboard\\index.ts": {
-    "mtime": 1781771606.1153052,
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\contact\\api\\contact.api.ts": {
+    "mtime": 1782903705.1153607,
+    "ast_hash": "c17e1ec0d94ce3c58fe2700c1e561695",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\contact\\index.ts": {
+    "mtime": 1782903705.309294,
+    "ast_hash": "03e669c663c95b6bc22a1858a56e9a24",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\contact\\pages\\ContactPage.vue": {
+    "mtime": 1783680985.4626536,
+    "ast_hash": "90c1f76f8be7e72bb656d293dcc07c7c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\contact\\routes.ts": {
+    "mtime": 1782903705.8411367,
+    "ast_hash": "8b8c394359febb854f65c0332c01bc05",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\contact\\store\\contact.store.ts": {
+    "mtime": 1782903705.8974414,
+    "ast_hash": "5a68c9725dcb25944bd16a33eecd35ab",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\contact\\types.ts": {
+    "mtime": 1782903705.9305997,
+    "ast_hash": "5bc6f214aed8b07e16379e520aedddb5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\documents\\api\\documents.api.ts": {
+    "mtime": 1782903699.7838242,
+    "ast_hash": "4d714e9bcb51f5b43eba62c73152a012",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\documents\\components\\DocumentForm.vue": {
+    "mtime": 1782903700.558579,
+    "ast_hash": "6f39ae0b138ea68ddc7e35a94fa0d034",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\documents\\index.ts": {
+    "mtime": 1782903700.6314294,
+    "ast_hash": "e516cb214071701ce4172d6fef8567a4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\documents\\mappers.ts": {
+    "mtime": 1782903700.7374089,
+    "ast_hash": "b1955bfe3948957bd2d437a16e15044e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\documents\\pages\\DocumentsListPage.vue": {
+    "mtime": 1782903701.533427,
+    "ast_hash": "b7b0bd70ade78d22710afe6ea18e9ef4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\documents\\routes.ts": {
+    "mtime": 1782903701.6437213,
+    "ast_hash": "d091ea82000c4f88567f2d0170d1fe4f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\documents\\store\\documents.store.ts": {
+    "mtime": 1782903701.683189,
+    "ast_hash": "d3f568b54f8d353adb317f6842a911f9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\documents\\types.ts": {
+    "mtime": 1782903701.832399,
+    "ast_hash": "9cfad704d56e2271cb76f48ffb169a3b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\home\\index.ts": {
+    "mtime": 1782903702.0418925,
     "ast_hash": "be0ec895ca204281fb69081052b3fb74",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\dashboard\\pages\\DashboardPage.vue": {
-    "mtime": 1781771607.5683048,
-    "ast_hash": "43162b83c8d05389282a71d95d64f2c2",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\home\\pages\\HomePage.vue": {
+    "mtime": 1782903702.4884021,
+    "ast_hash": "705f8c2fda41d1fcaa598be201fe9605",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\dashboard\\routes.ts": {
-    "mtime": 1781771607.788453,
-    "ast_hash": "277ebce420e466a6aea803a50a45ae41",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\home\\routes.ts": {
+    "mtime": 1782903702.6128588,
+    "ast_hash": "3ffaa96c1cb2ac4d3d7a26c21810b56c",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\persons\\api\\persons.api.ts": {
-    "mtime": 1781776466.7134423,
-    "ast_hash": "7082a832b7a9c26bf7ecf4dac4db29b7",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\media\\api\\media.api.ts": {
+    "mtime": 1782903702.8248408,
+    "ast_hash": "078ff2d8c1b7de2472be9249b8aa73fe",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\persons\\components\\PersonForm.vue": {
-    "mtime": 1781771608.4551039,
-    "ast_hash": "c6a9c2beab05e7d6d74541ccefed4fa4",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\media\\components\\PhotoForm.vue": {
+    "mtime": 1782903703.1828866,
+    "ast_hash": "32bebc7bb5b37442bc5de7324b43ca1b",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\persons\\index.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\media\\components\\VideoForm.vue": {
+    "mtime": 1782903703.4272845,
+    "ast_hash": "7a8b54044412a02ffb89ac48e97d6b7c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\media\\index.ts": {
+    "mtime": 1782903703.44337,
+    "ast_hash": "1aa0594c9fcae4d60a2a9792361b1aef",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\media\\mappers.ts": {
+    "mtime": 1782903703.5488052,
+    "ast_hash": "3a4a7fbad41b139ee00a6fc606ee61eb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\media\\pages\\MediaPage.vue": {
+    "mtime": 1782903704.031476,
+    "ast_hash": "f4ebe03cc622e1aeeb03b75767d70599",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\media\\routes.ts": {
+    "mtime": 1782903704.1717253,
+    "ast_hash": "0f9706b550c37ae0c6b2bd0c9fbcfbd7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\media\\store\\media.store.ts": {
+    "mtime": 1782903704.5138104,
+    "ast_hash": "a7a6aec4ca4414adbd39d9ce905203a4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\media\\types.ts": {
+    "mtime": 1782903704.5766027,
+    "ast_hash": "8addd5eef78a95400a67a9db7e69e35f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\national-team\\api\\national-team.api.ts": {
+    "mtime": 1783676964.1817906,
+    "ast_hash": "85adf4d365b40234e386f301c1d5b278",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\national-team\\components\\CategoryManagerDialog.vue": {
+    "mtime": 1783676964.4402697,
+    "ast_hash": "46b7a54f49f586a22f4def138d51a4de",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\national-team\\components\\PersonPickerDialog.vue": {
+    "mtime": 1782903705.5064414,
+    "ast_hash": "634985f19f78950fb5f2e104b1c50d08",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\national-team\\index.ts": {
+    "mtime": 1781870528.7646024,
+    "ast_hash": "9a10ee6e6ca7300ab4ea8fbcc3ec8c82",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\national-team\\pages\\NationalTeamPage.vue": {
+    "mtime": 1783676964.6999779,
+    "ast_hash": "24dffbe6db2c358180f469c98f2e1e18",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\national-team\\routes.ts": {
+    "mtime": 1781870522.8967223,
+    "ast_hash": "36cc32fa49746c051819f65a17f6c556",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\national-team\\store\\national-team.store.ts": {
+    "mtime": 1783676964.7252908,
+    "ast_hash": "b20358ef34571f766ba255d28aa7097c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\national-team\\types.ts": {
+    "mtime": 1783676964.7489123,
+    "ast_hash": "179551aa91d4985fb8026909ff752110",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\news\\api\\news.api.ts": {
+    "mtime": 1782903707.269269,
+    "ast_hash": "b8db729a9e3b6239805a995812ea15a9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\news\\components\\TiptapEditor.vue": {
+    "mtime": 1782903707.7203977,
+    "ast_hash": "24b7085c75cfada94f1c0fefd7133247",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\news\\index.ts": {
+    "mtime": 1782903707.794486,
+    "ast_hash": "291d9e433000984f205bcff1fd0ebf94",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\news\\mappers.ts": {
+    "mtime": 1782903707.869291,
+    "ast_hash": "aa8e1effa81ecc756db2db1cc07af719",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\news\\pages\\NewsFormPage.vue": {
+    "mtime": 1782903707.9817364,
+    "ast_hash": "49d7d460e5213a0829cede842ad30a70",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\news\\pages\\NewsListPage.vue": {
+    "mtime": 1782903708.1474006,
+    "ast_hash": "4a7bccff7da69af20cc88d2e5e638d7a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\news\\routes.ts": {
+    "mtime": 1782903708.1669831,
+    "ast_hash": "15cfa8074f006b056762d4eb9fd5c5b1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\news\\store\\news.store.ts": {
+    "mtime": 1782903708.207415,
+    "ast_hash": "8a2c03310d8070194fcdf44284abc96a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\news\\types.ts": {
+    "mtime": 1782903708.2330253,
+    "ast_hash": "5b9a37e9cad7d0056ecf93bff3482fcb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\partners\\api\\partners.api.ts": {
+    "mtime": 1782903699.6972964,
+    "ast_hash": "1a4adfd8a2da9d3a41b48c0c5d39c426",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\partners\\components\\PartnerForm.vue": {
+    "mtime": 1782903700.296327,
+    "ast_hash": "8620a86ba96149075af6a964095ca500",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\partners\\index.ts": {
+    "mtime": 1782903700.3723886,
+    "ast_hash": "e0d4ed8f73b4c6745580a3902091485e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\partners\\mappers.ts": {
+    "mtime": 1782903700.4606185,
+    "ast_hash": "4ca66c5621f224e487763857882bb023",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\partners\\pages\\PartnersListPage.vue": {
+    "mtime": 1782903700.7786798,
+    "ast_hash": "b0a62eabb6ecae625c28bb985fe77584",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\partners\\routes.ts": {
+    "mtime": 1782903700.9147065,
+    "ast_hash": "95ae7319316c26e807fb0f490399818e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\partners\\store\\partners.store.ts": {
+    "mtime": 1782903701.4454181,
+    "ast_hash": "2b4daa84c7bcbc070c42fb4ec2886d47",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\partners\\types.ts": {
+    "mtime": 1782903701.553046,
+    "ast_hash": "c0058eb9470bee90c265d035796e6527",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\persons\\api\\persons.api.ts": {
+    "mtime": 1782903701.8098173,
+    "ast_hash": "0605c24bf100c6683bf456aa684e3f8a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\persons\\components\\PersonForm.vue": {
+    "mtime": 1782903702.4873977,
+    "ast_hash": "1fcd3b14f74ee4841e52611b7ee25930",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\persons\\index.ts": {
     "mtime": 1781771608.481117,
     "ast_hash": "c438a701a362df2927d79d5d0df76c5e",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\persons\\mappers.ts": {
-    "mtime": 1781771608.624824,
-    "ast_hash": "17180ae9ffd02864ade34b1540c428c5",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\persons\\mappers.ts": {
+    "mtime": 1782903702.6671193,
+    "ast_hash": "07280a138c3eedd8f53a6b6d803b2c9a",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\persons\\pages\\PersonsListPage.vue": {
-    "mtime": 1781771608.8979962,
-    "ast_hash": "4b94d3ad345e5dd3d7be9e52452ab2b9",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\persons\\pages\\PersonsListPage.vue": {
+    "mtime": 1782903703.1456714,
+    "ast_hash": "9b23871c3d9a89ec0e885b0c0531979b",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\persons\\routes.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\persons\\routes.ts": {
     "mtime": 1781268788.9655797,
     "ast_hash": "8c1932855edcf2cf4c6e301e90e61b00",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\persons\\store\\persons.store.ts": {
-    "mtime": 1781771608.9322596,
-    "ast_hash": "5a2a2e06d61b8f8e4b49201b8d958fb0",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\persons\\store\\persons.store.ts": {
+    "mtime": 1782903703.2701333,
+    "ast_hash": "e1fa874ed3c8aafedcc63990d7b7c4f0",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\persons\\types.ts": {
-    "mtime": 1781771609.0027814,
-    "ast_hash": "dd2377334612f35c0fa9adef1b920f0e",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\persons\\types.ts": {
+    "mtime": 1782903703.5113049,
+    "ast_hash": "3af6b2ebd185ffe047bba1bc81ddbb83",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\api\\tournaments.api.ts": {
-    "mtime": 1781788208.659235,
-    "ast_hash": "64b362d883fc8864db8751d7c9251741",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\api\\tournaments.api.ts": {
+    "mtime": 1782903703.7587547,
+    "ast_hash": "8d296e0142337d539a71df010c220a10",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\AgeCategorySelect.vue": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\AgeCategorySelect.vue": {
     "mtime": 1781771609.361174,
     "ast_hash": "f135178e83ef3f0a3dc1e7af9974f0b6",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\FormatSelect.vue": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\FormatSelect.vue": {
     "mtime": 1781774406.0940106,
     "ast_hash": "5a633cbbc44bc68deab211be18b80e4a",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\ImagePickerField.vue": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\ImagePickerField.vue": {
     "mtime": 1781771609.5373049,
     "ast_hash": "a27be878bf38094aa821d91d3af5f465",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\TournamentBasicsForm.vue": {
-    "mtime": 1781771609.6006465,
-    "ast_hash": "9fbc91872034f1fd6648271695e76f6a",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\TournamentBasicsForm.vue": {
+    "mtime": 1782903703.9448466,
+    "ast_hash": "1ef8a26f3c1fb7473d3e5b9b8a4c3b25",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\TournamentBracket.vue": {
-    "mtime": 1781773682.3394032,
-    "ast_hash": "4475f276cc8cd08624d22d3cded04116",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\TournamentBracket.vue": {
+    "mtime": 1783676964.7731967,
+    "ast_hash": "0b2ed0cba582cd31e060fddd5c9f2b81",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\CategoriesTab.vue": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\bracket\\BracketMatchCard.vue": {
+    "mtime": 1783676964.8089447,
+    "ast_hash": "a2db5e11703a2cf665bd415fad2494c3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\bracket\\BracketTree.vue": {
+    "mtime": 1783676964.8578522,
+    "ast_hash": "a141323a4e73e89f4c9c8d919f556edb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\CategoriesTab.vue": {
     "mtime": 1781771609.8678305,
     "ast_hash": "005f9a97f265424e6b27d1b1e8434e7c",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\CategoryForm.vue": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\CategoryForm.vue": {
     "mtime": 1781771609.9362502,
     "ast_hash": "36d5e630cfb20894213de0ef53b3c575",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\CategoryPodium.vue": {
-    "mtime": 1781775825.985326,
-    "ast_hash": "9ad0c82d767d6e6fea7ee9cc84a6db12",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\CategoryPodium.vue": {
+    "mtime": 1781870992.3889527,
+    "ast_hash": "7f075f50c355554b157e639307f26cd3",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\CourtForm.vue": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\CourtForm.vue": {
     "mtime": 1781771610.0497677,
     "ast_hash": "bbbbc49213349a7496c2cf888b06c3c4",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\CourtsTab.vue": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\CourtsTab.vue": {
     "mtime": 1781771610.146631,
     "ast_hash": "b104e3298686bf23f57bcd37d989702d",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\FormatGamesPanel.vue": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\FinalRankingTable.vue": {
+    "mtime": 1783676964.89214,
+    "ast_hash": "13564f820fdc2d5fd08f75a6b9d75ae8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\FormatGamesPanel.vue": {
     "mtime": 1781777059.8563313,
     "ast_hash": "f7fc27897f84c45defe05912121e97b4",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\FormatSetupPanel.vue": {
-    "mtime": 1781774398.692522,
-    "ast_hash": "1cd001de1ffc17568459e893a85f9b45",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\FormatSetupPanel.vue": {
+    "mtime": 1783952263.5836017,
+    "ast_hash": "d57dcd9a73b976d9d00a579251b4991d",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\FormatsTab.vue": {
-    "mtime": 1781777675.157289,
-    "ast_hash": "74e881b96b9ce2694ea14fc87495080a",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\FormatsTab.vue": {
+    "mtime": 1783949124.7943044,
+    "ast_hash": "268610fa6f90502d4e68a4c0b7784571",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\GroupStageTab.vue": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\GroupStageTab.vue": {
     "mtime": 1781771611.6932151,
     "ast_hash": "18817cc417c8843851b4d990d7e22d06",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\MatchForm.vue": {
-    "mtime": 1781777077.9463437,
-    "ast_hash": "96b624d022ca00a6837a74200cccafea",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\MatchForm.vue": {
+    "mtime": 1781870993.1582887,
+    "ast_hash": "bc01f5295213e8c09f01372fbfaa60bf",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\OverviewTab.vue": {
-    "mtime": 1781775851.8384845,
-    "ast_hash": "d80005258713fd7759d57ab6893d8550",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\OverviewTab.vue": {
+    "mtime": 1782903704.5499878,
+    "ast_hash": "33719663bf5681769d90a8bc493518d2",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\ResultsTab.vue": {
-    "mtime": 1781774060.1677597,
-    "ast_hash": "9a5c3730aa07b7a92fad2b6f76a3e8de",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\ResultsTab.vue": {
+    "mtime": 1783949141.7114158,
+    "ast_hash": "b29ce0498068854d2a8010bd8f1b9e1a",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\ScheduleTab.vue": {
-    "mtime": 1781771612.6396902,
-    "ast_hash": "9cf1af0074fcce8c799dad052b035a29",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\ScheduleTab.vue": {
+    "mtime": 1783676965.334651,
+    "ast_hash": "e2416e3f1f046e40beffd6f9d7fea53a",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\ScoreEntryDialog.vue": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\ScoreEntryDialog.vue": {
     "mtime": 1781771612.8691964,
     "ast_hash": "f4936893cc77d64b1ff9c883babf2123",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\StandingsTab.vue": {
-    "mtime": 1781777695.4900331,
-    "ast_hash": "c681d9ce0ede1f8edaea21c2015fb5d4",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\StandingsTab.vue": {
+    "mtime": 1783676965.4099474,
+    "ast_hash": "00ebb30e52283d143cb99105acff2945",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\StandingsTable.vue": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\StandingsTable.vue": {
     "mtime": 1781771613.1852517,
     "ast_hash": "6efeba6e48c3ae9a1a377173d33561c9",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\TeamForm.vue": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\TeamForm.vue": {
     "mtime": 1781776093.0127945,
     "ast_hash": "5bc77f1a40c8baf302d636ce6a6c7a8b",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\TeamRosterDialog.vue": {
-    "mtime": 1781776748.50366,
-    "ast_hash": "8949a90649bf7cc069dd67c48a501da2",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\TeamRosterDialog.vue": {
+    "mtime": 1782903704.9739923,
+    "ast_hash": "889af25ceda2b5612b9d99beb18ba550",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\TeamsTab.vue": {
-    "mtime": 1781776147.1763847,
-    "ast_hash": "1adf39cd971bdc245c4e649b41f4df07",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\TeamsTab.vue": {
+    "mtime": 1782903705.2443812,
+    "ast_hash": "463cb0164ff86dc5749443e06a224076",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\useFormatCtx.ts": {
-    "mtime": 1781775469.1552334,
-    "ast_hash": "277dbbe16cdeb48134136b4879b980ca",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\components\\detail\\useFormatCtx.ts": {
+    "mtime": 1783952231.7817037,
+    "ast_hash": "65cbcb52122130cceb29dffce79bccd2",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\index.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\index.ts": {
     "mtime": 1781771613.8677144,
     "ast_hash": "bd6d2b578e75c50f868dab9ad4b26d4e",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\mappers.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\mappers.ts": {
     "mtime": 1781771613.9548397,
     "ast_hash": "6fa2f5cc3bf16f2c3551638074039e87",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\pages\\TournamentCreatePage.vue": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\pages\\TeamDetailPage.vue": {
+    "mtime": 1782903705.6252716,
+    "ast_hash": "3c7457b8910a8eac3f2966e3fc3b6a35",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\pages\\TournamentCreatePage.vue": {
     "mtime": 1781771606.973108,
     "ast_hash": "e9207485fed7db60d91930a43e85a811",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\pages\\TournamentDetailPage.vue": {
-    "mtime": 1781771607.134851,
-    "ast_hash": "6775ebcb352b9d8c140cf7262869fa09",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\pages\\TournamentDetailPage.vue": {
+    "mtime": 1782903705.7964554,
+    "ast_hash": "a43c20e68539198766a25f533cb23fb2",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\pages\\TournamentsListPage.vue": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\pages\\TournamentsListPage.vue": {
     "mtime": 1781771607.35275,
     "ast_hash": "3c9eb06bab40dc7f3c41fe95da545b0f",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\routes.ts": {
-    "mtime": 1781771607.3806787,
-    "ast_hash": "e329723625f6f6a03d5fa725d09b55fd",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\routes.ts": {
+    "mtime": 1782903705.8506694,
+    "ast_hash": "1ae4b11f878bcee0a53feece0ca4f59b",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\store\\tournament.store.ts": {
-    "mtime": 1781776696.6538541,
-    "ast_hash": "196c056592265268a7cef545784302f7",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\store\\tournament.store.ts": {
+    "mtime": 1783952393.0675418,
+    "ast_hash": "ac23568ce27dfdad458167026375c0ae",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\store\\tournaments.store.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\store\\tournaments.store.ts": {
     "mtime": 1781771607.7588227,
     "ast_hash": "a58be2678436a8efd515e884eb8e9d36",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\types.ts": {
-    "mtime": 1781774019.24474,
-    "ast_hash": "c79629e5263e74db009f21222d411768",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\types.ts": {
+    "mtime": 1783949255.582501,
+    "ast_hash": "14e0f5430d3eae34df83683d3b42022a",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\utils\\bracket.ts": {
-    "mtime": 1781773784.6729536,
-    "ast_hash": "5b159b9446e5aa27c0ef324f119693cd",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\utils\\bracket.ts": {
+    "mtime": 1783676965.9216228,
+    "ast_hash": "321c6ec3c0f58107d75de621474a34e8",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\utils\\display.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\utils\\bracketLayout.ts": {
+    "mtime": 1783676966.0037303,
+    "ast_hash": "68e6a8f9159dc0af6b138742ba23d2ae",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\utils\\display.ts": {
     "mtime": 1781771607.9902096,
     "ast_hash": "a182fa5e24e35c70adec7fa0cec60854",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\utils\\fixtures.ts": {
-    "mtime": 1781774387.6670816,
-    "ast_hash": "58a86e8f8a98592816883c7deb76a332",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\utils\\finalRanking.ts": {
+    "mtime": 1783676966.0762115,
+    "ast_hash": "eb3a465a67dec5cea2ce901182a25bdc",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\utils\\result.ts": {
-    "mtime": 1781774034.6974595,
-    "ast_hash": "cf0e5f4c38713dfa4389f9e6bbe37b07",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\utils\\fixtures.ts": {
+    "mtime": 1783952347.2088804,
+    "ast_hash": "bf75e5c49c4a1947067a7b44c096bd3e",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\tournaments\\utils\\standings.ts": {
-    "mtime": 1781771608.210266,
-    "ast_hash": "3874a2209c873d5cf0bed8564d597f9f",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\utils\\result.ts": {
+    "mtime": 1783676966.3077543,
+    "ast_hash": "63069be40dcf8d22a5df86f440c17088",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\plugins\\primevue.ts": {
-    "mtime": 1781267798.0678058,
-    "ast_hash": "e464de1478bf5506d7f84a27718fe3fe",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\utils\\sort.ts": {
+    "mtime": 1783676966.3262596,
+    "ast_hash": "e335c836cfafa548179c58da59e94305",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\router\\index.ts": {
-    "mtime": 1781584676.1422336,
-    "ast_hash": "226b46dba49d0d4b302f265010bf2fce",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\tournaments\\utils\\standings.ts": {
+    "mtime": 1783949245.5363963,
+    "ast_hash": "7050267aa435a1c5f7c5dd7f9d12f25b",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\api\\createCrudApi.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\plugins\\primevue.ts": {
+    "mtime": 1782903706.9260886,
+    "ast_hash": "dea1fa7e21b8ec103ef038fa2be28d38",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\router\\index.ts": {
+    "mtime": 1782903706.9890397,
+    "ast_hash": "b78f6d272d8ba7d4f20da9900372704e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\api\\createCrudApi.ts": {
     "mtime": 1781771608.2730522,
     "ast_hash": "10857340792eb595f5d0b3fa81873399",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\api\\file.api.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\api\\file.api.ts": {
     "mtime": 1781771608.3155158,
     "ast_hash": "769b7905a87331947f4595e813fd1981",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\api\\http.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\api\\http.ts": {
     "mtime": 1781260285.4104059,
     "ast_hash": "f91cf19dcda0807553a1f5c6e02cca70",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\api\\index.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\api\\index.ts": {
     "mtime": 1781771608.3543406,
     "ast_hash": "e34267e2d9d1a5eafbfe9f71ba7026d8",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\components\\AppModal.vue": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\components\\AppModal.vue": {
     "mtime": 1781771608.6268878,
     "ast_hash": "34f9d62dd24d062adae908f1ac267305",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\components\\ImageUploadField.vue": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\components\\ImageUploadField.vue": {
     "mtime": 1781771608.7714949,
     "ast_hash": "048f9c6e607634444a10bc5044c7bbb8",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\components\\LangField.vue": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\components\\LangField.vue": {
     "mtime": 1781771608.912879,
     "ast_hash": "08a2325fb881f16c7c66b58b8d584ca8",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\components\\LangSelector.vue": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\components\\LangSelector.vue": {
     "mtime": 1781771609.0373588,
     "ast_hash": "6ebe0ac5554d3971aeb6f6ee30d968cf",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\components\\NotFound.vue": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\components\\NotFound.vue": {
     "mtime": 1781260285.6642892,
     "ast_hash": "05c176f9feb3048a06a75e24c319f188",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\composables\\useConfirmDelete.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\components\\VideoPlayer.vue": {
+    "mtime": 1782903707.4166534,
+    "ast_hash": "c5697dbac812c849213ad7fcccb8ff6b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\components\\VideoUploadField.vue": {
+    "mtime": 1782903707.5825994,
+    "ast_hash": "af57d14d5b353de7b5b8c89d17915a40",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\composables\\useChunkedUpload.ts": {
+    "mtime": 1782903707.7517993,
+    "ast_hash": "c0393a45c5d2b45f9aec6763736b8c44",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\composables\\useConfirmDelete.ts": {
     "mtime": 1781771609.0777297,
     "ast_hash": "d93031c85451d7b39f24894673d2fd4d",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\composables\\useCrudList.ts": {
-    "mtime": 1781771609.1800425,
-    "ast_hash": "acfcf39e5369a4bd858c981d12cf5fc3",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\composables\\useCrudList.ts": {
+    "mtime": 1782903707.8286164,
+    "ast_hash": "ef1836511a8451bfa592c3bdc1a6f541",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\composables\\useFormValidation.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\composables\\useFormValidation.ts": {
     "mtime": 1781771609.2478106,
     "ast_hash": "8a3c8910cd68c15b9ebccd4b428b8462",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\composables\\useImageUpload.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\composables\\useImageUpload.ts": {
     "mtime": 1781771609.2967048,
     "ast_hash": "70467f6578e4b86ca7faf6c356f1ec5a",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\composables\\useListResource.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\composables\\useListResource.ts": {
     "mtime": 1781771609.3631737,
     "ast_hash": "d52065dea5fe6b1d16c08033f1c46cf3",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\composables\\useNotify.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\composables\\useNotify.ts": {
     "mtime": 1781260285.699051,
     "ast_hash": "c079d45c57ac6d74a3f9dbc47675cff4",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\constants\\endpoints.ts": {
-    "mtime": 1781788167.2773542,
-    "ast_hash": "cfa04bc579ac2784609280bfed00a0d9",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\constants\\endpoints.ts": {
+    "mtime": 1783676966.3590581,
+    "ast_hash": "12789d161facd7133c0fbdc586ca77a5",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\constants\\files.ts": {
-    "mtime": 1781771609.4662337,
-    "ast_hash": "3b74155ad3f49fbf1bc155c689111b32",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\constants\\files.ts": {
+    "mtime": 1782903707.916458,
+    "ast_hash": "7b7946adebd1fef926c1ae65caf4ce9e",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\types\\api.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\types\\api.ts": {
     "mtime": 1781771609.5467286,
     "ast_hash": "33875e6bc735062f0b146b63446768f3",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\types\\env.d.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\types\\env.d.ts": {
     "mtime": 1781260285.7170413,
     "ast_hash": "da9f81c20e742f24f2c7ccb1aa5e5f5e",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\types\\lang.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\types\\lang.ts": {
     "mtime": 1781771609.6185124,
     "ast_hash": "1ebe0f42bdd9673ba1bdfdc230cc305a",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\types\\router.d.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\types\\router.d.ts": {
     "mtime": 1781260285.7490516,
     "ast_hash": "2810d38cba77de164bd3906bce72df60",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\utils\\date.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\types\\yandex-maps.d.ts": {
+    "mtime": 1783680985.4947526,
+    "ast_hash": "9ccc738166bc497a2cb659a4579f5a68",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\utils\\date.ts": {
     "mtime": 1781771609.7106943,
     "ast_hash": "d5e83e12b864194c567be3c8f1314bc1",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\utils\\getAge.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\utils\\getAge.ts": {
     "mtime": 1781771609.7694461,
     "ast_hash": "0d988068f2cc8d73be2a7d3f829dbccd",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\utils\\localized.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\utils\\localized.ts": {
     "mtime": 1781771609.816864,
     "ast_hash": "76495ff852880eeec4a34f5fe73d3b5f",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\shared\\utils\\table.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\shared\\utils\\table.ts": {
     "mtime": 1781771609.8490727,
     "ast_hash": "b9deb51c9af83671eaff6597391e3f62",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\stores\\index.ts": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\stores\\index.ts": {
     "mtime": 1781260285.7652607,
     "ast_hash": "cfcdbf52668d62d0caf05ff19d75b7e1",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\tsconfig.app.json": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\tsconfig.app.json": {
     "mtime": 1781252393.3614626,
     "ast_hash": "515ba06586435d3dbedc8dd9d4e5d8fa",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\tsconfig.json": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\tsconfig.json": {
     "mtime": 1769869744.7588053,
     "ast_hash": "a3d39fa780ebff65444de257f291ce6c",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\tsconfig.node.json": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\tsconfig.node.json": {
     "mtime": 1778669998.4069493,
     "ast_hash": "70bdd0a673bcfc0e828080b306e7c680",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\vite.config.ts": {
-    "mtime": 1781772946.3548298,
-    "ast_hash": "0665f557688e4dd2b3f0caa5fda8d2b6",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\vite.config.ts": {
+    "mtime": 1782903707.93754,
+    "ast_hash": "e168fcc3a0e01d8aee39953ed48aeedf",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\CLAUDE.md": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\CLAUDE.md": {
     "mtime": 1781771595.6422875,
     "ast_hash": "8e1ceee794efa48cb63a7a95c2ea3b13",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\README.md": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\README.md": {
     "mtime": 1781255583.5157332,
     "ast_hash": "123700e8444c46aec0082aad8600f6c3",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\index.html": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\index.html": {
     "mtime": 1781255566.2320535,
     "ast_hash": "8d49010d6eaae7eec8b824029307e0f5",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\src\\modules\\README.md": {
-    "mtime": 1781260284.7724416,
-    "ast_hash": "21f72db01f242e711c69f3b7e2dde696",
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\src\\modules\\README.md": {
+    "mtime": 1782903687.2119236,
+    "ast_hash": "3e88061c44159c0b55b496604662bf6b",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\public\\favicon.svg": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\public\\favicon.svg": {
     "mtime": 1773401810.8823516,
     "ast_hash": "7e840862161341271697daa99a40d76b",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\public\\icons.svg": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\public\\icons.svg": {
     "mtime": 1773401810.8863573,
     "ast_hash": "3b4fcfcf393eca4d264dca4a4663bc37",
     "semantic_hash": ""
   },
-  "C:\\Users\\OChollaev\\Desktop\\tbf\\tbf-admin\\public\\images\\logo.webp": {
+  "C:\\Users\\OChollaev\\Desktop\\Projects\\tbf\\main\\tbf-admin\\public\\images\\logo.webp": {
     "mtime": 1781771564.492475,
     "ast_hash": "578f8d0a52c5075fafe9e5a8ee85ecc2",
     "semantic_hash": ""

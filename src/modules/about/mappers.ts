@@ -1,5 +1,4 @@
 import { makeLocalized, emptyLocalized } from "@/shared/utils/localized";
-import { LEADERSHIP_POSITIONS } from "./types";
 import type {
   LeaderItem,
   LeaderPayload,
@@ -17,8 +16,6 @@ import type {
 } from "./types";
 
 export function leaderToFormModel(item: LeaderItem): LeaderFormModel {
-  const positionId =
-    LEADERSHIP_POSITIONS.find((p) => p.label === item.position)?.id ?? null;
   return {
     name: makeLocalized(item.name_tm, item.name_ru, item.name_en),
     achievement: makeLocalized(
@@ -26,7 +23,7 @@ export function leaderToFormModel(item: LeaderItem): LeaderFormModel {
       item.achievement_ru,
       item.achievement_en,
     ),
-    position: positionId,
+    position: item.position ?? null,
     photoPath: item.photo_path || null,
     sectionId: item.section_id ?? null,
     contacts: {
@@ -40,8 +37,6 @@ export function leaderToPayload(
   m: LeaderFormModel,
   id?: number,
 ): LeaderPayload {
-  const positionLabel =
-    LEADERSHIP_POSITIONS.find((p) => p.id === m.position)?.label ?? null;
   return {
     ...(id !== undefined ? { id } : {}),
     name_tm: m.name.tk,
@@ -50,7 +45,7 @@ export function leaderToPayload(
     achievement_tm: m.achievement.tk,
     achievement_ru: m.achievement.ru,
     achievement_en: m.achievement.en,
-    position: positionLabel,
+    position: m.position,
     photo_path: m.photoPath ?? "",
     section_id: m.sectionId,
     contacts: {

@@ -9,6 +9,8 @@ import { useNotify } from "@/shared/composables/useNotify";
 import { useTournamentStore } from "../../store/tournament.store";
 import { pickName } from "../../mappers";
 import { FORMAT_CTX_KEY, useFormatCtx } from "./useFormatCtx";
+import { compareMatches } from "../../utils/sort";
+import { matchStageName } from "../../utils/display";
 import FormatSetupPanel from "./FormatSetupPanel.vue";
 import FormatGamesPanel from "./FormatGamesPanel.vue";
 import type { Category, Match } from "../../types";
@@ -83,7 +85,7 @@ const filteredMatches = computed<Match[]>(() => {
     ms = ms.filter((m) => m.stage_type !== "group");
   if (courtFilter.value != null)
     ms = ms.filter((m) => m.court_id === courtFilter.value);
-  return ms;
+  return [...ms].sort(compareMatches);
 });
 
 const hasPlayedMatches = computed(() =>
@@ -347,7 +349,7 @@ async function doSeedPlayoff(): Promise<void> {
                 {{ store.teamName(match.away_team_id) }}
               </div>
               <div v-if="match.stage_name" class="fmt__game-stage">
-                {{ match.stage_name }}
+                {{ matchStageName(match.stage_name) }}
               </div>
             </div>
           </div>

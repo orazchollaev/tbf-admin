@@ -410,6 +410,53 @@ export function buildPlayoffDrafts(
   return drafts;
 }
 
+export interface PlacementSpec {
+  /** Maçın stage_name'i — 3.lük maçı gibi Rusça etiket (ör. "Матч за 5-е место"). */
+  stage_name: string;
+  /** Grup sıralamasındaki 0-tabanlı satır indeksi (Q=2'de 2 = grup 3.sü). */
+  rankIdx: number;
+}
+
+/**
+ * group_playoff (2 grup) yerleştirme maçları: 5.lik (grup 3.leri) ve 7.lik
+ * (grup 4.leri). useFormatCtx fifthRank/seventhRank ile hizalı — Q=1'de 3.lük
+ * fallback rank Q'yu tükettiği için 5.lik bir sonraki sıradan başlar. G≠2'de boş.
+ */
+export function placementMatchSpecs(cfg: {
+  groups?: number;
+  qualifiers_per_group?: number;
+  placement_fifth?: boolean;
+  placement_seventh?: boolean;
+}): PlacementSpec[] {
+  const G = cfg.groups ?? 2;
+  if (G !== 2) return [];
+  const Q = Math.max(1, cfg.qualifiers_per_group ?? 2);
+  const fifthRankIdx = Q === 1 ? Q + 1 : Q;
+  const specs: PlacementSpec[] = [];
+  if (cfg.placement_fifth)
+    specs.push({
+      stage_name: `Матч за ${fifthRankIdx * G + 1}-е место`,
+      rankIdx: fifthRankIdx,
+    });
+  if (cfg.placement_seventh) {
+    const r = fifthRankIdx + 1;
+    specs.push({ stage_name: `Матч за ${r * G + 1}-е место`, rankIdx: r });
+  }
+  return specs;
+}
+
+/** Yerleştirme maçları için boş (TBD) taslaklar — takımlar sonra doldurulur. */
+export function placementSkeletonDrafts(cfg: {
+  groups?: number;
+  qualifiers_per_group?: number;
+  placement_fifth?: boolean;
+  placement_seventh?: boolean;
+}): DraftMatch[] {
+  return placementMatchSpecs(cfg).map((spec) =>
+    baseDraft({ stage_type: "playoff", stage_name: spec.stage_name }),
+  );
+}
+
 /* ------------------------------------------------------------- Materialize */
 
 /**

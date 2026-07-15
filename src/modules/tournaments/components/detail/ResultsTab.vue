@@ -10,7 +10,8 @@ import { useNotify } from "@/shared/composables/useNotify";
 import { useTournamentStore } from "../../store/tournament.store";
 import ScoreEntryDialog from "./ScoreEntryDialog.vue";
 import { pickName } from "../../mappers";
-import { formatDateTime } from "../../utils/display";
+import { formatDateTime, matchStageName } from "../../utils/display";
+import { compareMatches } from "../../utils/sort";
 import {
   MATCH_STATUS_OPTIONS,
   STAGE_TYPE_OPTIONS,
@@ -28,16 +29,19 @@ const categoryOptions = computed(() =>
 
 // Sadece iki takımı da belli maçlar (TBD bracket slotları sonuca hazır değil).
 const rows = computed(() =>
-  store.matches.filter(
-    (m) =>
-      m.home_team_id != null &&
-      m.away_team_id != null &&
-      (categoryFilter.value == null || m.category_id === categoryFilter.value),
-  ),
+  store.matches
+    .filter(
+      (m) =>
+        m.home_team_id != null &&
+        m.away_team_id != null &&
+        (categoryFilter.value == null ||
+          m.category_id === categoryFilter.value),
+    )
+    .sort(compareMatches),
 );
 
 function stageLabel(m: Match): string {
-  if (m.stage_name) return m.stage_name;
+  if (m.stage_name) return matchStageName(m.stage_name);
   return (
     STAGE_TYPE_OPTIONS.find((s) => s.value === m.stage_type)?.label ??
     m.stage_type

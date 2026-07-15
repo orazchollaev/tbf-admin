@@ -27,10 +27,11 @@ function blank(team_id: number): Standing {
 }
 
 /**
- * Verilen takım id'leri için puan tablosu üretir (0 maç oynamışlar dahil).
- * Sadece iki takımı da dolu ve sonucu olan maçlar sayılır.
+ * Ham puan tablosu — sıralama uygulamaz. Sadece iki takımı da tabloda olan ve
+ * sonucu belli maçlar sayılır (bu sayede alt küme verilince küme içi "head-to-
+ * head" mini tablosu üretilebilir).
  */
-export function computeStandings(
+function tabulate(
   matches: Match[],
   teamIds: number[],
   config: StandingsConfig = {},
@@ -74,9 +75,57 @@ export function computeStandings(
   rows.forEach((r) => {
     r.diff = r.scored - r.conceded;
   });
-
-  rows.sort(
-    (a, b) => b.points - a.points || b.diff - a.diff || b.scored - a.scored,
-  );
   return rows;
+}
+
+/**
+ * Verilen takım id'leri için puan tablosu üretir (0 maç oynamışlar dahil).
+ * Sadece iki takımı da dolu ve sonucu olan maçlar sayılır.
+ *
+ * Sıralama: puan → (puan eşitse) küme içi karşılıklı maçlar (head-to-head:
+ * h2h puan → h2h averaj → h2h atılan) → genel averaj → genel atılan. FIBA
+ * kuralı: puanı eşit takımlar önce kendi aralarındaki sonuçlara göre dizilir.
+ */
+export function computeStandings(
+  matches: Match[],
+  teamIds: number[],
+  config: StandingsConfig = {},
+): Standing[] {
+  const rows = tabulate(matches, teamIds, config);
+
+  // Puana göre kümele; her kümeyi (≥2 takım) küme içi maçlarla yeniden sırala.
+  const byPoints = new Map<number, Standing[]>();
+  for (const r of rows) {
+    if (!byPoints.has(r.points)) byPoints.set(r.points, []);
+    byPoints.get(r.points)!.push(r);
+  }
+
+  const sorted: Standing[] = [];
+  for (const pts of [...byPoints.keys()].sort((a, b) => b - a)) {
+    const cluster = byPoints.get(pts) as Standing[];
+    if (cluster.length <= 1) {
+      sorted.push(...cluster);
+      continue;
+    }
+    // Küme içi mini tablo: tabulate yalnız her iki tarafı da kümede olan
+    // maçları sayar (özyineleme yok — sıralama uygulanmaz).
+    const clusterIds = cluster.map((r) => r.team_id);
+    const mini = new Map<number, Standing>();
+    for (const s of tabulate(matches, clusterIds, config))
+      mini.set(s.team_id, s);
+
+    cluster.sort((a, b) => {
+      const ma = mini.get(a.team_id) as Standing;
+      const mb = mini.get(b.team_id) as Standing;
+      return (
+        mb.points - ma.points ||
+        mb.diff - ma.diff ||
+        mb.scored - ma.scored ||
+        b.diff - a.diff ||
+        b.scored - a.scored
+      );
+    });
+    sorted.push(...cluster);
+  }
+  return sorted;
 }

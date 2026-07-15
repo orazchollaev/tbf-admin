@@ -13,6 +13,8 @@ import {
   generateSingleElim,
   generateGroupMatches,
   buildPlayoffDrafts,
+  placementMatchSpecs,
+  placementSkeletonDrafts,
   splitGroups,
   expandKOLegs,
   GROUP_LETTERS,
@@ -47,6 +49,7 @@ import type {
   Court,
   CourtFormModel,
   Forfeit,
+  FormatConfig,
   Match,
   MatchFormModel,
   Team,
@@ -75,6 +78,24 @@ export const useTournamentStore = defineStore("tournament-detail", () => {
   const loading = ref(false);
   const saving = ref(false);
   const error = ref<string | null>(null);
+
+  // Grup içi el ile sıralama — backend tm_teams'te `order` sütunu yok, bu yüzden
+  // sıra frontend'te localStorage'da tutulur (takım id → indeks). list() refetch
+  // sırayı silmez; teamsFor okuma anında bu haritayı uygular.
+  const TEAM_ORDER_KEY = "tbf_team_order";
+  function loadTeamOrder(): Record<number, number> {
+    try {
+      return JSON.parse(localStorage.getItem(TEAM_ORDER_KEY) ?? "{}");
+    } catch {
+      return {};
+    }
+  }
+  const teamOrder = ref<Record<number, number>>(loadTeamOrder());
+  function persistTeamOrder(): void {
+    localStorage.setItem(TEAM_ORDER_KEY, JSON.stringify(teamOrder.value));
+  }
+  const ORDER_MAX = Number.MAX_SAFE_INTEGER;
+  const teamOrderOf = (id: number): number => teamOrder.value[id] ?? ORDER_MAX;
 
   /* --------------------------------------------------------------- load */
   async function loadDetail(id: number): Promise<void> {
@@ -270,13 +291,56 @@ export const useTournamentStore = defineStore("tournament-detail", () => {
     await refreshMatches();
   }
 
-  /** Tek takıma grup harfi atar ("Группы" sekmesi). */
+  /** Tek takıma grup harfi atar ("Группы" sekmesi); yeni grubun sonuna ekler. */
   async function assignTeamGroup(
     team: Team,
     group: string | null,
   ): Promise<void> {
+    // Grup harfini backend'e yaz; grup içi sırayı (frontend) güncelle: yeni
+    // grubun sonuna ekle, atama kalkarsa sıra girdisini sil.
+    const next = { ...teamOrder.value };
+    if (group == null) {
+      delete next[team.id];
+    } else {
+      next[team.id] = teams.value.filter(
+        (t) =>
+          t.category_id === team.category_id &&
+          t.group === group &&
+          t.id !== team.id,
+      ).length;
+    }
+    teamOrder.value = next;
+    persistTeamOrder();
     await tournamentsApi.teams.update({ ...team, group });
     teams.value = await tournamentsApi.teams.list(tId());
+  }
+
+  /**
+   * Takımı kendi grubunda `targetTeamId`'nin bulunduğu konuma taşır (sürükle-
+   * bırak yeniden sıralama). Sıra frontend'te (teamOrder) tutulur; grubu 0..n-1
+   * yeniden indeksler. Farklı gruptaki hedef yok sayılır (grup ataması
+   * assignTeamGroup ile yapılır). Backend'e istek yok — anında uygulanır.
+   */
+  function reorderTeamInGroup(team: Team, targetTeamId: number): void {
+    if (team.id === targetTeamId || team.group == null) return;
+    const target = teams.value.find((t) => t.id === targetTeamId);
+    if (!target || target.group !== team.group) return;
+
+    const groupTeams = teamsFor(team.category_id as number).filter(
+      (t) => t.group === team.group,
+    );
+    const from = groupTeams.findIndex((t) => t.id === team.id);
+    const to = groupTeams.findIndex((t) => t.id === targetTeamId);
+    if (from < 0 || to < 0) return;
+
+    const reordered = [...groupTeams];
+    const [moved] = reordered.splice(from, 1);
+    reordered.splice(to, 0, moved);
+
+    const next = { ...teamOrder.value };
+    reordered.forEach((t, i) => (next[t.id] = i));
+    teamOrder.value = next;
+    persistTeamOrder();
   }
 
   /** Kategori takımlarını gruplara rastgele dağıtır. */
@@ -286,12 +350,16 @@ export const useTournamentStore = defineStore("tournament-detail", () => {
     const shuffled = [...catTeams].sort(() => Math.random() - 0.5);
     saving.value = true;
     try {
+      const next = { ...teamOrder.value };
       for (let i = 0; i < shuffled.length; i++) {
         await tournamentsApi.teams.update({
           ...shuffled[i],
           group: GROUP_LETTERS[i % n],
         });
+        next[shuffled[i].id] = Math.floor(i / n);
       }
+      teamOrder.value = next;
+      persistTeamOrder();
       teams.value = await tournamentsApi.teams.list(tId());
     } finally {
       saving.value = false;
@@ -301,7 +369,8 @@ export const useTournamentStore = defineStore("tournament-detail", () => {
   /** Kategori takımlarını gruplara böler: atanmışsa ona göre, değilse otomatik. */
   function buildGroupArrays(category: Category): number[][] {
     const n = Math.max(1, category.format_config?.groups ?? 2);
-    const catTeams = teams.value.filter((t) => t.category_id === category.id);
+    // teamsFor grup + el ile sıraya göre dizili — seeding manuel sırayı izler.
+    const catTeams = teamsFor(category.id);
     const assigned = catTeams.filter((t) => t.group);
     if (assigned.length >= 2) {
       const map = new Map<string, number[]>();
@@ -456,6 +525,10 @@ export const useTournamentStore = defineStore("tournament-detail", () => {
       away_team_id: null,
     }));
 
+    // Yerleştirme (5./7.lik) maçlarını boş iskelet olarak ekle; gruplar bitince
+    // partialSeedPlayoff takımları doldurur. KO bracket 3.lük'ü kendi üretir.
+    drafts.push(...placementSkeletonDrafts(cfg));
+
     saving.value = true;
     try {
       await tournamentsApi.matches.clearPlayoff(category.id);
@@ -587,6 +660,10 @@ export const useTournamentStore = defineStore("tournament-detail", () => {
       return;
     }
 
+    // 5./7.lik maçlarını KO tohumlamadan BAĞIMSIZ üret/güncelle — aşağıdaki
+    // "KO ilk turu yok" erken çıkışına takılmasın diye tohumlamadan önce.
+    await syncGroupPlayoffPlacements(category, cfg);
+
     const G = cfg.groups ?? 2;
     const Q = cfg.qualifiers_per_group ?? 2;
     const totalSeeds = G * Q;
@@ -682,6 +759,92 @@ export const useTournamentStore = defineStore("tournament-detail", () => {
   }
 
   /**
+   * group_playoff (2 grup) 5./7.lik maçlarını grup sıralamasından üretir/günceller.
+   * KO bracket'ten BAĞIMSIZ — grup 3./4.leri loser-link ile değil doğrudan grup
+   * standings'inden gelir. TÜM gruplar bitmeden çalışmaz. İskelet varsa günceller,
+   * yoksa oluşturur (eski/eksik veride bile maç ortaya çıkar). Her grup sonucu
+   * sonrası çağrılır; erken çıkışlara (KO tohumlama) takılmaması için ayrı tutulur.
+   */
+  async function syncGroupPlayoffPlacements(
+    category: Category,
+    cfg: FormatConfig,
+  ): Promise<void> {
+    const specs = placementMatchSpecs(cfg);
+    if (!specs.length) return;
+    const G = cfg.groups ?? 2;
+    const allGroupsDone = [...Array(G).keys()].every((gi) => {
+      const gms = matchesFor(category.id).filter(
+        (m) => m.stage_type === "group" && m.stage_name === GROUP_LETTERS[gi],
+      );
+      return gms.length > 0 && gms.every((m) => isDecided(m));
+    });
+    if (!allGroupsDone) return;
+
+    const gs = groupStandingsFor(category.id);
+    const updates: Match[] = [];
+    const newDrafts: DraftMatch[] = [];
+    for (const spec of specs) {
+      const home =
+        gs.find((g) => g.name === GROUP_LETTERS[0])?.rows[spec.rankIdx]
+          ?.team_id ?? null;
+      const away =
+        gs.find((g) => g.name === GROUP_LETTERS[1])?.rows[spec.rankIdx]
+          ?.team_id ?? null;
+      if (home == null || away == null) continue;
+
+      // Var olan maçı bul: yeni Rusça etiket ya da eski düz sayı ("5").
+      const bare = spec.stage_name.match(/\d+/)?.[0] ?? "";
+      const existing = matchesFor(category.id).find(
+        (m) =>
+          m.stage_type === "playoff" &&
+          (m.stage_name === spec.stage_name || m.stage_name === bare),
+      );
+      if (existing) {
+        if (
+          existing.home_team_id !== home ||
+          existing.away_team_id !== away ||
+          existing.stage_name !== spec.stage_name
+        ) {
+          updates.push({
+            ...existing,
+            stage_name: spec.stage_name,
+            home_team_id: home,
+            away_team_id: away,
+          });
+        }
+      } else {
+        newDrafts.push({
+          stage_type: "playoff",
+          stage_name: spec.stage_name,
+          round_index: null,
+          slot: null,
+          home_team_id: home,
+          away_team_id: away,
+          court_id: null,
+          datetime: null,
+          referee_ids: [],
+          status: "scheduled",
+          home_score: null,
+          away_score: null,
+          forfeit: null,
+          period_scores: null,
+          next_local_index: null,
+          next_slot: null,
+          loser_next_local_index: null,
+          loser_next_slot: null,
+        });
+      }
+    }
+    if (newDrafts.length)
+      await tournamentsApi.matches.appendGenerated(
+        tId(),
+        category.id,
+        newDrafts,
+      );
+    if (updates.length) await tournamentsApi.matches.saveMany(updates);
+  }
+
+  /**
    * Maç sonucu uygular: skor/hükmen yazar, ardından bracket ilerletmesini
    * (utils/result) hesaplayıp değişen maçları kaydeder.
    */
@@ -759,7 +922,14 @@ export const useTournamentStore = defineStore("tournament-detail", () => {
   );
 
   function teamsFor(categoryId: number): Team[] {
-    return teams.value.filter((t) => t.category_id === categoryId);
+    return teams.value
+      .filter((t) => t.category_id === categoryId)
+      .sort(
+        (a, b) =>
+          (a.group ?? "").localeCompare(b.group ?? "") ||
+          teamOrderOf(a.id) - teamOrderOf(b.id) ||
+          a.id - b.id,
+      );
   }
   const unassignedTeams = computed(() =>
     teams.value.filter((t) => t.category_id == null),
@@ -968,6 +1138,7 @@ export const useTournamentStore = defineStore("tournament-detail", () => {
     removeRosterMember,
     removeTeam,
     assignTeamGroup,
+    reorderTeamInGroup,
     randomizeGroups,
     saveMatch,
     removeMatch,

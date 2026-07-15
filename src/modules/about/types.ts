@@ -63,7 +63,8 @@ export interface AchievementPayload {
 export interface LeaderFormModel {
   name: Localized;
   achievement: Localized;
-  position: number | null;
+  /** Serbest metin: dropdown'dan seçilebilir veya elle yazılabilir. */
+  position: string | null;
   photoPath: string | null;
   sectionId: number | null;
   contacts: {

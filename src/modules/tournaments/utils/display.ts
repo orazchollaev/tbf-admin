@@ -35,6 +35,18 @@ export function formatDateTime(iso?: string | null): string {
   return `${date} ${hh}:${min}`;
 }
 
+/**
+ * Maç aşama adını gösterime çevirir. Düz sıra numarası ("5", "7", "3") olan
+ * yerleştirme maçlarını 3.lük maçı gibi Rusça etikete çevirir ("Матч за 5-е
+ * место"). Diğer adlar (zaten etiketli / grup harfi) olduğu gibi döner.
+ */
+export function matchStageName(stageName?: string | null): string {
+  if (!stageName) return "";
+  const s = stageName.trim();
+  if (/^\d+$/.test(s)) return `Матч за ${s}-е место`;
+  return stageName;
+}
+
 /** Turnuva/görsel yolu: dataURL ise olduğu gibi, değilse tam URL. */
 export function tournamentLogoSrc(path?: string | null): string {
   if (!path) return "";

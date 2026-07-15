@@ -40,6 +40,8 @@ const {
   onGroupDragOver,
   onGroupDragLeave,
   onGroupDrop,
+  onTeamRowDragOver,
+  onTeamRowDrop,
   autoSeedGroups,
   resetGroupSeeds,
   clearGroup,
@@ -162,6 +164,8 @@ const subsequentRounds = computed(() => {
               draggable="true"
               @dragstart="onTeamDragStart($event, team.id)"
               @dragend="onTeamDragEnd"
+              @dragover="onTeamRowDragOver($event, team.id)"
+              @drop="onTeamRowDrop($event, team.id)"
             >
               <i class="pi pi-users fmt__pool-icon" />
               <span class="fmt__pool-name">{{ pickName(team.name) }}</span>

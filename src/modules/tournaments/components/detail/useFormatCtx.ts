@@ -241,6 +241,31 @@ export function useFormatCtx(selectedCat: Readonly<Ref<Category | null>>) {
     if (team) await store.assignTeamGroup(team, letter);
     onTeamDragEnd();
   }
+
+  // Grup içi satır hedefi: bir takımın üstüne bırakınca yeniden sırala.
+  function onTeamRowDragOver(e: DragEvent, targetTeamId: number) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+    const target = catTeams.value.find((t) => t.id === targetTeamId);
+    if (target?.group) dropGroupTarget.value = target.group;
+  }
+  async function onTeamRowDrop(e: DragEvent, targetTeamId: number) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (dragTeamId.value === null) return;
+    const team = catTeams.value.find((t) => t.id === dragTeamId.value);
+    const target = catTeams.value.find((t) => t.id === targetTeamId);
+    if (team && target) {
+      if (team.group != null && team.group === target.group) {
+        store.reorderTeamInGroup(team, targetTeamId);
+      } else if (target.group != null) {
+        // Farklı gruptaki satıra bırakma = o gruba ata (sona ekle).
+        await store.assignTeamGroup(team, target.group);
+      }
+    }
+    onTeamDragEnd();
+  }
   async function autoSeedGroups() {
     if (!selectedCat.value) return;
     await store.randomizeGroups(selectedCat.value);
@@ -408,6 +433,8 @@ export function useFormatCtx(selectedCat: Readonly<Ref<Category | null>>) {
     onGroupDragOver,
     onGroupDragLeave,
     onGroupDrop,
+    onTeamRowDragOver,
+    onTeamRowDrop,
     autoSeedGroups,
     resetGroupSeeds,
     clearGroup,

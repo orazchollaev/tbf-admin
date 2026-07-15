@@ -22,6 +22,9 @@ import { LEADERSHIP_POSITIONS } from "../types";
 import type { LeaderItem, SectionItem } from "../types";
 import type { Lang } from "@/shared/types/lang";
 
+/** Dropdown önerileri — editable Select ile serbest metin de yazılabilir. */
+const POSITION_OPTIONS = LEADERSHIP_POSITIONS.map((p) => p.label);
+
 const props = defineProps<{ leader?: LeaderItem | null }>();
 const emit = defineEmits<{ saved: []; cancel: [] }>();
 
@@ -114,10 +117,9 @@ defineExpose({ submit: onSubmit, submitting });
       <label>Должность <span class="required">*</span></label>
       <Select
         v-model="model.position"
-        :options="[...LEADERSHIP_POSITIONS]"
-        option-label="label"
-        option-value="id"
-        placeholder="Выберите должность"
+        :options="POSITION_OPTIONS"
+        editable
+        placeholder="Выберите или введите должность"
         append-to="body"
       />
     </div>

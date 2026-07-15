@@ -10,7 +10,7 @@ import { useCrudList } from "@/shared/composables/useCrudList";
 import { useTournamentStore } from "../../store/tournament.store";
 import MatchForm from "./MatchForm.vue";
 import { pickName } from "../../mappers";
-import { formatDateTime } from "../../utils/display";
+import { formatDateTime, matchStageName } from "../../utils/display";
 import {
   STAGE_TYPE_OPTIONS,
   MATCH_STATUS_OPTIONS,
@@ -33,7 +33,7 @@ const courtOptions = computed(() =>
 );
 
 function stageLabel(m: Match): string {
-  if (m.stage_name) return m.stage_name;
+  if (m.stage_name) return matchStageName(m.stage_name);
   return (
     STAGE_TYPE_OPTIONS.find((s) => s.value === m.stage_type)?.label ??
     m.stage_type

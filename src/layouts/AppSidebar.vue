@@ -9,13 +9,13 @@ const STORAGE_KEY = "sidebar-collapsed";
 
 const navItems = [
   { label: "Главная", icon: "pi pi-home", to: "/" },
+  { label: "О нас", icon: "pi pi-info-circle", to: "/about" },
   { label: "Турниры", icon: "pi pi-trophy", to: "/tournaments" },
   { label: "Клубы", icon: "pi pi-users", to: "/clubs" },
   { label: "Персоны", icon: "pi pi-id-card", to: "/persons" },
   { label: "Сборная", icon: "pi pi-flag", to: "/national-team" },
   { label: "Календарь", icon: "pi pi-calendar", to: "/calendar" },
   { label: "Новости", icon: "pi pi-megaphone", to: "/news" },
-  { label: "О нас", icon: "pi pi-info-circle", to: "/about" },
   { label: "Медиа", icon: "pi pi-images", to: "/media" },
   { label: "Документы", icon: "pi pi-file", to: "/documents" },
   { label: "Партнёры", icon: "pi pi-briefcase", to: "/partners" },

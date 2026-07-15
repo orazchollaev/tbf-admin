@@ -274,7 +274,36 @@ export function computeFinalStandings(
       });
   }
 
-  // Grup aşamasından play-off'a hiç çıkamamış takımlar (group_playoff).
+  // Plasman maçları KO turu kaybedenlerine bağlı DEĞİL (5./7.lik: grup 3./4.leri
+  // KO'ya hiç girmedi) — yukarıdaki döngü bunları atladı. Kalan takımlar için
+  // plasman maçını yer numarasına (5 → 5.-6., 7 → 7.-8.) göre uygula: galip önce.
+  const remainingPlacements = placementTies
+    .map((legs) => ({ legs, outcome: evaluateTie(legs) }))
+    .filter(({ outcome }) => {
+      const { winner: w, loser: l } = outcome;
+      return (
+        outcome.decided &&
+        w != null &&
+        l != null &&
+        !ranked.has(w) &&
+        !ranked.has(l)
+      );
+    })
+    .sort((a, b) => placementRankNum(a.legs) - placementRankNum(b.legs));
+  for (const { legs, outcome } of remainingPlacements) {
+    const label = placementBaseName(legs);
+    const { winner, loser } = outcome;
+    if (winner != null && !ranked.has(winner)) {
+      push(winner, label);
+      ranked.add(winner);
+    }
+    if (loser != null && !ranked.has(loser)) {
+      push(loser, label);
+      ranked.add(loser);
+    }
+  }
+
+  // Grup aşamasından play-off'a hiç çıkamamış, plasman maçı da olmayan takımlar.
   teamIds
     .filter((id) => !ranked.has(id))
     .sort(cmp)

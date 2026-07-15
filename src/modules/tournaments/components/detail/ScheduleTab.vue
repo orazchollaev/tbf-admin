@@ -13,7 +13,7 @@ import { useTournamentStore } from "../../store/tournament.store";
 import MatchForm from "./MatchForm.vue";
 import FormatSelect from "../FormatSelect.vue";
 import { pickName } from "../../mappers";
-import { formatDateTime } from "../../utils/display";
+import { formatDateTime, matchStageName } from "../../utils/display";
 import { compareMatches } from "../../utils/sort";
 import {
   STAGE_TYPE_OPTIONS,
@@ -80,7 +80,10 @@ function stageLabel(m: Match): string {
   const base =
     STAGE_TYPE_OPTIONS.find((s) => s.value === m.stage_type)?.label ??
     m.stage_type;
-  return m.stage_name ? `${base} ${m.stage_name}` : base;
+  if (!m.stage_name) return base;
+  const label = matchStageName(m.stage_name);
+  // Yerleştirme etiketi zaten tam cümle ("Матч за 5-е место") — önek tekrarlama.
+  return /место/.test(label) ? label : `${base} ${m.stage_name}`;
 }
 function statusMeta(v: string) {
   return MATCH_STATUS_OPTIONS.find((s) => s.value === v);
